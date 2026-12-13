@@ -1,0 +1,2360 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "portcedent",
+          "version": "0.1.0",
+          "semanticVersion": "0.1.0",
+          "fullName": "portcedent 0.1.0 (porting precedents for QNX 8.0; independent tool, not a QNX or BlackBerry product)",
+          "rules": [
+            {
+              "id": "portcedent/precedent/cond/__APPLE__",
+              "name": "Precedent",
+              "shortDescription": {
+                "text": "#if __APPLE__: changed by 33 QNX ports"
+              },
+              "fullDescription": {
+                "text": "33 independent QNX ports edited an #if test of __APPLE__ so that QNX is handled (confidence 66%); the #if chain here does not mention QNX. What they did: QNX branch added to this #if chain (15 ports), platform test changed so QNX skips this branch (15), platform test extended so QNX takes this branch (15)."
+              },
+              "help": {
+                "text": "33 independent QNX ports edited an #if test of __APPLE__ so that QNX is handled (confidence 66%); the #if chain here does not mention QNX. What they did: QNX branch added to this #if chain (15 ports), platform test changed so QNX skips this branch (15), platform test extended so QNX takes this branch (15).\n\nPrecedents (public QNX ports):\n- c-utility: adapters/socketio_berkeley.c (platform test extended so QNX takes this branch) https://github.com/qnx-ports/build-files/blob/445c4026dfc3abe0b2314355bb974073829e0484/ports/azure-iot-sdk-c/patches/c-utility.patch#L76-L88\n- chipstar: src/Utils.cc (platform test extended so QNX takes this branch) https://github.com/qnx-ports/chipStar/blob/d3b575df8a0c9ccfb60d0809c58452a072c2d216/src/Utils.cc#L30\n- mpitrampoline: src/mpi.c (platform test extended so QNX takes this branch) https://github.com/qnx-ports/MPItrampoline/blob/ba3786b67762be53bb12a712cdb3366e3e117c21/src/mpi.c#L483\n- pistache: include/pistache/emosandlibevdefs.h (platform test extended so QNX takes this branch) https://github.com/qnx-ports/pistache/blob/9dc3359fba4f6e82842b9ea80744558321361fc1/include/pistache/emosandlibevdefs.h#L42\n- ggml: src/ggml-cpu/arch/arm/cpu-feats.cpp (QNX branch added to this #if chain) https://github.com/qnx-ports/ggml/blob/66165e04bdfd1dbe33a0085db0faf3282fdfcb13/src/ggml-cpu/arch/arm/cpu-feats.cpp#L9-L56\n- pdfium: testing/utils/path_service.cpp (QNX branch added to this #if chain) https://github.com/qnx-ports/build-files/blob/445c4026dfc3abe0b2314355bb974073829e0484/ports/pdfium/patches/pdfium/0003-Implement-PathService-GetExecutableDir-for-QNX.patch#L18-L23\n- jdk25u: src/hotspot/cpu/x86/globalDefinitions_x86.hpp (platform test extended so QNX takes this branch) https://github.com/qnx-ports/jdk25u/blob/7f9f8f6b35c22200c6723285cab4ade7eb08d89c/src/hotspot/cpu/x86/globalDefinitions_x86.hpp#L51\n- openvino: src/tests/test_utils/common_test_utils/src/file_utils.cpp (platform test extended so QNX takes this branch) https://github.com/qnx-ports/openvino/blob/4f30f4c021f1e23e15e8a9ddb1ef397e8ff9ca12/src/tests/test_utils/common_test_utils/src/file_utils.cpp#L109",
+                "markdown": "33 independent QNX ports edited an #if test of __APPLE__ so that QNX is handled (confidence 66%); the #if chain here does not mention QNX. What they did: QNX branch added to this #if chain (15 ports), platform test changed so QNX skips this branch (15), platform test extended so QNX takes this branch (15).\n\n**Precedents (public QNX ports)**\n\n- [c-utility `adapters/socketio_berkeley.c`](https://github.com/qnx-ports/build-files/blob/445c4026dfc3abe0b2314355bb974073829e0484/ports/azure-iot-sdk-c/patches/c-utility.patch#L76-L88): platform test extended so QNX takes this branch\n- [chipstar `src/Utils.cc`](https://github.com/qnx-ports/chipStar/blob/d3b575df8a0c9ccfb60d0809c58452a072c2d216/src/Utils.cc#L30): platform test extended so QNX takes this branch\n- [mpitrampoline `src/mpi.c`](https://github.com/qnx-ports/MPItrampoline/blob/ba3786b67762be53bb12a712cdb3366e3e117c21/src/mpi.c#L483): platform test extended so QNX takes this branch\n- [pistache `include/pistache/emosandlibevdefs.h`](https://github.com/qnx-ports/pistache/blob/9dc3359fba4f6e82842b9ea80744558321361fc1/include/pistache/emosandlibevdefs.h#L42): platform test extended so QNX takes this branch\n- [ggml `src/ggml-cpu/arch/arm/cpu-feats.cpp`](https://github.com/qnx-ports/ggml/blob/66165e04bdfd1dbe33a0085db0faf3282fdfcb13/src/ggml-cpu/arch/arm/cpu-feats.cpp#L9-L56): QNX branch added to this #if chain\n- [pdfium `testing/utils/path_service.cpp`](https://github.com/qnx-ports/build-files/blob/445c4026dfc3abe0b2314355bb974073829e0484/ports/pdfium/patches/pdfium/0003-Implement-PathService-GetExecutableDir-for-QNX.patch#L18-L23): QNX branch added to this #if chain\n- [jdk25u `src/hotspot/cpu/x86/globalDefinitions_x86.hpp`](https://github.com/qnx-ports/jdk25u/blob/7f9f8f6b35c22200c6723285cab4ade7eb08d89c/src/hotspot/cpu/x86/globalDefinitions_x86.hpp#L51): platform test extended so QNX takes this branch\n- [openvino `src/tests/test_utils/common_test_utils/src/file_utils.cpp`](https://github.com/qnx-ports/openvino/blob/4f30f4c021f1e23e15e8a9ddb1ef397e8ff9ca12/src/tests/test_utils/common_test_utils/src/file_utils.cpp#L109): platform test extended so QNX takes this branch"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "portability",
+                  "qnx-8.0",
+                  "precedent"
+                ],
+                "tier": "A",
+                "ports": 33,
+                "seenInPorts": 43,
+                "confidence": 0.659,
+                "referenceGap": false,
+                "kind": "cond"
+              },
+              "helpUri": "https://github.com/qnx-ports/build-files/blob/445c4026dfc3abe0b2314355bb974073829e0484/ports/azure-iot-sdk-c/patches/c-utility.patch#L76-L88"
+            },
+            {
+              "id": "portcedent/precedent/cond/__linux__",
+              "name": "Precedent",
+              "shortDescription": {
+                "text": "#if __linux__: changed by 22 QNX ports"
+              },
+              "fullDescription": {
+                "text": "22 independent QNX ports edited an #if test of __linux__ so that QNX is handled (confidence 61%); the #if chain here does not mention QNX. What they did: platform test extended so QNX takes this branch (14 ports), QNX branch added to this #if chain (9), platform test changed so QNX skips this branch (3)."
+              },
+              "help": {
+                "text": "22 independent QNX ports edited an #if test of __linux__ so that QNX is handled (confidence 61%); the #if chain here does not mention QNX. What they did: platform test extended so QNX takes this branch (14 ports), QNX branch added to this #if chain (9), platform test changed so QNX skips this branch (3).\n\nPrecedents (public QNX ports):\n- jdk25u: test/jdk/java/nio/channels/FileChannel/directio/libDirectIO.c (platform test extended so QNX takes this branch) https://github.com/qnx-ports/jdk25u/blob/7f9f8f6b35c22200c6723285cab4ade7eb08d89c/test/jdk/java/nio/channels/FileChannel/directio/libDirectIO.c#L123\n- kineto: libkineto/src/ConfigLoader.cpp (platform test extended so QNX takes this branch) https://github.com/qnx-ports/kineto/blob/f4ca35a7d8e48290572186ae990e7515bacfb5d3/libkineto/src/ConfigLoader.cpp#L11\n- opencv: modules/dnn/src/vkcom/vulkan/vk_loader.cpp (platform test extended so QNX takes this branch) https://github.com/qnx-ports/opencv/blob/4863320256ff6a3878febf795d7b192dad4c82ab/modules/dnn/src/vkcom/vulkan/vk_loader.cpp#L24\n- openvino: src/plugins/intel_cpu/tests/unit/streams_info/cpu_pinning_test.cpp (platform test extended so QNX takes this branch) https://github.com/qnx-ports/openvino/blob/4f30f4c021f1e23e15e8a9ddb1ef397e8ff9ca12/src/plugins/intel_cpu/tests/unit/streams_info/cpu_pinning_test.cpp#L466\n- vsomeip: implementation/endpoints/include/local_server_endpoint_impl_receive_op.hpp (platform test extended so QNX takes this branch) https://github.com/qnx-ports/vsomeip/blob/3e01c2b669c103e68419245a7a54d34359bb830a/implementation/endpoints/include/local_server_endpoint_impl_receive_op.hpp#L69\n- chipstar: src/SPVRegister.cc (QNX branch added to this #if chain) https://github.com/qnx-ports/chipStar/blob/d3b575df8a0c9ccfb60d0809c58452a072c2d216/src/SPVRegister.cc#L62-L76\n- pistache: src/common/eventmeth.cc (platform test changed so QNX skips this branch) https://github.com/qnx-ports/pistache/blob/9dc3359fba4f6e82842b9ea80744558321361fc1/src/common/eventmeth.cc#L3552\n- emulationstation: es-app/src/ScraperCmdLine.cpp (platform test extended so QNX takes this branch) https://github.com/qnx-ports/EmulationStation/blob/68675d5dc0a1026cc71bd8403fc8a636e3d2cffc/es-app/src/ScraperCmdLine.cpp#L8",
+                "markdown": "22 independent QNX ports edited an #if test of __linux__ so that QNX is handled (confidence 61%); the #if chain here does not mention QNX. What they did: platform test extended so QNX takes this branch (14 ports), QNX branch added to this #if chain (9), platform test changed so QNX skips this branch (3).\n\n**Precedents (public QNX ports)**\n\n- [jdk25u `test/jdk/java/nio/channels/FileChannel/directio/libDirectIO.c`](https://github.com/qnx-ports/jdk25u/blob/7f9f8f6b35c22200c6723285cab4ade7eb08d89c/test/jdk/java/nio/channels/FileChannel/directio/libDirectIO.c#L123): platform test extended so QNX takes this branch\n- [kineto `libkineto/src/ConfigLoader.cpp`](https://github.com/qnx-ports/kineto/blob/f4ca35a7d8e48290572186ae990e7515bacfb5d3/libkineto/src/ConfigLoader.cpp#L11): platform test extended so QNX takes this branch\n- [opencv `modules/dnn/src/vkcom/vulkan/vk_loader.cpp`](https://github.com/qnx-ports/opencv/blob/4863320256ff6a3878febf795d7b192dad4c82ab/modules/dnn/src/vkcom/vulkan/vk_loader.cpp#L24): platform test extended so QNX takes this branch\n- [openvino `src/plugins/intel_cpu/tests/unit/streams_info/cpu_pinning_test.cpp`](https://github.com/qnx-ports/openvino/blob/4f30f4c021f1e23e15e8a9ddb1ef397e8ff9ca12/src/plugins/intel_cpu/tests/unit/streams_info/cpu_pinning_test.cpp#L466): platform test extended so QNX takes this branch\n- [vsomeip `implementation/endpoints/include/local_server_endpoint_impl_receive_op.hpp`](https://github.com/qnx-ports/vsomeip/blob/3e01c2b669c103e68419245a7a54d34359bb830a/implementation/endpoints/include/local_server_endpoint_impl_receive_op.hpp#L69): platform test extended so QNX takes this branch\n- [chipstar `src/SPVRegister.cc`](https://github.com/qnx-ports/chipStar/blob/d3b575df8a0c9ccfb60d0809c58452a072c2d216/src/SPVRegister.cc#L62-L76): QNX branch added to this #if chain\n- [pistache `src/common/eventmeth.cc`](https://github.com/qnx-ports/pistache/blob/9dc3359fba4f6e82842b9ea80744558321361fc1/src/common/eventmeth.cc#L3552): platform test changed so QNX skips this branch\n- [emulationstation `es-app/src/ScraperCmdLine.cpp`](https://github.com/qnx-ports/EmulationStation/blob/68675d5dc0a1026cc71bd8403fc8a636e3d2cffc/es-app/src/ScraperCmdLine.cpp#L8): platform test extended so QNX takes this branch"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "portability",
+                  "qnx-8.0",
+                  "precedent"
+                ],
+                "tier": "A",
+                "ports": 22,
+                "seenInPorts": 34,
+                "confidence": 0.608,
+                "referenceGap": false,
+                "kind": "cond"
+              },
+              "helpUri": "https://github.com/qnx-ports/jdk25u/blob/7f9f8f6b35c22200c6723285cab4ade7eb08d89c/test/jdk/java/nio/channels/FileChannel/directio/libDirectIO.c#L123"
+            },
+            {
+              "id": "portcedent/precedent/id/SA_RESTART",
+              "name": "Precedent",
+              "shortDescription": {
+                "text": "SA_RESTART: changed by 11 QNX ports"
+              },
+              "fullDescription": {
+                "text": "11 independent QNX ports changed code that uses SA_RESTART (confidence 83%). What they did: defined by the port itself for QNX (7 ports), put behind a not-QNX guard (4), removed (1)."
+              },
+              "help": {
+                "text": "11 independent QNX ports changed code that uses SA_RESTART (confidence 83%). What they did: defined by the port itself for QNX (7 ports), put behind a not-QNX guard (4), removed (1).\n\nPrecedents (public QNX ports):\n- asio: include/boost/asio/signal_set_base.hpp (put behind a not-QNX guard) https://github.com/qnx-ports/build-files/blob/445c4026dfc3abe0b2314355bb974073829e0484/ports/boost/asio_1.82.0_qnx.patch#L9-L14\n- webrtc: libevent/signal.c (put behind a not-QNX guard) https://github.com/qnx-ports/build-files/blob/445c4026dfc3abe0b2314355bb974073829e0484/ports/webrtc/patches/third_party/0001-changes-in-third_party-for-QNX.patch#L728-L732\n- lldpd: src/daemon/priv.c (put behind a not-QNX guard) https://github.com/qnx-ports/lldpd/blob/69952c6658ef98b99591230735a721f8445d4214/src/daemon/priv.c#L902-L922\n- librealsense: third-party/rsutils/src/control-c-handler.cpp (put behind a not-QNX guard) https://github.com/qnx-ports/librealsense/blob/9a70f02035142824cdcf38c9fdf32bd19a4146fb/third-party/rsutils/src/control-c-handler.cpp#L43-L47\n- busybox: include/platform.h (defined by the port itself for QNX) https://github.com/qnx-ports/busybox/blob/85aca077ef69523ff26c119c60450bd3d2e18344/include/platform.h#L503-L517\n- jdk25u: src/hotspot/os/posix/signals_posix.cpp (defined by the port itself for QNX) https://github.com/qnx-ports/jdk25u/blob/7f9f8f6b35c22200c6723285cab4ade7eb08d89c/src/hotspot/os/posix/signals_posix.cpp#L53-L55\n- libutempter: libutempter/iface.c (defined by the port itself for QNX) https://github.com/qnx-ports/libutempter/blob/da4dbfb96d040489c8bc488919c9b4d84381f4d7/libutempter/iface.c#L25-L29\n- lighttpd1.4: src/server.c (defined by the port itself for QNX) https://github.com/qnx-ports/lighttpd1.4/blob/5e22769dcf04efb323310f973a4313822e377da5/src/server.c#L368-L376",
+                "markdown": "11 independent QNX ports changed code that uses SA_RESTART (confidence 83%). What they did: defined by the port itself for QNX (7 ports), put behind a not-QNX guard (4), removed (1).\n\n**Precedents (public QNX ports)**\n\n- [asio `include/boost/asio/signal_set_base.hpp`](https://github.com/qnx-ports/build-files/blob/445c4026dfc3abe0b2314355bb974073829e0484/ports/boost/asio_1.82.0_qnx.patch#L9-L14): put behind a not-QNX guard\n- [webrtc `libevent/signal.c`](https://github.com/qnx-ports/build-files/blob/445c4026dfc3abe0b2314355bb974073829e0484/ports/webrtc/patches/third_party/0001-changes-in-third_party-for-QNX.patch#L728-L732): put behind a not-QNX guard\n- [lldpd `src/daemon/priv.c`](https://github.com/qnx-ports/lldpd/blob/69952c6658ef98b99591230735a721f8445d4214/src/daemon/priv.c#L902-L922): put behind a not-QNX guard\n- [librealsense `third-party/rsutils/src/control-c-handler.cpp`](https://github.com/qnx-ports/librealsense/blob/9a70f02035142824cdcf38c9fdf32bd19a4146fb/third-party/rsutils/src/control-c-handler.cpp#L43-L47): put behind a not-QNX guard\n- [busybox `include/platform.h`](https://github.com/qnx-ports/busybox/blob/85aca077ef69523ff26c119c60450bd3d2e18344/include/platform.h#L503-L517): defined by the port itself for QNX\n- [jdk25u `src/hotspot/os/posix/signals_posix.cpp`](https://github.com/qnx-ports/jdk25u/blob/7f9f8f6b35c22200c6723285cab4ade7eb08d89c/src/hotspot/os/posix/signals_posix.cpp#L53-L55): defined by the port itself for QNX\n- [libutempter `libutempter/iface.c`](https://github.com/qnx-ports/libutempter/blob/da4dbfb96d040489c8bc488919c9b4d84381f4d7/libutempter/iface.c#L25-L29): defined by the port itself for QNX\n- [lighttpd1.4 `src/server.c`](https://github.com/qnx-ports/lighttpd1.4/blob/5e22769dcf04efb323310f973a4313822e377da5/src/server.c#L368-L376): defined by the port itself for QNX"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "portability",
+                  "qnx-8.0",
+                  "precedent"
+                ],
+                "tier": "A",
+                "ports": 11,
+                "seenInPorts": 12,
+                "confidence": 0.833,
+                "referenceGap": false,
+                "kind": "id"
+              },
+              "helpUri": "https://github.com/qnx-ports/build-files/blob/445c4026dfc3abe0b2314355bb974073829e0484/ports/boost/asio_1.82.0_qnx.patch#L9-L14"
+            },
+            {
+              "id": "portcedent/precedent/inc/link.h",
+              "name": "Precedent",
+              "shortDescription": {
+                "text": "<link.h>: changed by 6 QNX ports"
+              },
+              "fullDescription": {
+                "text": "6 independent QNX ports changed an #include of <link.h> (confidence 100%). What they did: put behind a not-QNX guard (6 ports). Seen in its place: <sys/link.h> (4), <sys/elf.h> (2)."
+              },
+              "help": {
+                "text": "6 independent QNX ports changed an #include of <link.h> (confidence 100%). What they did: put behind a not-QNX guard (6 ports). Seen in its place: <sys/link.h> (4), <sys/elf.h> (2).\n\nPrecedents (public QNX ports):\n- jdk25u: src/jdk.hotspot.agent/share/native/libsaproc/sadis.c (put behind a not-QNX guard) https://github.com/qnx-ports/jdk25u/blob/7f9f8f6b35c22200c6723285cab4ade7eb08d89c/src/jdk.hotspot.agent/share/native/libsaproc/sadis.c#L49-L54\n- llvm-project: libunwind/src/AddressSpace.hpp (put behind a not-QNX guard) https://github.com/qnx-ports/llvm-project/blob/f7cdf311725b02c8e6786f07358b3ddae3569239/libunwind/src/AddressSpace.hpp#L120-L124\n- openvino: src/plugins/intel_gpu/src/kernel_selector/auto_tuner.cpp (put behind a not-QNX guard) https://github.com/qnx-ports/openvino/blob/4f30f4c021f1e23e15e8a9ddb1ef397e8ff9ca12/src/plugins/intel_gpu/src/kernel_selector/auto_tuner.cpp#L35-L39\n- sudo: lib/util/getentropy.c (put behind a not-QNX guard) https://github.com/qnx-ports/sudo/blob/fa7ba6fa62b9cb56df598ecfc185bd2082570cb2/lib/util/getentropy.c#L70-L74\n- unbound: compat/getentropy_linux.c (put behind a not-QNX guard) https://github.com/qnx-ports/unbound/blob/5d76fff70001114ecfc01a14840c9dec134375f4/compat/getentropy_linux.c#L47-L49\n- glog: src/symbolize.h (put behind a not-QNX guard) https://github.com/qnx-ports/glog/blob/a527632506d63fac2eb835dfd742897cea0a056f/src/symbolize.h#L66-L72",
+                "markdown": "6 independent QNX ports changed an #include of <link.h> (confidence 100%). What they did: put behind a not-QNX guard (6 ports). Seen in its place: <sys/link.h> (4), <sys/elf.h> (2).\n\n**Precedents (public QNX ports)**\n\n- [jdk25u `src/jdk.hotspot.agent/share/native/libsaproc/sadis.c`](https://github.com/qnx-ports/jdk25u/blob/7f9f8f6b35c22200c6723285cab4ade7eb08d89c/src/jdk.hotspot.agent/share/native/libsaproc/sadis.c#L49-L54): put behind a not-QNX guard\n- [llvm-project `libunwind/src/AddressSpace.hpp`](https://github.com/qnx-ports/llvm-project/blob/f7cdf311725b02c8e6786f07358b3ddae3569239/libunwind/src/AddressSpace.hpp#L120-L124): put behind a not-QNX guard\n- [openvino `src/plugins/intel_gpu/src/kernel_selector/auto_tuner.cpp`](https://github.com/qnx-ports/openvino/blob/4f30f4c021f1e23e15e8a9ddb1ef397e8ff9ca12/src/plugins/intel_gpu/src/kernel_selector/auto_tuner.cpp#L35-L39): put behind a not-QNX guard\n- [sudo `lib/util/getentropy.c`](https://github.com/qnx-ports/sudo/blob/fa7ba6fa62b9cb56df598ecfc185bd2082570cb2/lib/util/getentropy.c#L70-L74): put behind a not-QNX guard\n- [unbound `compat/getentropy_linux.c`](https://github.com/qnx-ports/unbound/blob/5d76fff70001114ecfc01a14840c9dec134375f4/compat/getentropy_linux.c#L47-L49): put behind a not-QNX guard\n- [glog `src/symbolize.h`](https://github.com/qnx-ports/glog/blob/a527632506d63fac2eb835dfd742897cea0a056f/src/symbolize.h#L66-L72): put behind a not-QNX guard"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "portability",
+                  "qnx-8.0",
+                  "precedent"
+                ],
+                "tier": "A",
+                "ports": 6,
+                "seenInPorts": 6,
+                "confidence": 1.0,
+                "referenceGap": false,
+                "kind": "inc"
+              },
+              "helpUri": "https://github.com/qnx-ports/jdk25u/blob/7f9f8f6b35c22200c6723285cab4ade7eb08d89c/src/jdk.hotspot.agent/share/native/libsaproc/sadis.c#L49-L54"
+            },
+            {
+              "id": "portcedent/precedent/inc/sys/syscall.h",
+              "name": "Precedent",
+              "shortDescription": {
+                "text": "<sys/syscall.h>: changed by 7 QNX ports"
+              },
+              "fullDescription": {
+                "text": "7 independent QNX ports changed an #include of <sys/syscall.h> (confidence 78%). What they did: put behind a not-QNX guard (7 ports). Seen in its place: <process.h> (2)."
+              },
+              "help": {
+                "text": "7 independent QNX ports changed an #include of <sys/syscall.h> (confidence 78%). What they did: put behind a not-QNX guard (7 ports). Seen in its place: <process.h> (2).\n\nPrecedents (public QNX ports):\n- bazel: src/main/native/unix_jni.cc (put behind a not-QNX guard) https://github.com/qnx-ports/bazel/blob/cd7765dc98393530878954341a2d9c551d854450/src/main/native/unix_jni.cc#L30-L32\n- gloo: gloo/transport/tcp/buffer.cc (put behind a not-QNX guard) https://github.com/qnx-ports/gloo/blob/80a24ec9bb87af16106514401ed5ef5b1875116b/gloo/transport/tcp/buffer.cc#L13-L15\n- kineto: libkineto/src/ThreadUtil.cpp (put behind a not-QNX guard) https://github.com/qnx-ports/build-files/blob/445c4026dfc3abe0b2314355bb974073829e0484/ports/pytorch/patches/v1.13.0/kineto.patch#L9-L13\n- unbound: compat/getentropy_linux.c (put behind a not-QNX guard) https://github.com/qnx-ports/unbound/blob/5d76fff70001114ecfc01a14840c9dec134375f4/compat/getentropy_linux.c#L32-L34\n- xla: third_party/tsl/tsl/platform/default/port.cc (put behind a not-QNX guard) https://github.com/qnx-ports/xla/blob/200f7c98609cc17f97d8837a148a95aea81664b3/third_party/tsl/tsl/platform/default/port.cc#L29\n- v8: src/base/platform/platform-posix.cc (put behind a not-QNX guard) https://github.com/qnx-ports/build-files/blob/445c4026dfc3abe0b2314355bb974073829e0484/ports/pdfium/patches/v8/0001-Changes-for-QNX.patch#L81-L89\n- mimalloc: src/prim/unix/prim.c (put behind a not-QNX guard) https://github.com/qnx-ports/mimalloc/blob/393eeae6a8996013695c31ff7af84114d92fbb0e/src/prim/unix/prim.c#L51-L55",
+                "markdown": "7 independent QNX ports changed an #include of <sys/syscall.h> (confidence 78%). What they did: put behind a not-QNX guard (7 ports). Seen in its place: <process.h> (2).\n\n**Precedents (public QNX ports)**\n\n- [bazel `src/main/native/unix_jni.cc`](https://github.com/qnx-ports/bazel/blob/cd7765dc98393530878954341a2d9c551d854450/src/main/native/unix_jni.cc#L30-L32): put behind a not-QNX guard\n- [gloo `gloo/transport/tcp/buffer.cc`](https://github.com/qnx-ports/gloo/blob/80a24ec9bb87af16106514401ed5ef5b1875116b/gloo/transport/tcp/buffer.cc#L13-L15): put behind a not-QNX guard\n- [kineto `libkineto/src/ThreadUtil.cpp`](https://github.com/qnx-ports/build-files/blob/445c4026dfc3abe0b2314355bb974073829e0484/ports/pytorch/patches/v1.13.0/kineto.patch#L9-L13): put behind a not-QNX guard\n- [unbound `compat/getentropy_linux.c`](https://github.com/qnx-ports/unbound/blob/5d76fff70001114ecfc01a14840c9dec134375f4/compat/getentropy_linux.c#L32-L34): put behind a not-QNX guard\n- [xla `third_party/tsl/tsl/platform/default/port.cc`](https://github.com/qnx-ports/xla/blob/200f7c98609cc17f97d8837a148a95aea81664b3/third_party/tsl/tsl/platform/default/port.cc#L29): put behind a not-QNX guard\n- [v8 `src/base/platform/platform-posix.cc`](https://github.com/qnx-ports/build-files/blob/445c4026dfc3abe0b2314355bb974073829e0484/ports/pdfium/patches/v8/0001-Changes-for-QNX.patch#L81-L89): put behind a not-QNX guard\n- [mimalloc `src/prim/unix/prim.c`](https://github.com/qnx-ports/mimalloc/blob/393eeae6a8996013695c31ff7af84114d92fbb0e/src/prim/unix/prim.c#L51-L55): put behind a not-QNX guard"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "portability",
+                  "qnx-8.0",
+                  "precedent"
+                ],
+                "tier": "A",
+                "ports": 7,
+                "seenInPorts": 9,
+                "confidence": 0.778,
+                "referenceGap": false,
+                "kind": "inc"
+              },
+              "helpUri": "https://github.com/qnx-ports/bazel/blob/cd7765dc98393530878954341a2d9c551d854450/src/main/native/unix_jni.cc#L30-L32"
+            },
+            {
+              "id": "portcedent/precedent/lib/pthread",
+              "name": "Precedent",
+              "shortDescription": {
+                "text": "-lpthread: changed by 7 QNX ports"
+              },
+              "fullDescription": {
+                "text": "7 independent QNX ports changed a link line that names -lpthread (confidence 70%). What they did: put behind a not-QNX guard (6 ports), removed (1). Seen in its place: -lsocket (4), -lc (2)."
+              },
+              "help": {
+                "text": "7 independent QNX ports changed a link line that names -lpthread (confidence 70%). What they did: put behind a not-QNX guard (6 ports), removed (1). Seen in its place: -lsocket (4), -lc (2).\n\nPrecedents (public QNX ports):\n- capnproto: c++/src/kj/CMakeLists.txt (put behind a not-QNX guard) https://github.com/qnx-ports/capnproto/blob/a60aaee41786d4ad4cf9079364550cf3ba4e18f4/c++/src/kj/CMakeLists.txt#L84-L89\n- ntttcp-for-linux: src/CMakeLists.txt (put behind a not-QNX guard) https://github.com/qnx-ports/ntttcp-for-linux/blob/37f18bdb1552910da950b96f4768cf05ac792d3a/src/CMakeLists.txt#L23-L28\n- openvino: src/plugins/intel_gpu/src/kernel_selector/CMakeLists.txt (put behind a not-QNX guard) https://github.com/qnx-ports/openvino/blob/4f30f4c021f1e23e15e8a9ddb1ef397e8ff9ca12/src/plugins/intel_gpu/src/kernel_selector/CMakeLists.txt#L82\n- rmw: rmw/test/CMakeLists.txt (put behind a not-QNX guard) https://github.com/qnx-ports/build-files/blob/445c4026dfc3abe0b2314355bb974073829e0484/ports/ros2/ros2-humble/qnx_patches/rmw.patch#L24-L25\n- amqp-cpp: examples/CMakeLists.txt (put behind a not-QNX guard) https://github.com/qnx-ports/AMQP-CPP/blob/7a1ae88b3296345e8134047470e32b424ed607d7/examples/CMakeLists.txt#L24-L28\n- azure-iot-sdk-c: serializer/tests/serializer_e2e/CMakeLists.txt (put behind a not-QNX guard) https://github.com/qnx-ports/azure-iot-sdk-c/blob/b0b49874ada3387726ccd9e58534f627e0ad141d/serializer/tests/serializer_e2e/CMakeLists.txt#L78-L81\n- gz-transport: example/CMakeLists.txt (removed) https://github.com/qnx-ports/gz-transport/blob/8e5f2b066c6299d721185330e208a0e67954c2e5/example/CMakeLists.txt#L18",
+                "markdown": "7 independent QNX ports changed a link line that names -lpthread (confidence 70%). What they did: put behind a not-QNX guard (6 ports), removed (1). Seen in its place: -lsocket (4), -lc (2).\n\n**Precedents (public QNX ports)**\n\n- [capnproto `c++/src/kj/CMakeLists.txt`](https://github.com/qnx-ports/capnproto/blob/a60aaee41786d4ad4cf9079364550cf3ba4e18f4/c++/src/kj/CMakeLists.txt#L84-L89): put behind a not-QNX guard\n- [ntttcp-for-linux `src/CMakeLists.txt`](https://github.com/qnx-ports/ntttcp-for-linux/blob/37f18bdb1552910da950b96f4768cf05ac792d3a/src/CMakeLists.txt#L23-L28): put behind a not-QNX guard\n- [openvino `src/plugins/intel_gpu/src/kernel_selector/CMakeLists.txt`](https://github.com/qnx-ports/openvino/blob/4f30f4c021f1e23e15e8a9ddb1ef397e8ff9ca12/src/plugins/intel_gpu/src/kernel_selector/CMakeLists.txt#L82): put behind a not-QNX guard\n- [rmw `rmw/test/CMakeLists.txt`](https://github.com/qnx-ports/build-files/blob/445c4026dfc3abe0b2314355bb974073829e0484/ports/ros2/ros2-humble/qnx_patches/rmw.patch#L24-L25): put behind a not-QNX guard\n- [amqp-cpp `examples/CMakeLists.txt`](https://github.com/qnx-ports/AMQP-CPP/blob/7a1ae88b3296345e8134047470e32b424ed607d7/examples/CMakeLists.txt#L24-L28): put behind a not-QNX guard\n- [azure-iot-sdk-c `serializer/tests/serializer_e2e/CMakeLists.txt`](https://github.com/qnx-ports/azure-iot-sdk-c/blob/b0b49874ada3387726ccd9e58534f627e0ad141d/serializer/tests/serializer_e2e/CMakeLists.txt#L78-L81): put behind a not-QNX guard\n- [gz-transport `example/CMakeLists.txt`](https://github.com/qnx-ports/gz-transport/blob/8e5f2b066c6299d721185330e208a0e67954c2e5/example/CMakeLists.txt#L18): removed"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "portability",
+                  "qnx-8.0",
+                  "precedent"
+                ],
+                "tier": "A",
+                "ports": 7,
+                "seenInPorts": 10,
+                "confidence": 0.7,
+                "referenceGap": false,
+                "kind": "lib"
+              },
+              "helpUri": "https://github.com/qnx-ports/capnproto/blob/a60aaee41786d4ad4cf9079364550cf3ba4e18f4/c++/src/kj/CMakeLists.txt#L84-L89"
+            },
+            {
+              "id": "portcedent/precedent/id/DT_DIR",
+              "name": "Precedent",
+              "shortDescription": {
+                "text": "DT_DIR: changed by 6 QNX ports"
+              },
+              "fullDescription": {
+                "text": "6 independent QNX ports changed code that uses DT_DIR (confidence 75%). What they did: put behind a not-QNX guard (6 ports). Seen in its place: st_mode (5), S_ISDIR (4), _DEXTRA_FIRST (3), _DEXTRA_NEXT (3)."
+              },
+              "help": {
+                "text": "6 independent QNX ports changed code that uses DT_DIR (confidence 75%). What they did: put behind a not-QNX guard (6 ports). Seen in its place: st_mode (5), S_ISDIR (4), _DEXTRA_FIRST (3), _DEXTRA_NEXT (3).\n\nPrecedents (public QNX ports):\n- bazel: src/main/native/unix_jni.cc (put behind a not-QNX guard) https://github.com/qnx-ports/bazel/blob/cd7765dc98393530878954341a2d9c551d854450/src/main/native/unix_jni.cc#L1051-L1081\n- openvino: src/common/util/src/file_util.cpp (put behind a not-QNX guard) https://github.com/qnx-ports/openvino/blob/264a3f3fbe912df40bd5c56c405c482f463beead/src/common/util/src/file_util.cpp#L201-L230\n- mame: src/osd/modules/file/posixdir.cpp (put behind a not-QNX guard) https://github.com/qnx-ports/mame/blob/df1fe099203b7a25d5d891eb13d18f983d26ea1b/src/osd/modules/file/posixdir.cpp#L162-L185\n- tensorflow: tensorflow/lite/tools/evaluation/utils.cc (put behind a not-QNX guard) https://github.com/qnx-ports/tensorflow/blob/951ad6f8d5da9ee95e66e9b052cb215f6f47555b/tensorflow/lite/tools/evaluation/utils.cc#L86-L97\n- perfetto: src/base/file_utils.cc (put behind a not-QNX guard) https://github.com/qnx-ports/build-files/blob/445c4026dfc3abe0b2314355bb974073829e0484/ports/webrtc/patches/third_party_perfetto/0001-changes-in-perfetto-for-QNX.patch#L96-L108\n- gdal: port/cpl_vsil_unix_stdio_64.cpp (put behind a not-QNX guard) https://github.com/qnx-ports/gdal/blob/59488ef87223023e21b8036b762fb61b98e9cb44/port/cpl_vsil_unix_stdio_64.cpp#L1026",
+                "markdown": "6 independent QNX ports changed code that uses DT_DIR (confidence 75%). What they did: put behind a not-QNX guard (6 ports). Seen in its place: st_mode (5), S_ISDIR (4), _DEXTRA_FIRST (3), _DEXTRA_NEXT (3).\n\n**Precedents (public QNX ports)**\n\n- [bazel `src/main/native/unix_jni.cc`](https://github.com/qnx-ports/bazel/blob/cd7765dc98393530878954341a2d9c551d854450/src/main/native/unix_jni.cc#L1051-L1081): put behind a not-QNX guard\n- [openvino `src/common/util/src/file_util.cpp`](https://github.com/qnx-ports/openvino/blob/264a3f3fbe912df40bd5c56c405c482f463beead/src/common/util/src/file_util.cpp#L201-L230): put behind a not-QNX guard\n- [mame `src/osd/modules/file/posixdir.cpp`](https://github.com/qnx-ports/mame/blob/df1fe099203b7a25d5d891eb13d18f983d26ea1b/src/osd/modules/file/posixdir.cpp#L162-L185): put behind a not-QNX guard\n- [tensorflow `tensorflow/lite/tools/evaluation/utils.cc`](https://github.com/qnx-ports/tensorflow/blob/951ad6f8d5da9ee95e66e9b052cb215f6f47555b/tensorflow/lite/tools/evaluation/utils.cc#L86-L97): put behind a not-QNX guard\n- [perfetto `src/base/file_utils.cc`](https://github.com/qnx-ports/build-files/blob/445c4026dfc3abe0b2314355bb974073829e0484/ports/webrtc/patches/third_party_perfetto/0001-changes-in-perfetto-for-QNX.patch#L96-L108): put behind a not-QNX guard\n- [gdal `port/cpl_vsil_unix_stdio_64.cpp`](https://github.com/qnx-ports/gdal/blob/59488ef87223023e21b8036b762fb61b98e9cb44/port/cpl_vsil_unix_stdio_64.cpp#L1026): put behind a not-QNX guard"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "portability",
+                  "qnx-8.0",
+                  "precedent"
+                ],
+                "tier": "A",
+                "ports": 6,
+                "seenInPorts": 8,
+                "confidence": 0.75,
+                "referenceGap": false,
+                "kind": "id"
+              },
+              "helpUri": "https://github.com/qnx-ports/bazel/blob/cd7765dc98393530878954341a2d9c551d854450/src/main/native/unix_jni.cc#L1051-L1081"
+            },
+            {
+              "id": "portcedent/precedent/id/madvise",
+              "name": "Precedent",
+              "shortDescription": {
+                "text": "madvise: changed by 5 QNX ports"
+              },
+              "fullDescription": {
+                "text": "5 independent QNX ports changed code that uses madvise (confidence 83%). What they did: defined by the port itself for QNX (3 ports), put behind a not-QNX guard (1), replaced (1). Seen in its place: posix_madvise (5), MADV_DONTNEED (3), POSIX_MADV_DONTNEED (3), POSIX_MADV_WILLNEED (2)."
+              },
+              "help": {
+                "text": "5 independent QNX ports changed code that uses madvise (confidence 83%). What they did: defined by the port itself for QNX (3 ports), put behind a not-QNX guard (1), replaced (1). Seen in its place: posix_madvise (5), MADV_DONTNEED (3), POSIX_MADV_DONTNEED (3), POSIX_MADV_WILLNEED (2).\n\nPrecedents (public QNX ports):\n- perfetto: src/base/paged_memory.cc (defined by the port itself for QNX) https://github.com/qnx-ports/build-files/blob/445c4026dfc3abe0b2314355bb974073829e0484/ports/webrtc/patches/third_party_perfetto/0001-changes-in-perfetto-for-QNX.patch#L120-L125\n- v8: src/base/platform/platform-posix.cc (defined by the port itself for QNX) https://github.com/qnx-ports/build-files/blob/445c4026dfc3abe0b2314355bb974073829e0484/ports/pdfium/patches/v8/0001-Changes-for-QNX.patch#L67-L73\n- mimalloc: src/prim/unix/prim.c (put behind a not-QNX guard) https://github.com/qnx-ports/mimalloc/blob/393eeae6a8996013695c31ff7af84114d92fbb0e/src/prim/unix/prim.c#L159-L160\n- jdk25u: src/java.base/unix/native/libnio/MappedMemoryUtils.c (defined by the port itself for QNX) https://github.com/qnx-ports/jdk25u/blob/7f9f8f6b35c22200c6723285cab4ade7eb08d89c/src/java.base/unix/native/libnio/MappedMemoryUtils.c#L43-L54\n- executorch: extension/data_loader/mman.h (replaced) https://github.com/qnx-ports/executorch/blob/40fecd632df0a77ab7d073a7b9a234665759bf6f/extension/data_loader/mman.h#L53-L54\nLinux man page: https://man7.org/linux/man-pages/man2/madvise.2.html",
+                "markdown": "5 independent QNX ports changed code that uses madvise (confidence 83%). What they did: defined by the port itself for QNX (3 ports), put behind a not-QNX guard (1), replaced (1). Seen in its place: posix_madvise (5), MADV_DONTNEED (3), POSIX_MADV_DONTNEED (3), POSIX_MADV_WILLNEED (2).\n\n**Precedents (public QNX ports)**\n\n- [perfetto `src/base/paged_memory.cc`](https://github.com/qnx-ports/build-files/blob/445c4026dfc3abe0b2314355bb974073829e0484/ports/webrtc/patches/third_party_perfetto/0001-changes-in-perfetto-for-QNX.patch#L120-L125): defined by the port itself for QNX\n- [v8 `src/base/platform/platform-posix.cc`](https://github.com/qnx-ports/build-files/blob/445c4026dfc3abe0b2314355bb974073829e0484/ports/pdfium/patches/v8/0001-Changes-for-QNX.patch#L67-L73): defined by the port itself for QNX\n- [mimalloc `src/prim/unix/prim.c`](https://github.com/qnx-ports/mimalloc/blob/393eeae6a8996013695c31ff7af84114d92fbb0e/src/prim/unix/prim.c#L159-L160): put behind a not-QNX guard\n- [jdk25u `src/java.base/unix/native/libnio/MappedMemoryUtils.c`](https://github.com/qnx-ports/jdk25u/blob/7f9f8f6b35c22200c6723285cab4ade7eb08d89c/src/java.base/unix/native/libnio/MappedMemoryUtils.c#L43-L54): defined by the port itself for QNX\n- [executorch `extension/data_loader/mman.h`](https://github.com/qnx-ports/executorch/blob/40fecd632df0a77ab7d073a7b9a234665759bf6f/extension/data_loader/mman.h#L53-L54): replaced\n\n[Linux man page](https://man7.org/linux/man-pages/man2/madvise.2.html)"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "portability",
+                  "qnx-8.0",
+                  "precedent"
+                ],
+                "tier": "A",
+                "ports": 5,
+                "seenInPorts": 6,
+                "confidence": 0.833,
+                "referenceGap": false,
+                "kind": "id"
+              },
+              "helpUri": "https://github.com/qnx-ports/build-files/blob/445c4026dfc3abe0b2314355bb974073829e0484/ports/webrtc/patches/third_party_perfetto/0001-changes-in-perfetto-for-QNX.patch#L120-L125"
+            },
+            {
+              "id": "portcedent/precedent/id/MADV_DONTNEED",
+              "name": "Precedent",
+              "shortDescription": {
+                "text": "MADV_DONTNEED: changed by 4 QNX ports"
+              },
+              "fullDescription": {
+                "text": "4 independent QNX ports changed code that uses MADV_DONTNEED (confidence 80%). What they did: defined by the port itself for QNX (4 ports). Seen in its place: POSIX_MADV_DONTNEED (4), madvise (3), posix_madvise (3)."
+              },
+              "help": {
+                "text": "4 independent QNX ports changed code that uses MADV_DONTNEED (confidence 80%). What they did: defined by the port itself for QNX (4 ports). Seen in its place: POSIX_MADV_DONTNEED (4), madvise (3), posix_madvise (3).\n\nPrecedents (public QNX ports):\n- mimalloc: src/prim/unix/prim.c (defined by the port itself for QNX) https://github.com/qnx-ports/mimalloc/blob/393eeae6a8996013695c31ff7af84114d92fbb0e/src/prim/unix/prim.c#L335-L338\n- perfetto: src/base/paged_memory.cc (defined by the port itself for QNX) https://github.com/qnx-ports/build-files/blob/445c4026dfc3abe0b2314355bb974073829e0484/ports/webrtc/patches/third_party_perfetto/0001-changes-in-perfetto-for-QNX.patch#L120-L125\n- v8: src/base/platform/platform-posix.cc (defined by the port itself for QNX) https://github.com/qnx-ports/build-files/blob/445c4026dfc3abe0b2314355bb974073829e0484/ports/pdfium/patches/v8/0001-Changes-for-QNX.patch#L67-L73\n- jdk25u: src/java.base/unix/native/libnio/MappedMemoryUtils.c (defined by the port itself for QNX) https://github.com/qnx-ports/jdk25u/blob/7f9f8f6b35c22200c6723285cab4ade7eb08d89c/src/java.base/unix/native/libnio/MappedMemoryUtils.c#L43-L54",
+                "markdown": "4 independent QNX ports changed code that uses MADV_DONTNEED (confidence 80%). What they did: defined by the port itself for QNX (4 ports). Seen in its place: POSIX_MADV_DONTNEED (4), madvise (3), posix_madvise (3).\n\n**Precedents (public QNX ports)**\n\n- [mimalloc `src/prim/unix/prim.c`](https://github.com/qnx-ports/mimalloc/blob/393eeae6a8996013695c31ff7af84114d92fbb0e/src/prim/unix/prim.c#L335-L338): defined by the port itself for QNX\n- [perfetto `src/base/paged_memory.cc`](https://github.com/qnx-ports/build-files/blob/445c4026dfc3abe0b2314355bb974073829e0484/ports/webrtc/patches/third_party_perfetto/0001-changes-in-perfetto-for-QNX.patch#L120-L125): defined by the port itself for QNX\n- [v8 `src/base/platform/platform-posix.cc`](https://github.com/qnx-ports/build-files/blob/445c4026dfc3abe0b2314355bb974073829e0484/ports/pdfium/patches/v8/0001-Changes-for-QNX.patch#L67-L73): defined by the port itself for QNX\n- [jdk25u `src/java.base/unix/native/libnio/MappedMemoryUtils.c`](https://github.com/qnx-ports/jdk25u/blob/7f9f8f6b35c22200c6723285cab4ade7eb08d89c/src/java.base/unix/native/libnio/MappedMemoryUtils.c#L43-L54): defined by the port itself for QNX"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "portability",
+                  "qnx-8.0",
+                  "precedent"
+                ],
+                "tier": "A",
+                "ports": 4,
+                "seenInPorts": 5,
+                "confidence": 0.8,
+                "referenceGap": false,
+                "kind": "id"
+              },
+              "helpUri": "https://github.com/qnx-ports/mimalloc/blob/393eeae6a8996013695c31ff7af84114d92fbb0e/src/prim/unix/prim.c#L335-L338"
+            },
+            {
+              "id": "portcedent/precedent/flag/-march=native",
+              "name": "Precedent",
+              "shortDescription": {
+                "text": "-march=native: changed by 3 QNX ports"
+              },
+              "fullDescription": {
+                "text": "3 independent QNX ports changed a build line that passes -march=native (confidence 100%). What they did: put behind a not-QNX guard (3 ports)."
+              },
+              "help": {
+                "text": "3 independent QNX ports changed a build line that passes -march=native (confidence 100%). What they did: put behind a not-QNX guard (3 ports).\n\nPrecedents (public QNX ports):\n- gklib: GKlibSystem.cmake (put behind a not-QNX guard) https://github.com/qnx-ports/build-files/blob/445c4026dfc3abe0b2314355bb974073829e0484/ports/METIS/patches/GKlib.patch#L34-L35\n- metis: conf/gkbuild.cmake (put behind a not-QNX guard) https://github.com/qnx-ports/METIS/blob/a0fc61093e341a28ca70879e85ce243750603d86/conf/gkbuild.cmake#L34\n- rapidjson: CMakeLists.txt (put behind a not-QNX guard) https://github.com/qnx-ports/rapidjson/blob/6c152429fedd7e1701ec23efcea20fd607bce065/CMakeLists.txt#L53-L57",
+                "markdown": "3 independent QNX ports changed a build line that passes -march=native (confidence 100%). What they did: put behind a not-QNX guard (3 ports).\n\n**Precedents (public QNX ports)**\n\n- [gklib `GKlibSystem.cmake`](https://github.com/qnx-ports/build-files/blob/445c4026dfc3abe0b2314355bb974073829e0484/ports/METIS/patches/GKlib.patch#L34-L35): put behind a not-QNX guard\n- [metis `conf/gkbuild.cmake`](https://github.com/qnx-ports/METIS/blob/a0fc61093e341a28ca70879e85ce243750603d86/conf/gkbuild.cmake#L34): put behind a not-QNX guard\n- [rapidjson `CMakeLists.txt`](https://github.com/qnx-ports/rapidjson/blob/6c152429fedd7e1701ec23efcea20fd607bce065/CMakeLists.txt#L53-L57): put behind a not-QNX guard"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "portability",
+                  "qnx-8.0",
+                  "precedent"
+                ],
+                "tier": "A",
+                "ports": 3,
+                "seenInPorts": 3,
+                "confidence": 1.0,
+                "referenceGap": false,
+                "kind": "flag"
+              },
+              "helpUri": "https://github.com/qnx-ports/build-files/blob/445c4026dfc3abe0b2314355bb974073829e0484/ports/METIS/patches/GKlib.patch#L34-L35"
+            },
+            {
+              "id": "portcedent/precedent/id/statfs",
+              "name": "Precedent",
+              "shortDescription": {
+                "text": "statfs: changed by 3 QNX ports"
+              },
+              "fullDescription": {
+                "text": "3 independent QNX ports changed code that uses statfs (confidence 83%). What they did: replaced (2 ports), put behind a not-QNX guard (1). Seen in its place: statvfs (2)."
+              },
+              "help": {
+                "text": "3 independent QNX ports changed code that uses statfs (confidence 83%). What they did: replaced (2 ports), put behind a not-QNX guard (1). Seen in its place: statvfs (2).\n\nPrecedents (public QNX ports):\n- bazel: src/main/cpp/blaze_util_bsd.cc (put behind a not-QNX guard) https://github.com/qnx-ports/bazel/blob/cd7765dc98393530878954341a2d9c551d854450/src/main/cpp/blaze_util_bsd.cc#L82\n- busybox: coreutils/stat.c (replaced) https://github.com/qnx-ports/busybox/blob/85aca077ef69523ff26c119c60450bd3d2e18344/coreutils/stat.c#L233\n- jdk25u: test/jdk/java/io/File/libGetXSpace.c (replaced) https://github.com/qnx-ports/jdk25u/blob/7f9f8f6b35c22200c6723285cab4ade7eb08d89c/test/jdk/java/io/File/libGetXSpace.c#L145-L146\nUsed in QNX-only code of:\n- jdk25u: src/java.base/qnx/native/libnio/fs/QnxNativeDispatcher.c https://github.com/qnx-ports/jdk25u/blob/7f9f8f6b35c22200c6723285cab4ade7eb08d89c/src/java.base/qnx/native/libnio/fs/QnxNativeDispatcher.c#L1-L80\nLinux man page: https://man7.org/linux/man-pages/man2/statfs.2.html",
+                "markdown": "3 independent QNX ports changed code that uses statfs (confidence 83%). What they did: replaced (2 ports), put behind a not-QNX guard (1). Seen in its place: statvfs (2).\n\n**Precedents (public QNX ports)**\n\n- [bazel `src/main/cpp/blaze_util_bsd.cc`](https://github.com/qnx-ports/bazel/blob/cd7765dc98393530878954341a2d9c551d854450/src/main/cpp/blaze_util_bsd.cc#L82): put behind a not-QNX guard\n- [busybox `coreutils/stat.c`](https://github.com/qnx-ports/busybox/blob/85aca077ef69523ff26c119c60450bd3d2e18344/coreutils/stat.c#L233): replaced\n- [jdk25u `test/jdk/java/io/File/libGetXSpace.c`](https://github.com/qnx-ports/jdk25u/blob/7f9f8f6b35c22200c6723285cab4ade7eb08d89c/test/jdk/java/io/File/libGetXSpace.c#L145-L146): replaced\n\n**Used in QNX-only code of**\n\n- [jdk25u `src/java.base/qnx/native/libnio/fs/QnxNativeDispatcher.c`](https://github.com/qnx-ports/jdk25u/blob/7f9f8f6b35c22200c6723285cab4ade7eb08d89c/src/java.base/qnx/native/libnio/fs/QnxNativeDispatcher.c#L1-L80)\n\n[Linux man page](https://man7.org/linux/man-pages/man2/statfs.2.html)"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "portability",
+                  "qnx-8.0",
+                  "precedent"
+                ],
+                "tier": "A",
+                "ports": 3,
+                "seenInPorts": 3,
+                "confidence": 0.833,
+                "referenceGap": false,
+                "kind": "id"
+              },
+              "helpUri": "https://github.com/qnx-ports/bazel/blob/cd7765dc98393530878954341a2d9c551d854450/src/main/cpp/blaze_util_bsd.cc#L82"
+            },
+            {
+              "id": "portcedent/precedent/lib/dl",
+              "name": "Precedent",
+              "shortDescription": {
+                "text": "-ldl: changed by 3 QNX ports"
+              },
+              "fullDescription": {
+                "text": "3 independent QNX ports changed a link line that names -ldl (confidence 75%). What they did: put behind a not-QNX guard (3 ports)."
+              },
+              "help": {
+                "text": "3 independent QNX ports changed a link line that names -ldl (confidence 75%). What they did: put behind a not-QNX guard (3 ports).\n\nPrecedents (public QNX ports):\n- g3log: test_unit/Test.cmake (put behind a not-QNX guard) https://github.com/qnx-ports/g3log/blob/988fc607a09723dc00eb30fba5eddf59996d74e9/test_unit/Test.cmake#L102-L106\n- utpm: CMakeLists.txt (put behind a not-QNX guard) https://github.com/qnx-ports/build-files/blob/445c4026dfc3abe0b2314355bb974073829e0484/ports/azure-iot-sdk-c/patches/utpm.patch#L9-L10\n- amqp-cpp: examples/CMakeLists.txt (put behind a not-QNX guard) https://github.com/qnx-ports/AMQP-CPP/blob/7a1ae88b3296345e8134047470e32b424ed607d7/examples/CMakeLists.txt#L24-L28",
+                "markdown": "3 independent QNX ports changed a link line that names -ldl (confidence 75%). What they did: put behind a not-QNX guard (3 ports).\n\n**Precedents (public QNX ports)**\n\n- [g3log `test_unit/Test.cmake`](https://github.com/qnx-ports/g3log/blob/988fc607a09723dc00eb30fba5eddf59996d74e9/test_unit/Test.cmake#L102-L106): put behind a not-QNX guard\n- [utpm `CMakeLists.txt`](https://github.com/qnx-ports/build-files/blob/445c4026dfc3abe0b2314355bb974073829e0484/ports/azure-iot-sdk-c/patches/utpm.patch#L9-L10): put behind a not-QNX guard\n- [amqp-cpp `examples/CMakeLists.txt`](https://github.com/qnx-ports/AMQP-CPP/blob/7a1ae88b3296345e8134047470e32b424ed607d7/examples/CMakeLists.txt#L24-L28): put behind a not-QNX guard"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "portability",
+                  "qnx-8.0",
+                  "precedent"
+                ],
+                "tier": "A",
+                "ports": 3,
+                "seenInPorts": 4,
+                "confidence": 0.75,
+                "referenceGap": false,
+                "kind": "lib"
+              },
+              "helpUri": "https://github.com/qnx-ports/g3log/blob/988fc607a09723dc00eb30fba5eddf59996d74e9/test_unit/Test.cmake#L102-L106"
+            },
+            {
+              "id": "portcedent/precedent/id/DT_REG",
+              "name": "Precedent",
+              "shortDescription": {
+                "text": "DT_REG: changed by 3 QNX ports"
+              },
+              "fullDescription": {
+                "text": "3 independent QNX ports changed code that uses DT_REG (confidence 75%). What they did: put behind a not-QNX guard (3 ports). Seen in its place: S_ISDIR (2), S_ISREG (2), st_mode (2), stat (2)."
+              },
+              "help": {
+                "text": "3 independent QNX ports changed code that uses DT_REG (confidence 75%). What they did: put behind a not-QNX guard (3 ports). Seen in its place: S_ISDIR (2), S_ISREG (2), st_mode (2), stat (2).\n\nPrecedents (public QNX ports):\n- bazel: src/main/native/unix_jni.cc (put behind a not-QNX guard) https://github.com/qnx-ports/bazel/blob/cd7765dc98393530878954341a2d9c551d854450/src/main/native/unix_jni.cc#L690-L728\n- perfetto: src/base/file_utils.cc (put behind a not-QNX guard) https://github.com/qnx-ports/build-files/blob/445c4026dfc3abe0b2314355bb974073829e0484/ports/webrtc/patches/third_party_perfetto/0001-changes-in-perfetto-for-QNX.patch#L96-L108\n- gdal: port/cpl_vsil_unix_stdio_64.cpp (put behind a not-QNX guard) https://github.com/qnx-ports/gdal/blob/59488ef87223023e21b8036b762fb61b98e9cb44/port/cpl_vsil_unix_stdio_64.cpp#L1026",
+                "markdown": "3 independent QNX ports changed code that uses DT_REG (confidence 75%). What they did: put behind a not-QNX guard (3 ports). Seen in its place: S_ISDIR (2), S_ISREG (2), st_mode (2), stat (2).\n\n**Precedents (public QNX ports)**\n\n- [bazel `src/main/native/unix_jni.cc`](https://github.com/qnx-ports/bazel/blob/cd7765dc98393530878954341a2d9c551d854450/src/main/native/unix_jni.cc#L690-L728): put behind a not-QNX guard\n- [perfetto `src/base/file_utils.cc`](https://github.com/qnx-ports/build-files/blob/445c4026dfc3abe0b2314355bb974073829e0484/ports/webrtc/patches/third_party_perfetto/0001-changes-in-perfetto-for-QNX.patch#L96-L108): put behind a not-QNX guard\n- [gdal `port/cpl_vsil_unix_stdio_64.cpp`](https://github.com/qnx-ports/gdal/blob/59488ef87223023e21b8036b762fb61b98e9cb44/port/cpl_vsil_unix_stdio_64.cpp#L1026): put behind a not-QNX guard"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "portability",
+                  "qnx-8.0",
+                  "precedent"
+                ],
+                "tier": "A",
+                "ports": 3,
+                "seenInPorts": 4,
+                "confidence": 0.75,
+                "referenceGap": false,
+                "kind": "id"
+              },
+              "helpUri": "https://github.com/qnx-ports/bazel/blob/cd7765dc98393530878954341a2d9c551d854450/src/main/native/unix_jni.cc#L690-L728"
+            },
+            {
+              "id": "portcedent/precedent/inc/execinfo.h",
+              "name": "Precedent",
+              "shortDescription": {
+                "text": "<execinfo.h>: changed by 3 QNX ports"
+              },
+              "fullDescription": {
+                "text": "Every function that the Linux man-pages declare in <execinfo.h> is missing from the QNX 8.0 C Library Reference index (backtrace, backtrace_symbols, backtrace_symbols_fd). 3 independent QNX ports changed an #include of <execinfo.h> (confidence 75%). What they did: put behind a not-QNX guard (3 ports). A missing index entry is a reason to check, not proof that QNX 8.0 lacks it."
+              },
+              "help": {
+                "text": "Every function that the Linux man-pages declare in <execinfo.h> is missing from the QNX 8.0 C Library Reference index (backtrace, backtrace_symbols, backtrace_symbols_fd). 3 independent QNX ports changed an #include of <execinfo.h> (confidence 75%). What they did: put behind a not-QNX guard (3 ports). A missing index entry is a reason to check, not proof that QNX 8.0 lacks it.\n\nPrecedents (public QNX ports):\n- chipstar: src/CHIPException.hh (put behind a not-QNX guard) https://github.com/qnx-ports/chipStar/blob/d3b575df8a0c9ccfb60d0809c58452a072c2d216/src/CHIPException.hh#L40-L42\n- g3log: src/crashhandler_unix.cpp (put behind a not-QNX guard) https://github.com/qnx-ports/g3log/blob/456fcc94ba8e7fe0ccba3f326562af71867b3fb1/src/crashhandler_unix.cpp#L19-L21\n- pytorch: c10/util/Type.cpp (put behind a not-QNX guard) https://github.com/qnx-ports/pytorch/blob/2574f9c6b6ae800e5a32c8b71d183c6a2c55d311/c10/util/Type.cpp#L19-L21",
+                "markdown": "Every function that the Linux man-pages declare in <execinfo.h> is missing from the QNX 8.0 C Library Reference index (backtrace, backtrace_symbols, backtrace_symbols_fd). 3 independent QNX ports changed an #include of <execinfo.h> (confidence 75%). What they did: put behind a not-QNX guard (3 ports). A missing index entry is a reason to check, not proof that QNX 8.0 lacks it.\n\n**Precedents (public QNX ports)**\n\n- [chipstar `src/CHIPException.hh`](https://github.com/qnx-ports/chipStar/blob/d3b575df8a0c9ccfb60d0809c58452a072c2d216/src/CHIPException.hh#L40-L42): put behind a not-QNX guard\n- [g3log `src/crashhandler_unix.cpp`](https://github.com/qnx-ports/g3log/blob/456fcc94ba8e7fe0ccba3f326562af71867b3fb1/src/crashhandler_unix.cpp#L19-L21): put behind a not-QNX guard\n- [pytorch `c10/util/Type.cpp`](https://github.com/qnx-ports/pytorch/blob/2574f9c6b6ae800e5a32c8b71d183c6a2c55d311/c10/util/Type.cpp#L19-L21): put behind a not-QNX guard"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "portability",
+                  "qnx-8.0",
+                  "precedent"
+                ],
+                "tier": "A",
+                "ports": 3,
+                "seenInPorts": 4,
+                "confidence": 0.75,
+                "referenceGap": true,
+                "kind": "inc"
+              },
+              "helpUri": "https://github.com/qnx-ports/chipStar/blob/d3b575df8a0c9ccfb60d0809c58452a072c2d216/src/CHIPException.hh#L40-L42"
+            },
+            {
+              "id": "portcedent/precedent/inc/sys/auxv.h",
+              "name": "Precedent",
+              "shortDescription": {
+                "text": "<sys/auxv.h>: changed by 4 QNX ports"
+              },
+              "fullDescription": {
+                "text": "Every function that the Linux man-pages declare in <sys/auxv.h> is missing from the QNX 8.0 C Library Reference index (getauxval). 4 independent QNX ports changed an #include of <sys/auxv.h> (confidence 50%). What they did: put behind a not-QNX guard (4 ports). 1 port uses it in QNX-only code, so an implementation may exist outside the C library reference. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it."
+              },
+              "help": {
+                "text": "Every function that the Linux man-pages declare in <sys/auxv.h> is missing from the QNX 8.0 C Library Reference index (getauxval). 4 independent QNX ports changed an #include of <sys/auxv.h> (confidence 50%). What they did: put behind a not-QNX guard (4 ports). 1 port uses it in QNX-only code, so an implementation may exist outside the C library reference. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it.\n\nPrecedents (public QNX ports):\n- unbound: compat/getentropy_linux.c (put behind a not-QNX guard) https://github.com/qnx-ports/unbound/blob/5d76fff70001114ecfc01a14840c9dec134375f4/compat/getentropy_linux.c#L67-L74\n- xla: third_party/tsl/tsl/platform/cpu_info.cc (put behind a not-QNX guard) https://github.com/qnx-ports/xla/blob/200f7c98609cc17f97d8837a148a95aea81664b3/third_party/tsl/tsl/platform/cpu_info.cc#L25-L31\n- computelibrary: src/common/cpuinfo/CpuInfo.cpp (put behind a not-QNX guard) https://github.com/qnx-ports/ComputeLibrary/blob/d697c461713b219ccb7615f304d532b1f4bc7dfc/src/common/cpuinfo/CpuInfo.cpp#L48-L55\n- openvino: src/inference/src/system_conf.cpp (put behind a not-QNX guard) https://github.com/qnx-ports/openvino/blob/4f30f4c021f1e23e15e8a9ddb1ef397e8ff9ca12/src/inference/src/system_conf.cpp#L20\nUsed in QNX-only code of:\n- onednn: third_party/xbyak_aarch64/src/util_impl_qnx.h https://github.com/qnx-ports/intel-oneDNN/blob/1317aa45cae85d6f6f805adab243739b120d586c/third_party/xbyak_aarch64/src/util_impl_qnx.h#L1-L119",
+                "markdown": "Every function that the Linux man-pages declare in <sys/auxv.h> is missing from the QNX 8.0 C Library Reference index (getauxval). 4 independent QNX ports changed an #include of <sys/auxv.h> (confidence 50%). What they did: put behind a not-QNX guard (4 ports). 1 port uses it in QNX-only code, so an implementation may exist outside the C library reference. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it.\n\n**Precedents (public QNX ports)**\n\n- [unbound `compat/getentropy_linux.c`](https://github.com/qnx-ports/unbound/blob/5d76fff70001114ecfc01a14840c9dec134375f4/compat/getentropy_linux.c#L67-L74): put behind a not-QNX guard\n- [xla `third_party/tsl/tsl/platform/cpu_info.cc`](https://github.com/qnx-ports/xla/blob/200f7c98609cc17f97d8837a148a95aea81664b3/third_party/tsl/tsl/platform/cpu_info.cc#L25-L31): put behind a not-QNX guard\n- [computelibrary `src/common/cpuinfo/CpuInfo.cpp`](https://github.com/qnx-ports/ComputeLibrary/blob/d697c461713b219ccb7615f304d532b1f4bc7dfc/src/common/cpuinfo/CpuInfo.cpp#L48-L55): put behind a not-QNX guard\n- [openvino `src/inference/src/system_conf.cpp`](https://github.com/qnx-ports/openvino/blob/4f30f4c021f1e23e15e8a9ddb1ef397e8ff9ca12/src/inference/src/system_conf.cpp#L20): put behind a not-QNX guard\n\n**Used in QNX-only code of**\n\n- [onednn `third_party/xbyak_aarch64/src/util_impl_qnx.h`](https://github.com/qnx-ports/intel-oneDNN/blob/1317aa45cae85d6f6f805adab243739b120d586c/third_party/xbyak_aarch64/src/util_impl_qnx.h#L1-L119)"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "portability",
+                  "qnx-8.0",
+                  "precedent"
+                ],
+                "tier": "A",
+                "ports": 4,
+                "seenInPorts": 8,
+                "confidence": 0.5,
+                "referenceGap": true,
+                "kind": "inc"
+              },
+              "helpUri": "https://github.com/qnx-ports/unbound/blob/5d76fff70001114ecfc01a14840c9dec134375f4/compat/getentropy_linux.c#L67-L74"
+            },
+            {
+              "id": "portcedent/precedent/def/_FORTIFY_SOURCE",
+              "name": "Precedent",
+              "shortDescription": {
+                "text": "-D_FORTIFY_SOURCE: changed by 3 QNX ports"
+              },
+              "fullDescription": {
+                "text": "3 independent QNX ports changed a build line that defines -D_FORTIFY_SOURCE (confidence 60%). What they did: put behind a not-QNX guard (3 ports)."
+              },
+              "help": {
+                "text": "3 independent QNX ports changed a build line that defines -D_FORTIFY_SOURCE (confidence 60%). What they did: put behind a not-QNX guard (3 ports).\n\nPrecedents (public QNX ports):\n- onednn: cmake/SDL.cmake (put behind a not-QNX guard) https://github.com/qnx-ports/oneDNN/blob/c1599bae05ef73b51736ee1f12730dec0e3b1a45/cmake/SDL.cmake#L94\n- openttd: cmake/CompileFlags.cmake (put behind a not-QNX guard) https://github.com/qnx-ports/OpenTTD/blob/7165302057ee276a0c1b0a084f6255bd48d8a53d/cmake/CompileFlags.cmake#L29-L36\n- openvino: cmake/developer_package/compile_flags/sdl.cmake (put behind a not-QNX guard) https://github.com/qnx-ports/openvino/blob/4f30f4c021f1e23e15e8a9ddb1ef397e8ff9ca12/cmake/developer_package/compile_flags/sdl.cmake#L9-L12",
+                "markdown": "3 independent QNX ports changed a build line that defines -D_FORTIFY_SOURCE (confidence 60%). What they did: put behind a not-QNX guard (3 ports).\n\n**Precedents (public QNX ports)**\n\n- [onednn `cmake/SDL.cmake`](https://github.com/qnx-ports/oneDNN/blob/c1599bae05ef73b51736ee1f12730dec0e3b1a45/cmake/SDL.cmake#L94): put behind a not-QNX guard\n- [openttd `cmake/CompileFlags.cmake`](https://github.com/qnx-ports/OpenTTD/blob/7165302057ee276a0c1b0a084f6255bd48d8a53d/cmake/CompileFlags.cmake#L29-L36): put behind a not-QNX guard\n- [openvino `cmake/developer_package/compile_flags/sdl.cmake`](https://github.com/qnx-ports/openvino/blob/4f30f4c021f1e23e15e8a9ddb1ef397e8ff9ca12/cmake/developer_package/compile_flags/sdl.cmake#L9-L12): put behind a not-QNX guard"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "portability",
+                  "qnx-8.0",
+                  "precedent"
+                ],
+                "tier": "A",
+                "ports": 3,
+                "seenInPorts": 5,
+                "confidence": 0.6,
+                "referenceGap": false,
+                "kind": "def"
+              },
+              "helpUri": "https://github.com/qnx-ports/oneDNN/blob/c1599bae05ef73b51736ee1f12730dec0e3b1a45/cmake/SDL.cmake#L94"
+            },
+            {
+              "id": "portcedent/precedent/id/AI_ADDRCONFIG",
+              "name": "Precedent",
+              "shortDescription": {
+                "text": "AI_ADDRCONFIG: changed by 3 QNX ports"
+              },
+              "fullDescription": {
+                "text": "3 independent QNX ports changed code that uses AI_ADDRCONFIG (confidence 60%). What they did: put behind a not-QNX guard (2 ports), defined by the port itself for QNX (1)."
+              },
+              "help": {
+                "text": "3 independent QNX ports changed code that uses AI_ADDRCONFIG (confidence 60%). What they did: put behind a not-QNX guard (2 ports), defined by the port itself for QNX (1).\n\nPrecedents (public QNX ports):\n- godot: drivers/unix/ip_unix.cpp (put behind a not-QNX guard) https://github.com/qnx-ports/godot-QNX/blob/ba76ea7562d186371a487d819d96038b54597cd6/drivers/unix/ip_unix.cpp#L85-L89\n- webrtc: rtc_base/async_dns_resolver.cc (defined by the port itself for QNX) https://github.com/qnx-ports/build-files/blob/445c4026dfc3abe0b2314355bb974073829e0484/ports/webrtc/patches/webrtc/0009-exclusive-fix-for-SDP7.1-define-ARES_AI_ADDRCONFIG.patch#L18-L22\n- capnproto: c++/src/kj/async-io-test.c++ (put behind a not-QNX guard) https://github.com/qnx-ports/capnproto/blob/a60aaee41786d4ad4cf9079364550cf3ba4e18f4/c++/src/kj/async-io-test.c++#L381-L383",
+                "markdown": "3 independent QNX ports changed code that uses AI_ADDRCONFIG (confidence 60%). What they did: put behind a not-QNX guard (2 ports), defined by the port itself for QNX (1).\n\n**Precedents (public QNX ports)**\n\n- [godot `drivers/unix/ip_unix.cpp`](https://github.com/qnx-ports/godot-QNX/blob/ba76ea7562d186371a487d819d96038b54597cd6/drivers/unix/ip_unix.cpp#L85-L89): put behind a not-QNX guard\n- [webrtc `rtc_base/async_dns_resolver.cc`](https://github.com/qnx-ports/build-files/blob/445c4026dfc3abe0b2314355bb974073829e0484/ports/webrtc/patches/webrtc/0009-exclusive-fix-for-SDP7.1-define-ARES_AI_ADDRCONFIG.patch#L18-L22): defined by the port itself for QNX\n- [capnproto `c++/src/kj/async-io-test.c++`](https://github.com/qnx-ports/capnproto/blob/a60aaee41786d4ad4cf9079364550cf3ba4e18f4/c++/src/kj/async-io-test.c++#L381-L383): put behind a not-QNX guard"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "portability",
+                  "qnx-8.0",
+                  "precedent"
+                ],
+                "tier": "A",
+                "ports": 3,
+                "seenInPorts": 5,
+                "confidence": 0.6,
+                "referenceGap": false,
+                "kind": "id"
+              },
+              "helpUri": "https://github.com/qnx-ports/godot-QNX/blob/ba76ea7562d186371a487d819d96038b54597cd6/drivers/unix/ip_unix.cpp#L85-L89"
+            },
+            {
+              "id": "portcedent/precedent/cond/__GLIBC__",
+              "name": "Precedent",
+              "shortDescription": {
+                "text": "#if __GLIBC__: changed by 3 QNX ports"
+              },
+              "fullDescription": {
+                "text": "3 independent QNX ports edited an #if test of __GLIBC__ so that QNX is handled (confidence 50%); the #if chain here does not mention QNX. What they did: platform test extended so QNX takes this branch (3 ports)."
+              },
+              "help": {
+                "text": "3 independent QNX ports edited an #if test of __GLIBC__ so that QNX is handled (confidence 50%); the #if chain here does not mention QNX. What they did: platform test extended so QNX takes this branch (3 ports).\n\nPrecedents (public QNX ports):\n- busybox: include/libbb.h (platform test extended so QNX takes this branch) https://github.com/qnx-ports/busybox/blob/85aca077ef69523ff26c119c60450bd3d2e18344/include/libbb.h#L2009\n- catch2: src/catch2/internal/catch_console_colour.cpp (platform test extended so QNX takes this branch) https://github.com/qnx-ports/Catch2/blob/770a61407884292c1563c07efb66932154477909/src/catch2/internal/catch_console_colour.cpp#L164\n- opencv: modules/videoio/src/backend_plugin.cpp (platform test extended so QNX takes this branch) https://github.com/qnx-ports/build-files/blob/445c4026dfc3abe0b2314355bb974073829e0484/ports/ros2/ros2-humble/modules/opencv_vendor/opencv.patch#L141-L142",
+                "markdown": "3 independent QNX ports edited an #if test of __GLIBC__ so that QNX is handled (confidence 50%); the #if chain here does not mention QNX. What they did: platform test extended so QNX takes this branch (3 ports).\n\n**Precedents (public QNX ports)**\n\n- [busybox `include/libbb.h`](https://github.com/qnx-ports/busybox/blob/85aca077ef69523ff26c119c60450bd3d2e18344/include/libbb.h#L2009): platform test extended so QNX takes this branch\n- [catch2 `src/catch2/internal/catch_console_colour.cpp`](https://github.com/qnx-ports/Catch2/blob/770a61407884292c1563c07efb66932154477909/src/catch2/internal/catch_console_colour.cpp#L164): platform test extended so QNX takes this branch\n- [opencv `modules/videoio/src/backend_plugin.cpp`](https://github.com/qnx-ports/build-files/blob/445c4026dfc3abe0b2314355bb974073829e0484/ports/ros2/ros2-humble/modules/opencv_vendor/opencv.patch#L141-L142): platform test extended so QNX takes this branch"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "portability",
+                  "qnx-8.0",
+                  "precedent"
+                ],
+                "tier": "A",
+                "ports": 3,
+                "seenInPorts": 6,
+                "confidence": 0.5,
+                "referenceGap": false,
+                "kind": "cond"
+              },
+              "helpUri": "https://github.com/qnx-ports/busybox/blob/85aca077ef69523ff26c119c60450bd3d2e18344/include/libbb.h#L2009"
+            },
+            {
+              "id": "portcedent/gap-with-precedent/call/getauxval",
+              "name": "ReferenceGapAndPrecedent",
+              "shortDescription": {
+                "text": "getauxval(): not in the QNX 8.0 library index; changed by 2 ports"
+              },
+              "fullDescription": {
+                "text": "getauxval() is documented in the Linux man-pages but has no entry in the QNX 8.0 C Library Reference index. 2 independent QNX ports changed code that uses getauxval() (confidence 100%). What they did: put behind a not-QNX guard (2 ports). A missing index entry is a reason to check, not proof that QNX 8.0 lacks it."
+              },
+              "help": {
+                "text": "getauxval() is documented in the Linux man-pages but has no entry in the QNX 8.0 C Library Reference index. 2 independent QNX ports changed code that uses getauxval() (confidence 100%). What they did: put behind a not-QNX guard (2 ports). A missing index entry is a reason to check, not proof that QNX 8.0 lacks it.\n\nPrecedents (public QNX ports):\n- openvino: src/inference/src/system_conf.cpp (put behind a not-QNX guard) https://github.com/qnx-ports/openvino/blob/4f30f4c021f1e23e15e8a9ddb1ef397e8ff9ca12/src/inference/src/system_conf.cpp#L195\n- computelibrary: src/common/cpuinfo/CpuInfo.cpp (put behind a not-QNX guard) https://github.com/qnx-ports/ComputeLibrary/blob/d697c461713b219ccb7615f304d532b1f4bc7dfc/src/common/cpuinfo/CpuInfo.cpp#L307\nLinux man page: https://man7.org/linux/man-pages/man3/getauxval.3.html",
+                "markdown": "getauxval() is documented in the Linux man-pages but has no entry in the QNX 8.0 C Library Reference index. 2 independent QNX ports changed code that uses getauxval() (confidence 100%). What they did: put behind a not-QNX guard (2 ports). A missing index entry is a reason to check, not proof that QNX 8.0 lacks it.\n\n**Precedents (public QNX ports)**\n\n- [openvino `src/inference/src/system_conf.cpp`](https://github.com/qnx-ports/openvino/blob/4f30f4c021f1e23e15e8a9ddb1ef397e8ff9ca12/src/inference/src/system_conf.cpp#L195): put behind a not-QNX guard\n- [computelibrary `src/common/cpuinfo/CpuInfo.cpp`](https://github.com/qnx-ports/ComputeLibrary/blob/d697c461713b219ccb7615f304d532b1f4bc7dfc/src/common/cpuinfo/CpuInfo.cpp#L307): put behind a not-QNX guard\n\n[Linux man page](https://man7.org/linux/man-pages/man3/getauxval.3.html)"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "portability",
+                  "qnx-8.0",
+                  "reference gap + precedent"
+                ],
+                "tier": "B",
+                "ports": 2,
+                "seenInPorts": 2,
+                "confidence": 1.0,
+                "referenceGap": true,
+                "kind": "call"
+              },
+              "helpUri": "https://github.com/qnx-ports/openvino/blob/4f30f4c021f1e23e15e8a9ddb1ef397e8ff9ca12/src/inference/src/system_conf.cpp#L195"
+            },
+            {
+              "id": "portcedent/gap-with-precedent/call/sched_getcpu",
+              "name": "ReferenceGapAndPrecedent",
+              "shortDescription": {
+                "text": "sched_getcpu(): not in the QNX 8.0 library index; changed by 2 ports"
+              },
+              "fullDescription": {
+                "text": "sched_getcpu() is documented in the Linux man-pages but has no entry in the QNX 8.0 C Library Reference index. 2 independent QNX ports changed code that uses sched_getcpu() (confidence 100%). What they did: put behind a not-QNX guard (2 ports). Seen in its place: SchedGetCpuNum (1). A missing index entry is a reason to check, not proof that QNX 8.0 lacks it."
+              },
+              "help": {
+                "text": "sched_getcpu() is documented in the Linux man-pages but has no entry in the QNX 8.0 C Library Reference index. 2 independent QNX ports changed code that uses sched_getcpu() (confidence 100%). What they did: put behind a not-QNX guard (2 ports). Seen in its place: SchedGetCpuNum (1). A missing index entry is a reason to check, not proof that QNX 8.0 lacks it.\n\nPrecedents (public QNX ports):\n- openvino: src/inference/src/system_conf.cpp (put behind a not-QNX guard) https://github.com/qnx-ports/openvino/blob/4f30f4c021f1e23e15e8a9ddb1ef397e8ff9ca12/src/inference/src/system_conf.cpp#L449-L453\n- computelibrary: src/common/cpuinfo/CpuInfo.cpp (put behind a not-QNX guard) https://github.com/qnx-ports/ComputeLibrary/blob/d697c461713b219ccb7615f304d532b1f4bc7dfc/src/common/cpuinfo/CpuInfo.cpp#L390-L393\nLinux man page: https://man7.org/linux/man-pages/man3/sched_getcpu.3.html",
+                "markdown": "sched_getcpu() is documented in the Linux man-pages but has no entry in the QNX 8.0 C Library Reference index. 2 independent QNX ports changed code that uses sched_getcpu() (confidence 100%). What they did: put behind a not-QNX guard (2 ports). Seen in its place: SchedGetCpuNum (1). A missing index entry is a reason to check, not proof that QNX 8.0 lacks it.\n\n**Precedents (public QNX ports)**\n\n- [openvino `src/inference/src/system_conf.cpp`](https://github.com/qnx-ports/openvino/blob/4f30f4c021f1e23e15e8a9ddb1ef397e8ff9ca12/src/inference/src/system_conf.cpp#L449-L453): put behind a not-QNX guard\n- [computelibrary `src/common/cpuinfo/CpuInfo.cpp`](https://github.com/qnx-ports/ComputeLibrary/blob/d697c461713b219ccb7615f304d532b1f4bc7dfc/src/common/cpuinfo/CpuInfo.cpp#L390-L393): put behind a not-QNX guard\n\n[Linux man page](https://man7.org/linux/man-pages/man3/sched_getcpu.3.html)"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "portability",
+                  "qnx-8.0",
+                  "reference gap + precedent"
+                ],
+                "tier": "B",
+                "ports": 2,
+                "seenInPorts": 2,
+                "confidence": 1.0,
+                "referenceGap": true,
+                "kind": "call"
+              },
+              "helpUri": "https://github.com/qnx-ports/openvino/blob/4f30f4c021f1e23e15e8a9ddb1ef397e8ff9ca12/src/inference/src/system_conf.cpp#L449-L453"
+            },
+            {
+              "id": "portcedent/gap-with-precedent/call/backtrace",
+              "name": "ReferenceGapAndPrecedent",
+              "shortDescription": {
+                "text": "backtrace(): not in the QNX 8.0 library index; changed by 1 port"
+              },
+              "fullDescription": {
+                "text": "backtrace() is documented in the Linux man-pages but has no entry in the QNX 8.0 C Library Reference index. 1 QNX port changed code that uses backtrace() (confidence 100%). What they did: put behind a not-QNX guard (1 port). A missing index entry is a reason to check, not proof that QNX 8.0 lacks it."
+              },
+              "help": {
+                "text": "backtrace() is documented in the Linux man-pages but has no entry in the QNX 8.0 C Library Reference index. 1 QNX port changed code that uses backtrace() (confidence 100%). What they did: put behind a not-QNX guard (1 port). A missing index entry is a reason to check, not proof that QNX 8.0 lacks it.\n\nPrecedents (public QNX ports):\n- g3log: src/crashhandler_unix.cpp (put behind a not-QNX guard) https://github.com/qnx-ports/g3log/blob/456fcc94ba8e7fe0ccba3f326562af71867b3fb1/src/crashhandler_unix.cpp#L142-L150\nLinux man page: https://man7.org/linux/man-pages/man3/backtrace.3.html",
+                "markdown": "backtrace() is documented in the Linux man-pages but has no entry in the QNX 8.0 C Library Reference index. 1 QNX port changed code that uses backtrace() (confidence 100%). What they did: put behind a not-QNX guard (1 port). A missing index entry is a reason to check, not proof that QNX 8.0 lacks it.\n\n**Precedents (public QNX ports)**\n\n- [g3log `src/crashhandler_unix.cpp`](https://github.com/qnx-ports/g3log/blob/456fcc94ba8e7fe0ccba3f326562af71867b3fb1/src/crashhandler_unix.cpp#L142-L150): put behind a not-QNX guard\n\n[Linux man page](https://man7.org/linux/man-pages/man3/backtrace.3.html)"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "portability",
+                  "qnx-8.0",
+                  "reference gap + precedent"
+                ],
+                "tier": "B",
+                "ports": 1,
+                "seenInPorts": 1,
+                "confidence": 1.0,
+                "referenceGap": true,
+                "kind": "call"
+              },
+              "helpUri": "https://github.com/qnx-ports/g3log/blob/456fcc94ba8e7fe0ccba3f326562af71867b3fb1/src/crashhandler_unix.cpp#L142-L150"
+            },
+            {
+              "id": "portcedent/gap-with-precedent/inc/sys/vfs.h",
+              "name": "ReferenceGapAndPrecedent",
+              "shortDescription": {
+                "text": "<sys/vfs.h>: not in the QNX 8.0 library index; changed by 1 port"
+              },
+              "fullDescription": {
+                "text": "Every function that the Linux man-pages declare in <sys/vfs.h> is missing from the QNX 8.0 C Library Reference index (fstatfs, statfs). 1 QNX port changed an #include of <sys/vfs.h> (confidence 100%). What they did: put behind a not-QNX guard (1 port). A missing index entry is a reason to check, not proof that QNX 8.0 lacks it."
+              },
+              "help": {
+                "text": "Every function that the Linux man-pages declare in <sys/vfs.h> is missing from the QNX 8.0 C Library Reference index (fstatfs, statfs). 1 QNX port changed an #include of <sys/vfs.h> (confidence 100%). What they did: put behind a not-QNX guard (1 port). A missing index entry is a reason to check, not proof that QNX 8.0 lacks it.\n\nPrecedents (public QNX ports):\n- unbound: compat/getentropy_linux.c (put behind a not-QNX guard) https://github.com/qnx-ports/unbound/blob/5d76fff70001114ecfc01a14840c9dec134375f4/compat/getentropy_linux.c#L67-L74",
+                "markdown": "Every function that the Linux man-pages declare in <sys/vfs.h> is missing from the QNX 8.0 C Library Reference index (fstatfs, statfs). 1 QNX port changed an #include of <sys/vfs.h> (confidence 100%). What they did: put behind a not-QNX guard (1 port). A missing index entry is a reason to check, not proof that QNX 8.0 lacks it.\n\n**Precedents (public QNX ports)**\n\n- [unbound `compat/getentropy_linux.c`](https://github.com/qnx-ports/unbound/blob/5d76fff70001114ecfc01a14840c9dec134375f4/compat/getentropy_linux.c#L67-L74): put behind a not-QNX guard"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "portability",
+                  "qnx-8.0",
+                  "reference gap + precedent"
+                ],
+                "tier": "B",
+                "ports": 1,
+                "seenInPorts": 1,
+                "confidence": 1.0,
+                "referenceGap": true,
+                "kind": "inc"
+              },
+              "helpUri": "https://github.com/qnx-ports/unbound/blob/5d76fff70001114ecfc01a14840c9dec134375f4/compat/getentropy_linux.c#L67-L74"
+            },
+            {
+              "id": "portcedent/reference-gap/call/prctl",
+              "name": "ReferenceGap",
+              "shortDescription": {
+                "text": "prctl(): not in the QNX 8.0 library index"
+              },
+              "fullDescription": {
+                "text": "prctl() is documented in the Linux man-pages but has no entry in the QNX 8.0 C Library Reference index. No port in the index changed it; it appears unchanged in the changes of 1 port. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it."
+              },
+              "help": {
+                "text": "prctl() is documented in the Linux man-pages but has no entry in the QNX 8.0 C Library Reference index. No port in the index changed it; it appears unchanged in the changes of 1 port. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it.\n\nLinux man page: https://man7.org/linux/man-pages/man2/prctl.2.html",
+                "markdown": "prctl() is documented in the Linux man-pages but has no entry in the QNX 8.0 C Library Reference index. No port in the index changed it; it appears unchanged in the changes of 1 port. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it.\n\n\n[Linux man page](https://man7.org/linux/man-pages/man2/prctl.2.html)"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "portability",
+                  "qnx-8.0",
+                  "reference gap"
+                ],
+                "tier": "C",
+                "ports": 0,
+                "seenInPorts": 1,
+                "confidence": 0.0,
+                "referenceGap": true,
+                "kind": "call"
+              },
+              "helpUri": "https://man7.org/linux/man-pages/man2/prctl.2.html"
+            },
+            {
+              "id": "portcedent/reference-gap/call/backtrace_symbols_fd",
+              "name": "ReferenceGap",
+              "shortDescription": {
+                "text": "backtrace_symbols_fd(): not in the QNX 8.0 library index"
+              },
+              "fullDescription": {
+                "text": "backtrace_symbols_fd() is documented in the Linux man-pages but has no entry in the QNX 8.0 C Library Reference index. It does not appear in the mined port changes. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it."
+              },
+              "help": {
+                "text": "backtrace_symbols_fd() is documented in the Linux man-pages but has no entry in the QNX 8.0 C Library Reference index. It does not appear in the mined port changes. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it.\n\nLinux man page: https://man7.org/linux/man-pages/man3/backtrace_symbols_fd.3.html",
+                "markdown": "backtrace_symbols_fd() is documented in the Linux man-pages but has no entry in the QNX 8.0 C Library Reference index. It does not appear in the mined port changes. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it.\n\n\n[Linux man page](https://man7.org/linux/man-pages/man3/backtrace_symbols_fd.3.html)"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "portability",
+                  "qnx-8.0",
+                  "reference gap"
+                ],
+                "tier": "C",
+                "ports": 0,
+                "seenInPorts": 0,
+                "confidence": 0.0,
+                "referenceGap": true,
+                "kind": "call"
+              },
+              "helpUri": "https://man7.org/linux/man-pages/man3/backtrace_symbols_fd.3.html"
+            },
+            {
+              "id": "portcedent/reference-gap/call/epoll_create1",
+              "name": "ReferenceGap",
+              "shortDescription": {
+                "text": "epoll_create1(): not in the QNX 8.0 library index"
+              },
+              "fullDescription": {
+                "text": "epoll_create1() is documented in the Linux man-pages but has no entry in the QNX 8.0 C Library Reference index. No port in the index changed it; it appears unchanged in the changes of 1 port. 1 port uses it in QNX-only code, so an implementation may exist outside the C library reference. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it."
+              },
+              "help": {
+                "text": "epoll_create1() is documented in the Linux man-pages but has no entry in the QNX 8.0 C Library Reference index. No port in the index changed it; it appears unchanged in the changes of 1 port. 1 port uses it in QNX-only code, so an implementation may exist outside the C library reference. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it.\n\nUsed in QNX-only code of:\n- jdk25u: src/java.base/qnx/native/libnio/ch/EPoll.c https://github.com/qnx-ports/jdk25u/blob/7f9f8f6b35c22200c6723285cab4ade7eb08d89c/src/java.base/qnx/native/libnio/ch/EPoll.c#L1-L96\nLinux man page: https://man7.org/linux/man-pages/man2/epoll_create1.2.html",
+                "markdown": "epoll_create1() is documented in the Linux man-pages but has no entry in the QNX 8.0 C Library Reference index. No port in the index changed it; it appears unchanged in the changes of 1 port. 1 port uses it in QNX-only code, so an implementation may exist outside the C library reference. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it.\n\n\n**Used in QNX-only code of**\n\n- [jdk25u `src/java.base/qnx/native/libnio/ch/EPoll.c`](https://github.com/qnx-ports/jdk25u/blob/7f9f8f6b35c22200c6723285cab4ade7eb08d89c/src/java.base/qnx/native/libnio/ch/EPoll.c#L1-L96)\n\n[Linux man page](https://man7.org/linux/man-pages/man2/epoll_create1.2.html)"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "portability",
+                  "qnx-8.0",
+                  "reference gap"
+                ],
+                "tier": "C",
+                "ports": 0,
+                "seenInPorts": 1,
+                "confidence": 0.0,
+                "referenceGap": true,
+                "kind": "call"
+              },
+              "helpUri": "https://man7.org/linux/man-pages/man2/epoll_create1.2.html"
+            },
+            {
+              "id": "portcedent/reference-gap/call/epoll_ctl",
+              "name": "ReferenceGap",
+              "shortDescription": {
+                "text": "epoll_ctl(): not in the QNX 8.0 library index"
+              },
+              "fullDescription": {
+                "text": "epoll_ctl() is documented in the Linux man-pages but has no entry in the QNX 8.0 C Library Reference index. No port in the index changed it; it appears unchanged in the changes of 1 port. 1 port uses it in QNX-only code, so an implementation may exist outside the C library reference. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it."
+              },
+              "help": {
+                "text": "epoll_ctl() is documented in the Linux man-pages but has no entry in the QNX 8.0 C Library Reference index. No port in the index changed it; it appears unchanged in the changes of 1 port. 1 port uses it in QNX-only code, so an implementation may exist outside the C library reference. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it.\n\nUsed in QNX-only code of:\n- jdk25u: src/java.base/qnx/native/libnio/ch/EPoll.c https://github.com/qnx-ports/jdk25u/blob/7f9f8f6b35c22200c6723285cab4ade7eb08d89c/src/java.base/qnx/native/libnio/ch/EPoll.c#L1-L96\nLinux man page: https://man7.org/linux/man-pages/man2/epoll_ctl.2.html",
+                "markdown": "epoll_ctl() is documented in the Linux man-pages but has no entry in the QNX 8.0 C Library Reference index. No port in the index changed it; it appears unchanged in the changes of 1 port. 1 port uses it in QNX-only code, so an implementation may exist outside the C library reference. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it.\n\n\n**Used in QNX-only code of**\n\n- [jdk25u `src/java.base/qnx/native/libnio/ch/EPoll.c`](https://github.com/qnx-ports/jdk25u/blob/7f9f8f6b35c22200c6723285cab4ade7eb08d89c/src/java.base/qnx/native/libnio/ch/EPoll.c#L1-L96)\n\n[Linux man page](https://man7.org/linux/man-pages/man2/epoll_ctl.2.html)"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "portability",
+                  "qnx-8.0",
+                  "reference gap"
+                ],
+                "tier": "C",
+                "ports": 0,
+                "seenInPorts": 1,
+                "confidence": 0.0,
+                "referenceGap": true,
+                "kind": "call"
+              },
+              "helpUri": "https://man7.org/linux/man-pages/man2/epoll_ctl.2.html"
+            },
+            {
+              "id": "portcedent/reference-gap/call/epoll_wait",
+              "name": "ReferenceGap",
+              "shortDescription": {
+                "text": "epoll_wait(): not in the QNX 8.0 library index"
+              },
+              "fullDescription": {
+                "text": "epoll_wait() is documented in the Linux man-pages but has no entry in the QNX 8.0 C Library Reference index. No port in the index changed it; it appears unchanged in the changes of 1 port. 1 port uses it in QNX-only code, so an implementation may exist outside the C library reference. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it."
+              },
+              "help": {
+                "text": "epoll_wait() is documented in the Linux man-pages but has no entry in the QNX 8.0 C Library Reference index. No port in the index changed it; it appears unchanged in the changes of 1 port. 1 port uses it in QNX-only code, so an implementation may exist outside the C library reference. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it.\n\nUsed in QNX-only code of:\n- jdk25u: src/java.base/qnx/native/libnio/ch/EPoll.c https://github.com/qnx-ports/jdk25u/blob/7f9f8f6b35c22200c6723285cab4ade7eb08d89c/src/java.base/qnx/native/libnio/ch/EPoll.c#L1-L96\nLinux man page: https://man7.org/linux/man-pages/man2/epoll_wait.2.html",
+                "markdown": "epoll_wait() is documented in the Linux man-pages but has no entry in the QNX 8.0 C Library Reference index. No port in the index changed it; it appears unchanged in the changes of 1 port. 1 port uses it in QNX-only code, so an implementation may exist outside the C library reference. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it.\n\n\n**Used in QNX-only code of**\n\n- [jdk25u `src/java.base/qnx/native/libnio/ch/EPoll.c`](https://github.com/qnx-ports/jdk25u/blob/7f9f8f6b35c22200c6723285cab4ade7eb08d89c/src/java.base/qnx/native/libnio/ch/EPoll.c#L1-L96)\n\n[Linux man page](https://man7.org/linux/man-pages/man2/epoll_wait.2.html)"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "portability",
+                  "qnx-8.0",
+                  "reference gap"
+                ],
+                "tier": "C",
+                "ports": 0,
+                "seenInPorts": 1,
+                "confidence": 0.0,
+                "referenceGap": true,
+                "kind": "call"
+              },
+              "helpUri": "https://man7.org/linux/man-pages/man2/epoll_wait.2.html"
+            },
+            {
+              "id": "portcedent/reference-gap/call/eventfd",
+              "name": "ReferenceGap",
+              "shortDescription": {
+                "text": "eventfd(): not in the QNX 8.0 library index"
+              },
+              "fullDescription": {
+                "text": "eventfd() is documented in the Linux man-pages but has no entry in the QNX 8.0 C Library Reference index. No port in the index changed it; it appears unchanged in the changes of 1 port. 1 port uses it in QNX-only code, so an implementation may exist outside the C library reference. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it."
+              },
+              "help": {
+                "text": "eventfd() is documented in the Linux man-pages but has no entry in the QNX 8.0 C Library Reference index. No port in the index changed it; it appears unchanged in the changes of 1 port. 1 port uses it in QNX-only code, so an implementation may exist outside the C library reference. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it.\n\nUsed in QNX-only code of:\n- jdk25u: src/java.base/qnx/native/libnio/ch/EventFD.c https://github.com/qnx-ports/jdk25u/blob/7f9f8f6b35c22200c6723285cab4ade7eb08d89c/src/java.base/qnx/native/libnio/ch/EventFD.c#L1-L54\nLinux man page: https://man7.org/linux/man-pages/man2/eventfd.2.html",
+                "markdown": "eventfd() is documented in the Linux man-pages but has no entry in the QNX 8.0 C Library Reference index. No port in the index changed it; it appears unchanged in the changes of 1 port. 1 port uses it in QNX-only code, so an implementation may exist outside the C library reference. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it.\n\n\n**Used in QNX-only code of**\n\n- [jdk25u `src/java.base/qnx/native/libnio/ch/EventFD.c`](https://github.com/qnx-ports/jdk25u/blob/7f9f8f6b35c22200c6723285cab4ade7eb08d89c/src/java.base/qnx/native/libnio/ch/EventFD.c#L1-L54)\n\n[Linux man page](https://man7.org/linux/man-pages/man2/eventfd.2.html)"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "portability",
+                  "qnx-8.0",
+                  "reference gap"
+                ],
+                "tier": "C",
+                "ports": 0,
+                "seenInPorts": 1,
+                "confidence": 0.0,
+                "referenceGap": true,
+                "kind": "call"
+              },
+              "helpUri": "https://man7.org/linux/man-pages/man2/eventfd.2.html"
+            },
+            {
+              "id": "portcedent/reference-gap/call/pthread_attr_setaffinity_np",
+              "name": "ReferenceGap",
+              "shortDescription": {
+                "text": "pthread_attr_setaffinity_np(): not in the QNX 8.0 library index"
+              },
+              "fullDescription": {
+                "text": "pthread_attr_setaffinity_np() is documented in the Linux man-pages but has no entry in the QNX 8.0 C Library Reference index. It does not appear in the mined port changes. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it."
+              },
+              "help": {
+                "text": "pthread_attr_setaffinity_np() is documented in the Linux man-pages but has no entry in the QNX 8.0 C Library Reference index. It does not appear in the mined port changes. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it.\n\nLinux man page: https://man7.org/linux/man-pages/man3/pthread_attr_setaffinity_np.3.html",
+                "markdown": "pthread_attr_setaffinity_np() is documented in the Linux man-pages but has no entry in the QNX 8.0 C Library Reference index. It does not appear in the mined port changes. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it.\n\n\n[Linux man page](https://man7.org/linux/man-pages/man3/pthread_attr_setaffinity_np.3.html)"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "portability",
+                  "qnx-8.0",
+                  "reference gap"
+                ],
+                "tier": "C",
+                "ports": 0,
+                "seenInPorts": 0,
+                "confidence": 0.0,
+                "referenceGap": true,
+                "kind": "call"
+              },
+              "helpUri": "https://man7.org/linux/man-pages/man3/pthread_attr_setaffinity_np.3.html"
+            },
+            {
+              "id": "portcedent/reference-gap/call/sendfile",
+              "name": "ReferenceGap",
+              "shortDescription": {
+                "text": "sendfile(): not in the QNX 8.0 library index"
+              },
+              "fullDescription": {
+                "text": "sendfile() is documented in the Linux man-pages but has no entry in the QNX 8.0 C Library Reference index. No port in the index changed it; it appears unchanged in the changes of 1 port. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it."
+              },
+              "help": {
+                "text": "sendfile() is documented in the Linux man-pages but has no entry in the QNX 8.0 C Library Reference index. No port in the index changed it; it appears unchanged in the changes of 1 port. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it.\n\nLinux man page: https://man7.org/linux/man-pages/man2/sendfile.2.html",
+                "markdown": "sendfile() is documented in the Linux man-pages but has no entry in the QNX 8.0 C Library Reference index. No port in the index changed it; it appears unchanged in the changes of 1 port. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it.\n\n\n[Linux man page](https://man7.org/linux/man-pages/man2/sendfile.2.html)"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "portability",
+                  "qnx-8.0",
+                  "reference gap"
+                ],
+                "tier": "C",
+                "ports": 0,
+                "seenInPorts": 1,
+                "confidence": 0.0,
+                "referenceGap": true,
+                "kind": "call"
+              },
+              "helpUri": "https://man7.org/linux/man-pages/man2/sendfile.2.html"
+            },
+            {
+              "id": "portcedent/reference-gap/call/signalfd",
+              "name": "ReferenceGap",
+              "shortDescription": {
+                "text": "signalfd(): not in the QNX 8.0 library index"
+              },
+              "fullDescription": {
+                "text": "signalfd() is documented in the Linux man-pages but has no entry in the QNX 8.0 C Library Reference index. It does not appear in the mined port changes. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it."
+              },
+              "help": {
+                "text": "signalfd() is documented in the Linux man-pages but has no entry in the QNX 8.0 C Library Reference index. It does not appear in the mined port changes. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it.\n\nLinux man page: https://man7.org/linux/man-pages/man2/signalfd.2.html",
+                "markdown": "signalfd() is documented in the Linux man-pages but has no entry in the QNX 8.0 C Library Reference index. It does not appear in the mined port changes. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it.\n\n\n[Linux man page](https://man7.org/linux/man-pages/man2/signalfd.2.html)"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "portability",
+                  "qnx-8.0",
+                  "reference gap"
+                ],
+                "tier": "C",
+                "ports": 0,
+                "seenInPorts": 0,
+                "confidence": 0.0,
+                "referenceGap": true,
+                "kind": "call"
+              },
+              "helpUri": "https://man7.org/linux/man-pages/man2/signalfd.2.html"
+            },
+            {
+              "id": "portcedent/reference-gap/inc/sys/epoll.h",
+              "name": "ReferenceGap",
+              "shortDescription": {
+                "text": "<sys/epoll.h>: not in the QNX 8.0 library index"
+              },
+              "fullDescription": {
+                "text": "Every function that the Linux man-pages declare in <sys/epoll.h> is missing from the QNX 8.0 C Library Reference index (epoll_create, epoll_create1, epoll_ctl, epoll_pwait, epoll_pwait2, epoll_wait). No port in the index changed it; it appears unchanged in the changes of 1 port. 1 port uses it in QNX-only code, so an implementation may exist outside the C library reference. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it."
+              },
+              "help": {
+                "text": "Every function that the Linux man-pages declare in <sys/epoll.h> is missing from the QNX 8.0 C Library Reference index (epoll_create, epoll_create1, epoll_ctl, epoll_pwait, epoll_pwait2, epoll_wait). No port in the index changed it; it appears unchanged in the changes of 1 port. 1 port uses it in QNX-only code, so an implementation may exist outside the C library reference. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it.\n\nUsed in QNX-only code of:\n- jdk25u: src/java.base/qnx/native/libnio/ch/EPoll.c https://github.com/qnx-ports/jdk25u/blob/7f9f8f6b35c22200c6723285cab4ade7eb08d89c/src/java.base/qnx/native/libnio/ch/EPoll.c#L1-L96",
+                "markdown": "Every function that the Linux man-pages declare in <sys/epoll.h> is missing from the QNX 8.0 C Library Reference index (epoll_create, epoll_create1, epoll_ctl, epoll_pwait, epoll_pwait2, epoll_wait). No port in the index changed it; it appears unchanged in the changes of 1 port. 1 port uses it in QNX-only code, so an implementation may exist outside the C library reference. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it.\n\n\n**Used in QNX-only code of**\n\n- [jdk25u `src/java.base/qnx/native/libnio/ch/EPoll.c`](https://github.com/qnx-ports/jdk25u/blob/7f9f8f6b35c22200c6723285cab4ade7eb08d89c/src/java.base/qnx/native/libnio/ch/EPoll.c#L1-L96)"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "portability",
+                  "qnx-8.0",
+                  "reference gap"
+                ],
+                "tier": "C",
+                "ports": 0,
+                "seenInPorts": 1,
+                "confidence": 0.0,
+                "referenceGap": true,
+                "kind": "inc"
+              }
+            },
+            {
+              "id": "portcedent/reference-gap/inc/sys/eventfd.h",
+              "name": "ReferenceGap",
+              "shortDescription": {
+                "text": "<sys/eventfd.h>: not in the QNX 8.0 library index"
+              },
+              "fullDescription": {
+                "text": "Every function that the Linux man-pages declare in <sys/eventfd.h> is missing from the QNX 8.0 C Library Reference index (eventfd). No port in the index changed it; it appears unchanged in the changes of 1 port. 1 port uses it in QNX-only code, so an implementation may exist outside the C library reference. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it."
+              },
+              "help": {
+                "text": "Every function that the Linux man-pages declare in <sys/eventfd.h> is missing from the QNX 8.0 C Library Reference index (eventfd). No port in the index changed it; it appears unchanged in the changes of 1 port. 1 port uses it in QNX-only code, so an implementation may exist outside the C library reference. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it.\n\nUsed in QNX-only code of:\n- jdk25u: src/java.base/qnx/native/libnio/ch/EventFD.c https://github.com/qnx-ports/jdk25u/blob/7f9f8f6b35c22200c6723285cab4ade7eb08d89c/src/java.base/qnx/native/libnio/ch/EventFD.c#L1-L54",
+                "markdown": "Every function that the Linux man-pages declare in <sys/eventfd.h> is missing from the QNX 8.0 C Library Reference index (eventfd). No port in the index changed it; it appears unchanged in the changes of 1 port. 1 port uses it in QNX-only code, so an implementation may exist outside the C library reference. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it.\n\n\n**Used in QNX-only code of**\n\n- [jdk25u `src/java.base/qnx/native/libnio/ch/EventFD.c`](https://github.com/qnx-ports/jdk25u/blob/7f9f8f6b35c22200c6723285cab4ade7eb08d89c/src/java.base/qnx/native/libnio/ch/EventFD.c#L1-L54)"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "portability",
+                  "qnx-8.0",
+                  "reference gap"
+                ],
+                "tier": "C",
+                "ports": 0,
+                "seenInPorts": 1,
+                "confidence": 0.0,
+                "referenceGap": true,
+                "kind": "inc"
+              }
+            },
+            {
+              "id": "portcedent/reference-gap/inc/sys/sendfile.h",
+              "name": "ReferenceGap",
+              "shortDescription": {
+                "text": "<sys/sendfile.h>: not in the QNX 8.0 library index"
+              },
+              "fullDescription": {
+                "text": "Every function that the Linux man-pages declare in <sys/sendfile.h> is missing from the QNX 8.0 C Library Reference index (sendfile). It does not appear in the mined port changes. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it."
+              },
+              "help": {
+                "text": "Every function that the Linux man-pages declare in <sys/sendfile.h> is missing from the QNX 8.0 C Library Reference index (sendfile). It does not appear in the mined port changes. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it.\n",
+                "markdown": "Every function that the Linux man-pages declare in <sys/sendfile.h> is missing from the QNX 8.0 C Library Reference index (sendfile). It does not appear in the mined port changes. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it.\n"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "portability",
+                  "qnx-8.0",
+                  "reference gap"
+                ],
+                "tier": "C",
+                "ports": 0,
+                "seenInPorts": 0,
+                "confidence": 0.0,
+                "referenceGap": true,
+                "kind": "inc"
+              }
+            },
+            {
+              "id": "portcedent/reference-gap/inc/sys/signalfd.h",
+              "name": "ReferenceGap",
+              "shortDescription": {
+                "text": "<sys/signalfd.h>: not in the QNX 8.0 library index"
+              },
+              "fullDescription": {
+                "text": "Every function that the Linux man-pages declare in <sys/signalfd.h> is missing from the QNX 8.0 C Library Reference index (signalfd). It does not appear in the mined port changes. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it."
+              },
+              "help": {
+                "text": "Every function that the Linux man-pages declare in <sys/signalfd.h> is missing from the QNX 8.0 C Library Reference index (signalfd). It does not appear in the mined port changes. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it.\n",
+                "markdown": "Every function that the Linux man-pages declare in <sys/signalfd.h> is missing from the QNX 8.0 C Library Reference index (signalfd). It does not appear in the mined port changes. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it.\n"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "portability",
+                  "qnx-8.0",
+                  "reference gap"
+                ],
+                "tier": "C",
+                "ports": 0,
+                "seenInPorts": 0,
+                "confidence": 0.0,
+                "referenceGap": true,
+                "kind": "inc"
+              }
+            },
+            {
+              "id": "portcedent/reference-gap/inc/sys/timerfd.h",
+              "name": "ReferenceGap",
+              "shortDescription": {
+                "text": "<sys/timerfd.h>: not in the QNX 8.0 library index"
+              },
+              "fullDescription": {
+                "text": "Every function that the Linux man-pages declare in <sys/timerfd.h> is missing from the QNX 8.0 C Library Reference index (timerfd_create, timerfd_gettime, timerfd_settime). It does not appear in the mined port changes. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it."
+              },
+              "help": {
+                "text": "Every function that the Linux man-pages declare in <sys/timerfd.h> is missing from the QNX 8.0 C Library Reference index (timerfd_create, timerfd_gettime, timerfd_settime). It does not appear in the mined port changes. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it.\n",
+                "markdown": "Every function that the Linux man-pages declare in <sys/timerfd.h> is missing from the QNX 8.0 C Library Reference index (timerfd_create, timerfd_gettime, timerfd_settime). It does not appear in the mined port changes. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it.\n"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "portability",
+                  "qnx-8.0",
+                  "reference gap"
+                ],
+                "tier": "C",
+                "ports": 0,
+                "seenInPorts": 0,
+                "confidence": 0.0,
+                "referenceGap": true,
+                "kind": "inc"
+              }
+            },
+            {
+              "id": "portcedent/reference-gap/call/timerfd_create",
+              "name": "ReferenceGap",
+              "shortDescription": {
+                "text": "timerfd_create(): not in the QNX 8.0 library index"
+              },
+              "fullDescription": {
+                "text": "timerfd_create() is documented in the Linux man-pages but has no entry in the QNX 8.0 C Library Reference index. It does not appear in the mined port changes. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it."
+              },
+              "help": {
+                "text": "timerfd_create() is documented in the Linux man-pages but has no entry in the QNX 8.0 C Library Reference index. It does not appear in the mined port changes. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it.\n\nLinux man page: https://man7.org/linux/man-pages/man2/timerfd_create.2.html",
+                "markdown": "timerfd_create() is documented in the Linux man-pages but has no entry in the QNX 8.0 C Library Reference index. It does not appear in the mined port changes. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it.\n\n\n[Linux man page](https://man7.org/linux/man-pages/man2/timerfd_create.2.html)"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "portability",
+                  "qnx-8.0",
+                  "reference gap"
+                ],
+                "tier": "C",
+                "ports": 0,
+                "seenInPorts": 0,
+                "confidence": 0.0,
+                "referenceGap": true,
+                "kind": "call"
+              },
+              "helpUri": "https://man7.org/linux/man-pages/man2/timerfd_create.2.html"
+            },
+            {
+              "id": "portcedent/reference-gap/call/timerfd_settime",
+              "name": "ReferenceGap",
+              "shortDescription": {
+                "text": "timerfd_settime(): not in the QNX 8.0 library index"
+              },
+              "fullDescription": {
+                "text": "timerfd_settime() is documented in the Linux man-pages but has no entry in the QNX 8.0 C Library Reference index. It does not appear in the mined port changes. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it."
+              },
+              "help": {
+                "text": "timerfd_settime() is documented in the Linux man-pages but has no entry in the QNX 8.0 C Library Reference index. It does not appear in the mined port changes. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it.\n\nLinux man page: https://man7.org/linux/man-pages/man2/timerfd_settime.2.html",
+                "markdown": "timerfd_settime() is documented in the Linux man-pages but has no entry in the QNX 8.0 C Library Reference index. It does not appear in the mined port changes. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it.\n\n\n[Linux man page](https://man7.org/linux/man-pages/man2/timerfd_settime.2.html)"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "portability",
+                  "qnx-8.0",
+                  "reference gap"
+                ],
+                "tier": "C",
+                "ports": 0,
+                "seenInPorts": 0,
+                "confidence": 0.0,
+                "referenceGap": true,
+                "kind": "call"
+              },
+              "helpUri": "https://man7.org/linux/man-pages/man2/timerfd_settime.2.html"
+            }
+          ]
+        }
+      },
+      "columnKind": "unicodeCodePoints",
+      "properties": {
+        "target": "QNX 8.0",
+        "options": {
+          "min_ports": 3,
+          "min_confidence": 0.5,
+          "reference_gap": true,
+          "exclude": []
+        },
+        "summary": {
+          "files_scanned": 10,
+          "c_files": 8,
+          "build_files": 2,
+          "lines": 721,
+          "findings": 45,
+          "constructs": 38,
+          "warnings": 24,
+          "notes": 21,
+          "findings_by_tier": {
+            "A": 24,
+            "B": 4,
+            "C": 17
+          },
+          "constructs_by_tier": {
+            "A": 18,
+            "B": 4,
+            "C": 16
+          },
+          "files_with_findings": 8,
+          "below_thresholds": {
+            "constructs": 16,
+            "findings": 17
+          },
+          "already_handled": {
+            "excluded_for_qnx": 0,
+            "qnx_aware_tests": 1,
+            "qnx_only_lines": 0,
+            "defined_in_tree": 0
+          },
+          "files_skipped": 0
+        }
+      },
+      "results": [
+        {
+          "ruleId": "portcedent/precedent/cond/__APPLE__",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "#if __APPLE__: 33 independent QNX ports edited an #if test of __APPLE__ so that QNX is handled (confidence 66%); the #if chain here does not mention QNX. What they did: QNX branch added to this #if chain (15 ports), platform test changed so QNX skips this branch (15), platform test extended so QNX takes this branch (15)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/tickerd/src/platform.h",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 13,
+                  "startColumn": 15
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "portcedent/v1": "portcedent/precedent/cond/__APPLE__|examples/tickerd/src/platform.h|#elif defined(__APPLE__)"
+          }
+        },
+        {
+          "ruleId": "portcedent/precedent/cond/__linux__",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "#if __linux__: 22 independent QNX ports edited an #if test of __linux__ so that QNX is handled (confidence 61%); the #if chain here does not mention QNX. What they did: platform test extended so QNX takes this branch (14 ports), QNX branch added to this #if chain (9), platform test changed so QNX skips this branch (3)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/tickerd/src/platform.h",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 9,
+                  "startColumn": 13
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "portcedent/v1": "portcedent/precedent/cond/__linux__|examples/tickerd/src/platform.h|#if defined(__linux__)"
+          }
+        },
+        {
+          "ruleId": "portcedent/precedent/id/SA_RESTART",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "SA_RESTART: 11 independent QNX ports changed code that uses SA_RESTART (confidence 83%). What they did: defined by the port itself for QNX (7 ports), put behind a not-QNX guard (4), removed (1)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/tickerd/src/crash.c",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 45,
+                  "startColumn": 32
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "portcedent/v1": "portcedent/precedent/id/SA_RESTART|examples/tickerd/src/crash.c|sa.sa_flags = SA_SIGINFO | SA_RESTART | SA_ONSTACK;"
+          }
+        },
+        {
+          "ruleId": "portcedent/precedent/inc/link.h",
+          "ruleIndex": 3,
+          "level": "warning",
+          "message": {
+            "text": "<link.h>: 6 independent QNX ports changed an #include of <link.h> (confidence 100%). What they did: put behind a not-QNX guard (6 ports). Seen in its place: <sys/link.h> (4), <sys/elf.h> (2)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/tickerd/src/crash.c",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 11,
+                  "startColumn": 11
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "portcedent/v1": "portcedent/precedent/inc/link.h|examples/tickerd/src/crash.c|#include <link.h>"
+          }
+        },
+        {
+          "ruleId": "portcedent/precedent/inc/sys/syscall.h",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "<sys/syscall.h>: 7 independent QNX ports changed an #include of <sys/syscall.h> (confidence 78%). What they did: put behind a not-QNX guard (7 ports). Seen in its place: <process.h> (2)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/tickerd/src/threads.c",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 8,
+                  "startColumn": 11
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "portcedent/v1": "portcedent/precedent/inc/sys/syscall.h|examples/tickerd/src/threads.c|#include <sys/syscall.h>"
+          }
+        },
+        {
+          "ruleId": "portcedent/precedent/lib/pthread",
+          "ruleIndex": 5,
+          "level": "warning",
+          "message": {
+            "text": "-lpthread: 7 independent QNX ports changed a link line that names -lpthread (confidence 70%). What they did: put behind a not-QNX guard (6 ports), removed (1). Seen in its place: -lsocket (4), -lc (2)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/tickerd/CMakeLists.txt",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 18,
+                  "startColumn": 31
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "portcedent/v1": "portcedent/precedent/lib/pthread|examples/tickerd/CMakeLists.txt|target_link_libraries(tickerd pthread rt dl)"
+          }
+        },
+        {
+          "ruleId": "portcedent/precedent/lib/pthread",
+          "ruleIndex": 5,
+          "level": "warning",
+          "message": {
+            "text": "-lpthread: 7 independent QNX ports changed a link line that names -lpthread (confidence 70%). What they did: put behind a not-QNX guard (6 ports), removed (1). Seen in its place: -lsocket (4), -lc (2)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/tickerd/Makefile",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 7,
+                  "startColumn": 14
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "portcedent/v1": "portcedent/precedent/lib/pthread|examples/tickerd/Makefile|LDLIBS  += -lpthread -lrt -ldl"
+          }
+        },
+        {
+          "ruleId": "portcedent/precedent/id/DT_DIR",
+          "ruleIndex": 6,
+          "level": "warning",
+          "message": {
+            "text": "DT_DIR: 6 independent QNX ports changed code that uses DT_DIR (confidence 75%). What they did: put behind a not-QNX guard (6 ports). Seen in its place: st_mode (5), S_ISDIR (4), _DEXTRA_FIRST (3), _DEXTRA_NEXT (3)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/tickerd/src/fsutil.c",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 26,
+                  "startColumn": 27
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "portcedent/v1": "portcedent/precedent/id/DT_DIR|examples/tickerd/src/fsutil.c|if (de->d_type == DT_DIR || de->d_type == DT_LNK)"
+          }
+        },
+        {
+          "ruleId": "portcedent/precedent/id/madvise",
+          "ruleIndex": 7,
+          "level": "warning",
+          "message": {
+            "text": "madvise: 5 independent QNX ports changed code that uses madvise (confidence 83%). What they did: defined by the port itself for QNX (3 ports), put behind a not-QNX guard (1), replaced (1). Seen in its place: posix_madvise (5), MADV_DONTNEED (3), POSIX_MADV_DONTNEED (3), POSIX_MADV_WILLNEED (2)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/tickerd/src/fsutil.c",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 67,
+                  "startColumn": 5
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "portcedent/v1": "portcedent/precedent/id/madvise|examples/tickerd/src/fsutil.c|madvise(p, bytes, MADV_HUGEPAGE);"
+          }
+        },
+        {
+          "ruleId": "portcedent/precedent/id/madvise",
+          "ruleIndex": 7,
+          "level": "warning",
+          "message": {
+            "text": "madvise: 5 independent QNX ports changed code that uses madvise (confidence 83%). What they did: defined by the port itself for QNX (3 ports), put behind a not-QNX guard (1), replaced (1). Seen in its place: posix_madvise (5), MADV_DONTNEED (3), POSIX_MADV_DONTNEED (3), POSIX_MADV_WILLNEED (2)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/tickerd/src/fsutil.c",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 74,
+                  "startColumn": 5
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "portcedent/v1": "portcedent/precedent/id/madvise|examples/tickerd/src/fsutil.c|madvise(ring, bytes, MADV_DONTNEED);"
+          }
+        },
+        {
+          "ruleId": "portcedent/precedent/id/MADV_DONTNEED",
+          "ruleIndex": 8,
+          "level": "warning",
+          "message": {
+            "text": "MADV_DONTNEED: 4 independent QNX ports changed code that uses MADV_DONTNEED (confidence 80%). What they did: defined by the port itself for QNX (4 ports). Seen in its place: POSIX_MADV_DONTNEED (4), madvise (3), posix_madvise (3)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/tickerd/src/fsutil.c",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 74,
+                  "startColumn": 26
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "portcedent/v1": "portcedent/precedent/id/MADV_DONTNEED|examples/tickerd/src/fsutil.c|madvise(ring, bytes, MADV_DONTNEED);"
+          }
+        },
+        {
+          "ruleId": "portcedent/precedent/flag/-march=native",
+          "ruleIndex": 9,
+          "level": "warning",
+          "message": {
+            "text": "-march=native: 3 independent QNX ports changed a build line that passes -march=native (confidence 100%). What they did: put behind a not-QNX guard (3 ports)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/tickerd/CMakeLists.txt",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 7,
+                  "startColumn": 55
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "portcedent/v1": "portcedent/precedent/flag/-march=native|examples/tickerd/CMakeLists.txt|set(CMAKE_C_FLAGS \"${CMAKE_C_FLAGS} -Wall -Wextra -O2 -march=native\")"
+          }
+        },
+        {
+          "ruleId": "portcedent/precedent/flag/-march=native",
+          "ruleIndex": 9,
+          "level": "warning",
+          "message": {
+            "text": "-march=native: 3 independent QNX ports changed a build line that passes -march=native (confidence 100%). What they did: put behind a not-QNX guard (3 ports)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/tickerd/Makefile",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 4,
+                  "startColumn": 33
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "portcedent/v1": "portcedent/precedent/flag/-march=native|examples/tickerd/Makefile|CFLAGS  ?= -O2 -g -Wall -Wextra -march=native"
+          }
+        },
+        {
+          "ruleId": "portcedent/precedent/id/statfs",
+          "ruleIndex": 10,
+          "level": "warning",
+          "message": {
+            "text": "statfs: 3 independent QNX ports changed code that uses statfs (confidence 83%). What they did: replaced (2 ports), put behind a not-QNX guard (1). Seen in its place: statvfs (2)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/tickerd/src/fsutil.c",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 37,
+                  "startColumn": 12
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "portcedent/v1": "portcedent/precedent/id/statfs|examples/tickerd/src/fsutil.c|struct statfs sfs;"
+          }
+        },
+        {
+          "ruleId": "portcedent/precedent/id/statfs",
+          "ruleIndex": 10,
+          "level": "warning",
+          "message": {
+            "text": "statfs: 3 independent QNX ports changed code that uses statfs (confidence 83%). What they did: replaced (2 ports), put behind a not-QNX guard (1). Seen in its place: statvfs (2)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/tickerd/src/fsutil.c",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 39,
+                  "startColumn": 9
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "portcedent/v1": "portcedent/precedent/id/statfs|examples/tickerd/src/fsutil.c|if (statfs(path, &sfs) < 0)"
+          }
+        },
+        {
+          "ruleId": "portcedent/precedent/lib/dl",
+          "ruleIndex": 11,
+          "level": "warning",
+          "message": {
+            "text": "-ldl: 3 independent QNX ports changed a link line that names -ldl (confidence 75%). What they did: put behind a not-QNX guard (3 ports)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/tickerd/CMakeLists.txt",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 18,
+                  "startColumn": 42
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "portcedent/v1": "portcedent/precedent/lib/dl|examples/tickerd/CMakeLists.txt|target_link_libraries(tickerd pthread rt dl)"
+          }
+        },
+        {
+          "ruleId": "portcedent/precedent/lib/dl",
+          "ruleIndex": 11,
+          "level": "warning",
+          "message": {
+            "text": "-ldl: 3 independent QNX ports changed a link line that names -ldl (confidence 75%). What they did: put behind a not-QNX guard (3 ports)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/tickerd/Makefile",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 7,
+                  "startColumn": 29
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "portcedent/v1": "portcedent/precedent/lib/dl|examples/tickerd/Makefile|LDLIBS  += -lpthread -lrt -ldl"
+          }
+        },
+        {
+          "ruleId": "portcedent/precedent/id/DT_REG",
+          "ruleIndex": 12,
+          "level": "warning",
+          "message": {
+            "text": "DT_REG: 3 independent QNX ports changed code that uses DT_REG (confidence 75%). What they did: put behind a not-QNX guard (3 ports). Seen in its place: S_ISDIR (2), S_ISREG (2), st_mode (2), stat (2)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/tickerd/src/fsutil.c",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 28,
+                  "startColumn": 32
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "portcedent/v1": "portcedent/precedent/id/DT_REG|examples/tickerd/src/fsutil.c|else if (de->d_type == DT_REG && strstr(de->d_name, \".sensor\"))"
+          }
+        },
+        {
+          "ruleId": "portcedent/precedent/inc/execinfo.h",
+          "ruleIndex": 13,
+          "level": "warning",
+          "message": {
+            "text": "<execinfo.h>: Every function that the Linux man-pages declare in <execinfo.h> is missing from the QNX 8.0 C Library Reference index (backtrace, backtrace_symbols, backtrace_symbols_fd). 3 independent QNX ports changed an #include of <execinfo.h> (confidence 75%). What they did: put behind a not-QNX guard (3 ports). A missing index entry is a reason to check, not proof that QNX 8.0 lacks it."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/tickerd/src/crash.c",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 10,
+                  "startColumn": 11
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "portcedent/v1": "portcedent/precedent/inc/execinfo.h|examples/tickerd/src/crash.c|#include <execinfo.h>"
+          }
+        },
+        {
+          "ruleId": "portcedent/precedent/inc/sys/auxv.h",
+          "ruleIndex": 14,
+          "level": "warning",
+          "message": {
+            "text": "<sys/auxv.h>: Every function that the Linux man-pages declare in <sys/auxv.h> is missing from the QNX 8.0 C Library Reference index (getauxval). 4 independent QNX ports changed an #include of <sys/auxv.h> (confidence 50%). What they did: put behind a not-QNX guard (4 ports). 1 port uses it in QNX-only code, so an implementation may exist outside the C library reference. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/tickerd/src/crash.c",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 12,
+                  "startColumn": 11
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "portcedent/v1": "portcedent/precedent/inc/sys/auxv.h|examples/tickerd/src/crash.c|#include <sys/auxv.h>"
+          }
+        },
+        {
+          "ruleId": "portcedent/precedent/def/_FORTIFY_SOURCE",
+          "ruleIndex": 15,
+          "level": "warning",
+          "message": {
+            "text": "-D_FORTIFY_SOURCE: 3 independent QNX ports changed a build line that defines -D_FORTIFY_SOURCE (confidence 60%). What they did: put behind a not-QNX guard (3 ports)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/tickerd/CMakeLists.txt",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 8,
+                  "startColumn": 33
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "portcedent/v1": "portcedent/precedent/def/_FORTIFY_SOURCE|examples/tickerd/CMakeLists.txt|add_definitions(-D_GNU_SOURCE -D_FORTIFY_SOURCE=2)"
+          }
+        },
+        {
+          "ruleId": "portcedent/precedent/def/_FORTIFY_SOURCE",
+          "ruleIndex": 15,
+          "level": "warning",
+          "message": {
+            "text": "-D_FORTIFY_SOURCE: 3 independent QNX ports changed a build line that defines -D_FORTIFY_SOURCE (confidence 60%). What they did: put behind a not-QNX guard (3 ports)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/tickerd/Makefile",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 5,
+                  "startColumn": 29
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "portcedent/v1": "portcedent/precedent/def/_FORTIFY_SOURCE|examples/tickerd/Makefile|CPPFLAGS += -D_GNU_SOURCE -D_FORTIFY_SOURCE=2"
+          }
+        },
+        {
+          "ruleId": "portcedent/precedent/id/AI_ADDRCONFIG",
+          "ruleIndex": 16,
+          "level": "warning",
+          "message": {
+            "text": "AI_ADDRCONFIG: 3 independent QNX ports changed code that uses AI_ADDRCONFIG (confidence 60%). What they did: put behind a not-QNX guard (2 ports), defined by the port itself for QNX (1)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/tickerd/src/net.c",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 24,
+                  "startColumn": 35
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "portcedent/v1": "portcedent/precedent/id/AI_ADDRCONFIG|examples/tickerd/src/net.c|hints.ai_flags = AI_PASSIVE | AI_ADDRCONFIG | AI_V4MAPPED;"
+          }
+        },
+        {
+          "ruleId": "portcedent/precedent/cond/__GLIBC__",
+          "ruleIndex": 17,
+          "level": "warning",
+          "message": {
+            "text": "#if __GLIBC__: 3 independent QNX ports edited an #if test of __GLIBC__ so that QNX is handled (confidence 50%); the #if chain here does not mention QNX. What they did: platform test extended so QNX takes this branch (3 ports)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/tickerd/src/platform.h",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 29,
+                  "startColumn": 13
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "portcedent/v1": "portcedent/precedent/cond/__GLIBC__|examples/tickerd/src/platform.h|#if defined(__GLIBC__)"
+          }
+        },
+        {
+          "ruleId": "portcedent/gap-with-precedent/call/getauxval",
+          "ruleIndex": 18,
+          "level": "note",
+          "message": {
+            "text": "getauxval(): getauxval() is documented in the Linux man-pages but has no entry in the QNX 8.0 C Library Reference index. 2 independent QNX ports changed code that uses getauxval() (confidence 100%). What they did: put behind a not-QNX guard (2 ports). A missing index entry is a reason to check, not proof that QNX 8.0 lacks it."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/tickerd/src/crash.c",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 58,
+                  "startColumn": 17
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "portcedent/v1": "portcedent/gap-with-precedent/call/getauxval|examples/tickerd/src/crash.c|getauxval(AT_PAGESZ), getauxval(AT_HWCAP));"
+          }
+        },
+        {
+          "ruleId": "portcedent/gap-with-precedent/call/sched_getcpu",
+          "ruleIndex": 19,
+          "level": "note",
+          "message": {
+            "text": "sched_getcpu(): sched_getcpu() is documented in the Linux man-pages but has no entry in the QNX 8.0 C Library Reference index. 2 independent QNX ports changed code that uses sched_getcpu() (confidence 100%). What they did: put behind a not-QNX guard (2 ports). Seen in its place: SchedGetCpuNum (1). A missing index entry is a reason to check, not proof that QNX 8.0 lacks it."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/tickerd/src/threads.c",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 39,
+                  "startColumn": 12
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "portcedent/v1": "portcedent/gap-with-precedent/call/sched_getcpu|examples/tickerd/src/threads.c|return sched_getcpu();"
+          }
+        },
+        {
+          "ruleId": "portcedent/gap-with-precedent/call/backtrace",
+          "ruleIndex": 20,
+          "level": "note",
+          "message": {
+            "text": "backtrace(): backtrace() is documented in the Linux man-pages but has no entry in the QNX 8.0 C Library Reference index. 1 QNX port changed code that uses backtrace() (confidence 100%). What they did: put behind a not-QNX guard (1 port). A missing index entry is a reason to check, not proof that QNX 8.0 lacks it."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/tickerd/src/crash.c",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 30,
+                  "startColumn": 13
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "portcedent/v1": "portcedent/gap-with-precedent/call/backtrace|examples/tickerd/src/crash.c|depth = backtrace(frames, 48);"
+          }
+        },
+        {
+          "ruleId": "portcedent/gap-with-precedent/inc/sys/vfs.h",
+          "ruleIndex": 21,
+          "level": "note",
+          "message": {
+            "text": "<sys/vfs.h>: Every function that the Linux man-pages declare in <sys/vfs.h> is missing from the QNX 8.0 C Library Reference index (fstatfs, statfs). 1 QNX port changed an #include of <sys/vfs.h> (confidence 100%). What they did: put behind a not-QNX guard (1 port). A missing index entry is a reason to check, not proof that QNX 8.0 lacks it."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/tickerd/src/fsutil.c",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 13,
+                  "startColumn": 11
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "portcedent/v1": "portcedent/gap-with-precedent/inc/sys/vfs.h|examples/tickerd/src/fsutil.c|#include <sys/vfs.h>"
+          }
+        },
+        {
+          "ruleId": "portcedent/reference-gap/call/prctl",
+          "ruleIndex": 22,
+          "level": "note",
+          "message": {
+            "text": "prctl(): prctl() is documented in the Linux man-pages but has no entry in the QNX 8.0 C Library Reference index. No port in the index changed it; it appears unchanged in the changes of 1 port. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/tickerd/src/crash.c",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 51,
+                  "startColumn": 5
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "portcedent/v1": "portcedent/reference-gap/call/prctl|examples/tickerd/src/crash.c|prctl(PR_SET_NAME, \"tickerd\", 0, 0, 0);"
+          }
+        },
+        {
+          "ruleId": "portcedent/reference-gap/call/prctl",
+          "ruleIndex": 22,
+          "level": "note",
+          "message": {
+            "text": "prctl(): prctl() is documented in the Linux man-pages but has no entry in the QNX 8.0 C Library Reference index. No port in the index changed it; it appears unchanged in the changes of 1 port. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/tickerd/src/crash.c",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 52,
+                  "startColumn": 5
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "portcedent/v1": "portcedent/reference-gap/call/prctl|examples/tickerd/src/crash.c|prctl(PR_SET_DUMPABLE, 1, 0, 0, 0);"
+          }
+        },
+        {
+          "ruleId": "portcedent/reference-gap/call/backtrace_symbols_fd",
+          "ruleIndex": 23,
+          "level": "note",
+          "message": {
+            "text": "backtrace_symbols_fd(): backtrace_symbols_fd() is documented in the Linux man-pages but has no entry in the QNX 8.0 C Library Reference index. It does not appear in the mined port changes. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/tickerd/src/crash.c",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 31,
+                  "startColumn": 5
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "portcedent/v1": "portcedent/reference-gap/call/backtrace_symbols_fd|examples/tickerd/src/crash.c|backtrace_symbols_fd(frames, depth, STDERR_FILENO);"
+          }
+        },
+        {
+          "ruleId": "portcedent/reference-gap/call/epoll_create1",
+          "ruleIndex": 24,
+          "level": "note",
+          "message": {
+            "text": "epoll_create1(): epoll_create1() is documented in the Linux man-pages but has no entry in the QNX 8.0 C Library Reference index. No port in the index changed it; it appears unchanged in the changes of 1 port. 1 port uses it in QNX-only code, so an implementation may exist outside the C library reference. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/tickerd/src/evloop.c",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 61,
+                  "startColumn": 18
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "portcedent/v1": "portcedent/reference-gap/call/epoll_create1|examples/tickerd/src/evloop.c|loop->epfd = epoll_create1(EPOLL_CLOEXEC);"
+          }
+        },
+        {
+          "ruleId": "portcedent/reference-gap/call/epoll_ctl",
+          "ruleIndex": 25,
+          "level": "note",
+          "message": {
+            "text": "epoll_ctl(): epoll_ctl() is documented in the Linux man-pages but has no entry in the QNX 8.0 C Library Reference index. No port in the index changed it; it appears unchanged in the changes of 1 port. 1 port uses it in QNX-only code, so an implementation may exist outside the C library reference. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/tickerd/src/evloop.c",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 87,
+                  "startColumn": 9
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "portcedent/v1": "portcedent/reference-gap/call/epoll_ctl|examples/tickerd/src/evloop.c|if (epoll_ctl(loop->epfd, EPOLL_CTL_ADD, fd, &ev) < 0)"
+          }
+        },
+        {
+          "ruleId": "portcedent/reference-gap/call/epoll_wait",
+          "ruleIndex": 26,
+          "level": "note",
+          "message": {
+            "text": "epoll_wait(): epoll_wait() is documented in the Linux man-pages but has no entry in the QNX 8.0 C Library Reference index. No port in the index changed it; it appears unchanged in the changes of 1 port. 1 port uses it in QNX-only code, so an implementation may exist outside the C library reference. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/tickerd/src/evloop.c",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 145,
+                  "startColumn": 20
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "portcedent/v1": "portcedent/reference-gap/call/epoll_wait|examples/tickerd/src/evloop.c|int i, n = epoll_wait(loop->epfd, events, MAX_EVENTS, -1);"
+          }
+        },
+        {
+          "ruleId": "portcedent/reference-gap/call/eventfd",
+          "ruleIndex": 27,
+          "level": "note",
+          "message": {
+            "text": "eventfd(): eventfd() is documented in the Linux man-pages but has no entry in the QNX 8.0 C Library Reference index. No port in the index changed it; it appears unchanged in the changes of 1 port. 1 port uses it in QNX-only code, so an implementation may exist outside the C library reference. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/tickerd/src/evloop.c",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 62,
+                  "startColumn": 21
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "portcedent/v1": "portcedent/reference-gap/call/eventfd|examples/tickerd/src/evloop.c|loop->wake_fd = eventfd(0, EFD_NONBLOCK | EFD_CLOEXEC);"
+          }
+        },
+        {
+          "ruleId": "portcedent/reference-gap/call/pthread_attr_setaffinity_np",
+          "ruleIndex": 28,
+          "level": "note",
+          "message": {
+            "text": "pthread_attr_setaffinity_np(): pthread_attr_setaffinity_np() is documented in the Linux man-pages but has no entry in the QNX 8.0 C Library Reference index. It does not appear in the mined port changes. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/tickerd/src/threads.c",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 21,
+                  "startColumn": 9
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "portcedent/v1": "portcedent/reference-gap/call/pthread_attr_setaffinity_np|examples/tickerd/src/threads.c|pthread_attr_setaffinity_np(&attr, sizeof set, &set);"
+          }
+        },
+        {
+          "ruleId": "portcedent/reference-gap/call/sendfile",
+          "ruleIndex": 29,
+          "level": "note",
+          "message": {
+            "text": "sendfile(): sendfile() is documented in the Linux man-pages but has no entry in the QNX 8.0 C Library Reference index. No port in the index changed it; it appears unchanged in the changes of 1 port. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/tickerd/src/net.c",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 70,
+                  "startColumn": 21
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "portcedent/v1": "portcedent/reference-gap/call/sendfile|examples/tickerd/src/net.c|ssize_t n = sendfile(sock, fd, &offset, (size_t)(st.st_size - offset));"
+          }
+        },
+        {
+          "ruleId": "portcedent/reference-gap/call/signalfd",
+          "ruleIndex": 30,
+          "level": "note",
+          "message": {
+            "text": "signalfd(): signalfd() is documented in the Linux man-pages but has no entry in the QNX 8.0 C Library Reference index. It does not appear in the mined port changes. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/tickerd/src/evloop.c",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 121,
+                  "startColumn": 10
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "portcedent/v1": "portcedent/reference-gap/call/signalfd|examples/tickerd/src/evloop.c|fd = signalfd(-1, &mask, SFD_NONBLOCK | SFD_CLOEXEC);"
+          }
+        },
+        {
+          "ruleId": "portcedent/reference-gap/inc/sys/epoll.h",
+          "ruleIndex": 31,
+          "level": "note",
+          "message": {
+            "text": "<sys/epoll.h>: Every function that the Linux man-pages declare in <sys/epoll.h> is missing from the QNX 8.0 C Library Reference index (epoll_create, epoll_create1, epoll_ctl, epoll_pwait, epoll_pwait2, epoll_wait). No port in the index changed it; it appears unchanged in the changes of 1 port. 1 port uses it in QNX-only code, so an implementation may exist outside the C library reference. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/tickerd/src/evloop.c",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 12,
+                  "startColumn": 11
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "portcedent/v1": "portcedent/reference-gap/inc/sys/epoll.h|examples/tickerd/src/evloop.c|#include <sys/epoll.h>"
+          }
+        },
+        {
+          "ruleId": "portcedent/reference-gap/inc/sys/eventfd.h",
+          "ruleIndex": 32,
+          "level": "note",
+          "message": {
+            "text": "<sys/eventfd.h>: Every function that the Linux man-pages declare in <sys/eventfd.h> is missing from the QNX 8.0 C Library Reference index (eventfd). No port in the index changed it; it appears unchanged in the changes of 1 port. 1 port uses it in QNX-only code, so an implementation may exist outside the C library reference. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/tickerd/src/evloop.c",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 13,
+                  "startColumn": 11
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "portcedent/v1": "portcedent/reference-gap/inc/sys/eventfd.h|examples/tickerd/src/evloop.c|#include <sys/eventfd.h>"
+          }
+        },
+        {
+          "ruleId": "portcedent/reference-gap/inc/sys/sendfile.h",
+          "ruleIndex": 33,
+          "level": "note",
+          "message": {
+            "text": "<sys/sendfile.h>: Every function that the Linux man-pages declare in <sys/sendfile.h> is missing from the QNX 8.0 C Library Reference index (sendfile). It does not appear in the mined port changes. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/tickerd/src/net.c",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 12,
+                  "startColumn": 11
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "portcedent/v1": "portcedent/reference-gap/inc/sys/sendfile.h|examples/tickerd/src/net.c|#include <sys/sendfile.h>"
+          }
+        },
+        {
+          "ruleId": "portcedent/reference-gap/inc/sys/signalfd.h",
+          "ruleIndex": 34,
+          "level": "note",
+          "message": {
+            "text": "<sys/signalfd.h>: Every function that the Linux man-pages declare in <sys/signalfd.h> is missing from the QNX 8.0 C Library Reference index (signalfd). It does not appear in the mined port changes. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/tickerd/src/evloop.c",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 14,
+                  "startColumn": 11
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "portcedent/v1": "portcedent/reference-gap/inc/sys/signalfd.h|examples/tickerd/src/evloop.c|#include <sys/signalfd.h>"
+          }
+        },
+        {
+          "ruleId": "portcedent/reference-gap/inc/sys/timerfd.h",
+          "ruleIndex": 35,
+          "level": "note",
+          "message": {
+            "text": "<sys/timerfd.h>: Every function that the Linux man-pages declare in <sys/timerfd.h> is missing from the QNX 8.0 C Library Reference index (timerfd_create, timerfd_gettime, timerfd_settime). It does not appear in the mined port changes. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/tickerd/src/evloop.c",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 15,
+                  "startColumn": 11
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "portcedent/v1": "portcedent/reference-gap/inc/sys/timerfd.h|examples/tickerd/src/evloop.c|#include <sys/timerfd.h>"
+          }
+        },
+        {
+          "ruleId": "portcedent/reference-gap/call/timerfd_create",
+          "ruleIndex": 36,
+          "level": "note",
+          "message": {
+            "text": "timerfd_create(): timerfd_create() is documented in the Linux man-pages but has no entry in the QNX 8.0 C Library Reference index. It does not appear in the mined port changes. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/tickerd/src/evloop.c",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 96,
+                  "startColumn": 14
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "portcedent/v1": "portcedent/reference-gap/call/timerfd_create|examples/tickerd/src/evloop.c|int fd = timerfd_create(CLOCK_MONOTONIC, TFD_NONBLOCK | TFD_CLOEXEC);"
+          }
+        },
+        {
+          "ruleId": "portcedent/reference-gap/call/timerfd_settime",
+          "ruleIndex": 37,
+          "level": "note",
+          "message": {
+            "text": "timerfd_settime(): timerfd_settime() is documented in the Linux man-pages but has no entry in the QNX 8.0 C Library Reference index. It does not appear in the mined port changes. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/tickerd/src/evloop.c",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 103,
+                  "startColumn": 9
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "portcedent/v1": "portcedent/reference-gap/call/timerfd_settime|examples/tickerd/src/evloop.c|if (timerfd_settime(fd, 0, &its, NULL) < 0 || evloop_add(loop, fd, cb, arg) < 0) {"
+          }
+        }
+      ]
+    }
+  ]
+}

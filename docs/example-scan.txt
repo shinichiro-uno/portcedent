@@ -1,0 +1,346 @@
+portcedent 0.1.0 · porting precedents for QNX 8.0
+independent tool, not a QNX or BlackBerry product
+
+  scanned   examples/tickerd  (10 files: 8 C/C++, 2 build; 721 lines)
+  index     233 ports, 6904 distinct changes from github.com/qnx-ports (build-files@445c4026df)
+  settings  --min-ports 3  --min-confidence 0.50
+
+PRECEDENT  [18 constructs, 24 places]
+constructs that at least 3 independent QNX ports changed
+────────────────────────────────────────────────────────────────────────────────────────────────────
+  #if __APPLE__                                                            33 ports  ███████░░░  66%
+  platform test · ports: QNX branch added to this #if chain (15 ports), platform test changed so
+    QNX skips this branch (15), platform test extended so QNX takes this branch (15)
+      src/platform.h:13  #elif defined(__APPLE__)
+    precedents (2 of 33 ports)
+      c-utility  adapters/socketio_berkeley.c  platform test extended so QNX takes this branch
+        https://github.com/qnx-ports/build-files/blob/445c4026dfc3abe0b2314355bb974073829e0484/ports/azure-iot-sdk-c/patches/c-utility.patch#L76-L88
+      chipstar  src/Utils.cc  platform test extended so QNX takes this branch
+        https://github.com/qnx-ports/chipStar/blob/d3b575df8a0c9ccfb60d0809c58452a072c2d216/src/Utils.cc#L30
+
+  #if __linux__                                                            22 ports  ██████░░░░  61%
+  platform test · ports: platform test extended so QNX takes this branch (14 ports), QNX branch
+    added to this #if chain (9), platform test changed so QNX skips this branch (3)
+      src/platform.h:9  #if defined(__linux__)
+    precedents (2 of 22 ports)
+      jdk25u [GPL-2.0]  test/jdk/java/nio/channels/FileChannel/directio/libDirectIO.c
+        platform test extended so QNX takes this branch
+        https://github.com/qnx-ports/jdk25u/blob/7f9f8f6b35c22200c6723285cab4ade7eb08d89c/test/jdk/java/nio/channels/FileChannel/directio/libDirectIO.c#L123
+      kineto  libkineto/src/ConfigLoader.cpp  platform test extended so QNX takes this branch
+        https://github.com/qnx-ports/kineto/blob/f4ca35a7d8e48290572186ae990e7515bacfb5d3/libkineto/src/ConfigLoader.cpp#L11
+
+  SA_RESTART                                                               11 ports  ████████░░  83%
+  identifier · ports: defined by the port itself for QNX (7 ports), put behind a not-QNX guard
+    (4), removed (1)
+      src/crash.c:45  sa.sa_flags = SA_SIGINFO | SA_RESTART | SA_ONSTACK;
+    precedents (2 of 11 ports)
+      asio  include/boost/asio/signal_set_base.hpp  put behind a not-QNX guard
+        https://github.com/qnx-ports/build-files/blob/445c4026dfc3abe0b2314355bb974073829e0484/ports/boost/asio_1.82.0_qnx.patch#L9-L14
+      webrtc  libevent/signal.c  put behind a not-QNX guard
+        https://github.com/qnx-ports/build-files/blob/445c4026dfc3abe0b2314355bb974073829e0484/ports/webrtc/patches/third_party/0001-changes-in-third_party-for-QNX.patch#L728-L732
+
+  <link.h>                                                                  6 ports  ██████████ 100%
+  header · ports: put behind a not-QNX guard (6 ports)
+  seen in its place: <sys/link.h> (4), <sys/elf.h> (2)
+      src/crash.c:11  #include <link.h>
+    precedents (2 of 6 ports)
+      jdk25u [GPL-2.0]  src/jdk.hotspot.agent/share/native/libsaproc/sadis.c
+        put behind a not-QNX guard
+        https://github.com/qnx-ports/jdk25u/blob/7f9f8f6b35c22200c6723285cab4ade7eb08d89c/src/jdk.hotspot.agent/share/native/libsaproc/sadis.c#L49-L54
+      llvm-project  libunwind/src/AddressSpace.hpp  put behind a not-QNX guard
+        https://github.com/qnx-ports/llvm-project/blob/f7cdf311725b02c8e6786f07358b3ddae3569239/libunwind/src/AddressSpace.hpp#L120-L124
+
+  <sys/syscall.h>                                                           7 ports  ████████░░  78%
+  header · ports: put behind a not-QNX guard (7 ports)
+  seen in its place: <process.h> (2)
+      src/threads.c:8  #include <sys/syscall.h>
+    precedents (2 of 7 ports)
+      bazel [Apache-2.0]  src/main/native/unix_jni.cc  put behind a not-QNX guard
+        https://github.com/qnx-ports/bazel/blob/cd7765dc98393530878954341a2d9c551d854450/src/main/native/unix_jni.cc#L30-L32
+      gloo  gloo/transport/tcp/buffer.cc  put behind a not-QNX guard
+        https://github.com/qnx-ports/gloo/blob/80a24ec9bb87af16106514401ed5ef5b1875116b/gloo/transport/tcp/buffer.cc#L13-L15
+
+  -lpthread                                                                 7 ports  ███████░░░  70%
+  link library · ports: put behind a not-QNX guard (6 ports), removed (1)
+  seen in its place: -lsocket (4), -lc (2)
+      CMakeLists.txt:18  target_link_libraries(tickerd pthread rt dl)
+      Makefile:7         LDLIBS  += -lpthread -lrt -ldl
+    precedents (2 of 7 ports)
+      capnproto  c++/src/kj/CMakeLists.txt  put behind a not-QNX guard
+        https://github.com/qnx-ports/capnproto/blob/a60aaee41786d4ad4cf9079364550cf3ba4e18f4/c++/src/kj/CMakeLists.txt#L84-L89
+      ntttcp-for-linux [MIT]  src/CMakeLists.txt  put behind a not-QNX guard
+        https://github.com/qnx-ports/ntttcp-for-linux/blob/37f18bdb1552910da950b96f4768cf05ac792d3a/src/CMakeLists.txt#L23-L28
+
+  DT_DIR                                                                    6 ports  ████████░░  75%
+  identifier · ports: put behind a not-QNX guard (6 ports)
+  seen in its place: st_mode (5), S_ISDIR (4), _DEXTRA_FIRST (3), _DEXTRA_NEXT (3)
+      src/fsutil.c:26  if (de->d_type == DT_DIR || de->d_type == DT_LNK)
+    precedents (2 of 6 ports)
+      bazel [Apache-2.0]  src/main/native/unix_jni.cc  put behind a not-QNX guard
+        https://github.com/qnx-ports/bazel/blob/cd7765dc98393530878954341a2d9c551d854450/src/main/native/unix_jni.cc#L1051-L1081
+      openvino [Apache-2.0]  src/common/util/src/file_util.cpp  put behind a not-QNX guard
+        https://github.com/qnx-ports/openvino/blob/264a3f3fbe912df40bd5c56c405c482f463beead/src/common/util/src/file_util.cpp#L201-L230
+
+  madvise                                                                   5 ports  ████████░░  83%
+  identifier · ports: defined by the port itself for QNX (3 ports), put behind a not-QNX guard
+    (1), replaced (1)
+  seen in its place: posix_madvise (5), MADV_DONTNEED (3), POSIX_MADV_DONTNEED (3),
+    POSIX_MADV_WILLNEED (2)
+      src/fsutil.c:67  madvise(p, bytes, MADV_HUGEPAGE);
+      src/fsutil.c:74  madvise(ring, bytes, MADV_DONTNEED);
+    precedents (2 of 5 ports)
+      perfetto  src/base/paged_memory.cc  defined by the port itself for QNX
+        https://github.com/qnx-ports/build-files/blob/445c4026dfc3abe0b2314355bb974073829e0484/ports/webrtc/patches/third_party_perfetto/0001-changes-in-perfetto-for-QNX.patch#L120-L125
+      v8  src/base/platform/platform-posix.cc  defined by the port itself for QNX
+        https://github.com/qnx-ports/build-files/blob/445c4026dfc3abe0b2314355bb974073829e0484/ports/pdfium/patches/v8/0001-Changes-for-QNX.patch#L67-L73
+
+  MADV_DONTNEED                                                             4 ports  ████████░░  80%
+  identifier · ports: defined by the port itself for QNX (4 ports)
+  seen in its place: POSIX_MADV_DONTNEED (4), madvise (3), posix_madvise (3)
+      src/fsutil.c:74  madvise(ring, bytes, MADV_DONTNEED);
+    precedents (2 of 4 ports)
+      mimalloc [MIT]  src/prim/unix/prim.c  defined by the port itself for QNX
+        https://github.com/qnx-ports/mimalloc/blob/393eeae6a8996013695c31ff7af84114d92fbb0e/src/prim/unix/prim.c#L335-L338
+      perfetto  src/base/paged_memory.cc  defined by the port itself for QNX
+        https://github.com/qnx-ports/build-files/blob/445c4026dfc3abe0b2314355bb974073829e0484/ports/webrtc/patches/third_party_perfetto/0001-changes-in-perfetto-for-QNX.patch#L120-L125
+
+  -march=native                                                             3 ports  ██████████ 100%
+  build flag · ports: put behind a not-QNX guard (3 ports)
+      CMakeLists.txt:7  set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -Wall -Wextra -O2 -march=native")
+      Makefile:4        CFLAGS  ?= -O2 -g -Wall -Wextra -march=native
+    precedents (2 of 3 ports)
+      gklib  GKlibSystem.cmake  put behind a not-QNX guard
+        https://github.com/qnx-ports/build-files/blob/445c4026dfc3abe0b2314355bb974073829e0484/ports/METIS/patches/GKlib.patch#L34-L35
+      metis  conf/gkbuild.cmake  put behind a not-QNX guard
+        https://github.com/qnx-ports/METIS/blob/a0fc61093e341a28ca70879e85ce243750603d86/conf/gkbuild.cmake#L34
+
+  statfs                                                                    3 ports  ████████░░  83%
+  identifier · ports: replaced (2 ports), put behind a not-QNX guard (1)
+  seen in its place: statvfs (2)
+      src/fsutil.c:37  struct statfs sfs;
+      src/fsutil.c:39  if (statfs(path, &sfs) < 0)
+    precedents (2 of 3 ports)
+      bazel [Apache-2.0]  src/main/cpp/blaze_util_bsd.cc  put behind a not-QNX guard
+        https://github.com/qnx-ports/bazel/blob/cd7765dc98393530878954341a2d9c551d854450/src/main/cpp/blaze_util_bsd.cc#L82
+      busybox  coreutils/stat.c  replaced
+        https://github.com/qnx-ports/busybox/blob/85aca077ef69523ff26c119c60450bd3d2e18344/coreutils/stat.c#L233
+
+  -ldl                                                                      3 ports  ████████░░  75%
+  link library · ports: put behind a not-QNX guard (3 ports)
+      CMakeLists.txt:18  target_link_libraries(tickerd pthread rt dl)
+      Makefile:7         LDLIBS  += -lpthread -lrt -ldl
+    precedents (2 of 3 ports)
+      g3log [Unlicense]  test_unit/Test.cmake  put behind a not-QNX guard
+        https://github.com/qnx-ports/g3log/blob/988fc607a09723dc00eb30fba5eddf59996d74e9/test_unit/Test.cmake#L102-L106
+      utpm  CMakeLists.txt  put behind a not-QNX guard
+        https://github.com/qnx-ports/build-files/blob/445c4026dfc3abe0b2314355bb974073829e0484/ports/azure-iot-sdk-c/patches/utpm.patch#L9-L10
+
+  DT_REG                                                                    3 ports  ████████░░  75%
+  identifier · ports: put behind a not-QNX guard (3 ports)
+  seen in its place: S_ISDIR (2), S_ISREG (2), st_mode (2), stat (2)
+      src/fsutil.c:28  else if (de->d_type == DT_REG && strstr(de->d_name, ".sensor"))
+    precedents (2 of 3 ports)
+      bazel [Apache-2.0]  src/main/native/unix_jni.cc  put behind a not-QNX guard
+        https://github.com/qnx-ports/bazel/blob/cd7765dc98393530878954341a2d9c551d854450/src/main/native/unix_jni.cc#L690-L728
+      perfetto  src/base/file_utils.cc  put behind a not-QNX guard
+        https://github.com/qnx-ports/build-files/blob/445c4026dfc3abe0b2314355bb974073829e0484/ports/webrtc/patches/third_party_perfetto/0001-changes-in-perfetto-for-QNX.patch#L96-L108
+
+  <execinfo.h>                                                              3 ports  ████████░░  75%
+  header · ports: put behind a not-QNX guard (3 ports)
+  declares (per Linux man-pages): backtrace, backtrace_symbols, backtrace_symbols_fd
+      src/crash.c:10  #include <execinfo.h>
+    precedents (2 of 3 ports)
+      chipstar  src/CHIPException.hh  put behind a not-QNX guard
+        https://github.com/qnx-ports/chipStar/blob/d3b575df8a0c9ccfb60d0809c58452a072c2d216/src/CHIPException.hh#L40-L42
+      g3log [Unlicense]  src/crashhandler_unix.cpp  put behind a not-QNX guard
+        https://github.com/qnx-ports/g3log/blob/456fcc94ba8e7fe0ccba3f326562af71867b3fb1/src/crashhandler_unix.cpp#L19-L21
+
+  <sys/auxv.h>                                                              4 ports  █████░░░░░  50%
+  header · ports: put behind a not-QNX guard (4 ports) · used in QNX-only code by 1 port
+  declares (per Linux man-pages): getauxval
+      src/crash.c:12  #include <sys/auxv.h>
+    precedents (2 of 4 ports)
+      unbound [BSD-3-Clause]  compat/getentropy_linux.c  put behind a not-QNX guard
+        https://github.com/qnx-ports/unbound/blob/5d76fff70001114ecfc01a14840c9dec134375f4/compat/getentropy_linux.c#L67-L74
+      xla [Apache-2.0]  third_party/tsl/tsl/platform/cpu_info.cc  put behind a not-QNX guard
+        https://github.com/qnx-ports/xla/blob/200f7c98609cc17f97d8837a148a95aea81664b3/third_party/tsl/tsl/platform/cpu_info.cc#L25-L31
+
+  -D_FORTIFY_SOURCE                                                         3 ports  ██████░░░░  60%
+  build define · ports: put behind a not-QNX guard (3 ports)
+      CMakeLists.txt:8  add_definitions(-D_GNU_SOURCE -D_FORTIFY_SOURCE=2)
+      Makefile:5        CPPFLAGS += -D_GNU_SOURCE -D_FORTIFY_SOURCE=2
+    precedents (2 of 3 ports)
+      onednn [Apache-2.0]  cmake/SDL.cmake  put behind a not-QNX guard
+        https://github.com/qnx-ports/oneDNN/blob/c1599bae05ef73b51736ee1f12730dec0e3b1a45/cmake/SDL.cmake#L94
+      openttd  cmake/CompileFlags.cmake  put behind a not-QNX guard
+        https://github.com/qnx-ports/OpenTTD/blob/7165302057ee276a0c1b0a084f6255bd48d8a53d/cmake/CompileFlags.cmake#L29-L36
+
+  AI_ADDRCONFIG                                                             3 ports  ██████░░░░  60%
+  identifier · ports: put behind a not-QNX guard (2 ports), defined by the port itself for QNX (1)
+      src/net.c:24  hints.ai_flags = AI_PASSIVE | AI_ADDRCONFIG | AI_V4MAPPED;
+    precedents (2 of 3 ports)
+      godot [MIT]  drivers/unix/ip_unix.cpp  put behind a not-QNX guard
+        https://github.com/qnx-ports/godot-QNX/blob/ba76ea7562d186371a487d819d96038b54597cd6/drivers/unix/ip_unix.cpp#L85-L89
+      webrtc  rtc_base/async_dns_resolver.cc  defined by the port itself for QNX
+        https://github.com/qnx-ports/build-files/blob/445c4026dfc3abe0b2314355bb974073829e0484/ports/webrtc/patches/webrtc/0009-exclusive-fix-for-SDP7.1-define-ARES_AI_ADDRCONFIG.patch#L18-L22
+
+  #if __GLIBC__                                                             3 ports  █████░░░░░  50%
+  platform test · ports: platform test extended so QNX takes this branch (3 ports)
+      src/platform.h:29  #if defined(__GLIBC__)
+    precedents (2 of 3 ports)
+      busybox  include/libbb.h  platform test extended so QNX takes this branch
+        https://github.com/qnx-ports/busybox/blob/85aca077ef69523ff26c119c60450bd3d2e18344/include/libbb.h#L2009
+      catch2 [BSL-1.0]  src/catch2/internal/catch_console_colour.cpp
+        platform test extended so QNX takes this branch
+        https://github.com/qnx-ports/Catch2/blob/770a61407884292c1563c07efb66932154477909/src/catch2/internal/catch_console_colour.cpp#L164
+
+REFERENCE GAP + PRECEDENT  [4 constructs, 4 places]
+in the Linux man-pages, not in the QNX 8.0 C Library Reference index, and changed by a port
+────────────────────────────────────────────────────────────────────────────────────────────────────
+  getauxval()                                                               2 ports  ██████████ 100%
+  function call · ports: put behind a not-QNX guard (2 ports)
+      src/crash.c:58  getauxval(AT_PAGESZ), getauxval(AT_HWCAP));
+    precedents (2 of 2 ports)
+      openvino [Apache-2.0]  src/inference/src/system_conf.cpp  put behind a not-QNX guard
+        https://github.com/qnx-ports/openvino/blob/4f30f4c021f1e23e15e8a9ddb1ef397e8ff9ca12/src/inference/src/system_conf.cpp#L195
+      computelibrary  src/common/cpuinfo/CpuInfo.cpp  put behind a not-QNX guard
+        https://github.com/qnx-ports/ComputeLibrary/blob/d697c461713b219ccb7615f304d532b1f4bc7dfc/src/common/cpuinfo/CpuInfo.cpp#L307
+    Linux man page  https://man7.org/linux/man-pages/man3/getauxval.3.html
+
+  sched_getcpu()                                                            2 ports  ██████████ 100%
+  function call · ports: put behind a not-QNX guard (2 ports)
+  seen in its place: SchedGetCpuNum (1)
+      src/threads.c:39  return sched_getcpu();
+    precedents (2 of 2 ports)
+      openvino [Apache-2.0]  src/inference/src/system_conf.cpp  put behind a not-QNX guard
+        https://github.com/qnx-ports/openvino/blob/4f30f4c021f1e23e15e8a9ddb1ef397e8ff9ca12/src/inference/src/system_conf.cpp#L449-L453
+      computelibrary  src/common/cpuinfo/CpuInfo.cpp  put behind a not-QNX guard
+        https://github.com/qnx-ports/ComputeLibrary/blob/d697c461713b219ccb7615f304d532b1f4bc7dfc/src/common/cpuinfo/CpuInfo.cpp#L390-L393
+    Linux man page  https://man7.org/linux/man-pages/man3/sched_getcpu.3.html
+
+  backtrace()                                                                1 port  ██████████ 100%
+  function call · ports: put behind a not-QNX guard (1 port)
+      src/crash.c:30  depth = backtrace(frames, 48);
+    precedents (1 of 1 port)
+      g3log [Unlicense]  src/crashhandler_unix.cpp  put behind a not-QNX guard
+        https://github.com/qnx-ports/g3log/blob/456fcc94ba8e7fe0ccba3f326562af71867b3fb1/src/crashhandler_unix.cpp#L142-L150
+    Linux man page  https://man7.org/linux/man-pages/man3/backtrace.3.html
+
+  <sys/vfs.h>                                                                1 port  ██████████ 100%
+  header · ports: put behind a not-QNX guard (1 port)
+  declares (per Linux man-pages): fstatfs, statfs
+      src/fsutil.c:13  #include <sys/vfs.h>
+    precedents (1 of 1 port)
+      unbound [BSD-3-Clause]  compat/getentropy_linux.c  put behind a not-QNX guard
+        https://github.com/qnx-ports/unbound/blob/5d76fff70001114ecfc01a14840c9dec134375f4/compat/getentropy_linux.c#L67-L74
+
+REFERENCE GAP  [16 constructs, 17 places]
+in the Linux man-pages, not in the QNX 8.0 C Library Reference index
+────────────────────────────────────────────────────────────────────────────────────────────────────
+  prctl()                                                                               no precedent
+  function call · appears unchanged in the changes of 1 port
+      src/crash.c:51  prctl(PR_SET_NAME, "tickerd", 0, 0, 0);
+      src/crash.c:52  prctl(PR_SET_DUMPABLE, 1, 0, 0, 0);
+    Linux man page  https://man7.org/linux/man-pages/man2/prctl.2.html
+
+  backtrace_symbols_fd()                                                                no precedent
+  function call
+      src/crash.c:31  backtrace_symbols_fd(frames, depth, STDERR_FILENO);
+    Linux man page  https://man7.org/linux/man-pages/man3/backtrace_symbols_fd.3.html
+
+  epoll_create1()                                                                       no precedent
+  function call · appears unchanged in the changes of 1 port · used in QNX-only code by 1 port
+      src/evloop.c:61  loop->epfd = epoll_create1(EPOLL_CLOEXEC);
+    used in QNX-only code of
+      jdk25u  src/java.base/qnx/native/libnio/ch/EPoll.c
+        https://github.com/qnx-ports/jdk25u/blob/7f9f8f6b35c22200c6723285cab4ade7eb08d89c/src/java.base/qnx/native/libnio/ch/EPoll.c#L1-L96
+    Linux man page  https://man7.org/linux/man-pages/man2/epoll_create1.2.html
+
+  epoll_ctl()                                                                           no precedent
+  function call · appears unchanged in the changes of 1 port · used in QNX-only code by 1 port
+      src/evloop.c:87  if (epoll_ctl(loop->epfd, EPOLL_CTL_ADD, fd, &ev) < 0)
+    used in QNX-only code of
+      jdk25u  src/java.base/qnx/native/libnio/ch/EPoll.c
+        https://github.com/qnx-ports/jdk25u/blob/7f9f8f6b35c22200c6723285cab4ade7eb08d89c/src/java.base/qnx/native/libnio/ch/EPoll.c#L1-L96
+    Linux man page  https://man7.org/linux/man-pages/man2/epoll_ctl.2.html
+
+  epoll_wait()                                                                          no precedent
+  function call · appears unchanged in the changes of 1 port · used in QNX-only code by 1 port
+      src/evloop.c:145  int i, n = epoll_wait(loop->epfd, events, MAX_EVENTS, -1);
+    used in QNX-only code of
+      jdk25u  src/java.base/qnx/native/libnio/ch/EPoll.c
+        https://github.com/qnx-ports/jdk25u/blob/7f9f8f6b35c22200c6723285cab4ade7eb08d89c/src/java.base/qnx/native/libnio/ch/EPoll.c#L1-L96
+    Linux man page  https://man7.org/linux/man-pages/man2/epoll_wait.2.html
+
+  eventfd()                                                                             no precedent
+  function call · appears unchanged in the changes of 1 port · used in QNX-only code by 1 port
+      src/evloop.c:62  loop->wake_fd = eventfd(0, EFD_NONBLOCK | EFD_CLOEXEC);
+    used in QNX-only code of
+      jdk25u  src/java.base/qnx/native/libnio/ch/EventFD.c
+        https://github.com/qnx-ports/jdk25u/blob/7f9f8f6b35c22200c6723285cab4ade7eb08d89c/src/java.base/qnx/native/libnio/ch/EventFD.c#L1-L54
+    Linux man page  https://man7.org/linux/man-pages/man2/eventfd.2.html
+
+  pthread_attr_setaffinity_np()                                                         no precedent
+  function call
+      src/threads.c:21  pthread_attr_setaffinity_np(&attr, sizeof set, &set);
+    Linux man page  https://man7.org/linux/man-pages/man3/pthread_attr_setaffinity_np.3.html
+
+  sendfile()                                                                            no precedent
+  function call · appears unchanged in the changes of 1 port
+      src/net.c:70  ssize_t n = sendfile(sock, fd, &offset, (size_t)(st.st_size - offset));
+    Linux man page  https://man7.org/linux/man-pages/man2/sendfile.2.html
+
+  signalfd()                                                                            no precedent
+  function call
+      src/evloop.c:121  fd = signalfd(-1, &mask, SFD_NONBLOCK | SFD_CLOEXEC);
+    Linux man page  https://man7.org/linux/man-pages/man2/signalfd.2.html
+
+  <sys/epoll.h>                                                                         no precedent
+  header · appears unchanged in the changes of 1 port · used in QNX-only code by 1 port
+  declares (per Linux man-pages): epoll_create, epoll_create1, epoll_ctl, epoll_pwait,
+    epoll_pwait2, epoll_wait
+      src/evloop.c:12  #include <sys/epoll.h>
+    used in QNX-only code of
+      jdk25u  src/java.base/qnx/native/libnio/ch/EPoll.c
+        https://github.com/qnx-ports/jdk25u/blob/7f9f8f6b35c22200c6723285cab4ade7eb08d89c/src/java.base/qnx/native/libnio/ch/EPoll.c#L1-L96
+
+  <sys/eventfd.h>                                                                       no precedent
+  header · appears unchanged in the changes of 1 port · used in QNX-only code by 1 port
+  declares (per Linux man-pages): eventfd
+      src/evloop.c:13  #include <sys/eventfd.h>
+    used in QNX-only code of
+      jdk25u  src/java.base/qnx/native/libnio/ch/EventFD.c
+        https://github.com/qnx-ports/jdk25u/blob/7f9f8f6b35c22200c6723285cab4ade7eb08d89c/src/java.base/qnx/native/libnio/ch/EventFD.c#L1-L54
+
+  <sys/sendfile.h>                                                                      no precedent
+  header
+  declares (per Linux man-pages): sendfile
+      src/net.c:12  #include <sys/sendfile.h>
+
+  <sys/signalfd.h>                                                                      no precedent
+  header
+  declares (per Linux man-pages): signalfd
+      src/evloop.c:14  #include <sys/signalfd.h>
+
+  <sys/timerfd.h>                                                                       no precedent
+  header
+  declares (per Linux man-pages): timerfd_create, timerfd_gettime, timerfd_settime
+      src/evloop.c:15  #include <sys/timerfd.h>
+
+  timerfd_create()                                                                      no precedent
+  function call
+      src/evloop.c:96  int fd = timerfd_create(CLOCK_MONOTONIC, TFD_NONBLOCK | TFD_CLOEXEC);
+    Linux man page  https://man7.org/linux/man-pages/man2/timerfd_create.2.html
+
+  timerfd_settime()                                                                     no precedent
+  function call
+      src/evloop.c:103  if (timerfd_settime(fd, 0, &its, NULL) < 0 || evloop_add(loop, fd, cb, ar...
+    Linux man page  https://man7.org/linux/man-pages/man2/timerfd_settime.2.html
+
+Summary  45 findings (24 warnings, 21 notes) in 8 of 10 files; 38 constructs
+Not reported  1 test in #if chains that already name QNX
+Below the thresholds  16 constructs in 17 places (--all shows them)
+Reference gap: A missing index entry is a reason to check, not proof that QNX 8.0 lacks it.
+Measured on held-out ports at these settings: 2.9% of the lines a port changed are flagged, 0.6% of
+  the lines it left alone (portcedent eval).
+A finding points at precedents; it is not a verdict. Nothing was compiled or run on QNX.

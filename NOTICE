@@ -1,0 +1,58 @@
+portcedent
+Copyright 2026 The portcedent authors
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+portcedent is an independent tool. It is not affiliated with, endorsed by, or
+an official product of BlackBerry Limited or QNX Software Systems. "QNX" and
+"BlackBerry" are trademarks of BlackBerry Limited and are used here only to
+say what the tool is for.
+
+
+Data shipped in portcedent/data/
+================================
+
+The data files hold names, counts, file paths, line numbers, commit
+identifiers and web addresses. They hold no source code and no documentation
+text of the projects named below.
+
+index.json, eval.json.gz
+    Derived from public repositories of the GitHub organisation
+    https://github.com/qnx-ports :
+
+    * the *.patch files of qnx-ports/build-files at commit
+      445c4026dfc3abe0b2314355bb974073829e0484, and
+    * comparisons of forks in that organisation with the upstream
+      repositories they were forked from (GitHub "compare" API).
+
+    What is kept per change: the name of the construct (an identifier, a
+    header name, a macro name, a build flag, a library name or a file-system
+    path), what kind of change the port made, and where to find it (repository,
+    commit, file path, line range). Every precedent in a report is a link to
+    the original file on github.com. The linked code stays under the licence
+    of its own project; reports show the licence identifier that GitHub
+    reports for the upstream repository when there is one.
+
+    eval.json.gz holds the same construct names, grouped by changed hunk, so
+    that "portcedent eval" can be re-run without the download.
+
+qnx80_libref.json
+    The names listed in the alphabetical index of the QNX OS 8.0
+    "C Library Reference", each with the address of its page:
+    https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/lib-a.html
+    The documentation itself belongs to BlackBerry Limited and is not copied.
+
+linux_manpages.json
+    Function names and header names read from the SYNOPSIS sections of
+    sections 2 and 3 of the Linux man-pages project
+    (https://www.kernel.org/doc/man-pages/), from the public mirror
+    https://github.com/mkerrisk/man-pages at commit
+    ae6b221882ce71ba82fcdbe02419a225111502f0 (2021-09-01).
+    The manual pages carry their own per-page licences and are not copied.
+
+
+Example code
+============
+
+examples/tickerd/ was written for this repository as something to scan. It is
+not derived from any of the projects above.

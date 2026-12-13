@@ -1,0 +1,20 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# downloads made by "portcedent fetch" (untrusted third-party data, never committed)
+.portcedent-cache/
+_cache/
+
+# reports written while trying the tool
+/report.html
+/portcedent-report.html
+/portcedent.sarif
+/portcedent.json
+
+# macOS Finder
+.DS_Store

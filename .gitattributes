@@ -1,0 +1,5 @@
+# Check text files out with LF line endings on every platform. tests/test_docs.py compares
+# the files in docs/ with what the tool prints, and the example tree is scanned as it is.
+* text=auto eol=lf
+*.png binary
+*.gz binary

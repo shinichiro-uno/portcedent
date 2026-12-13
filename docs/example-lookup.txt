@@ -1,0 +1,30 @@
+madvise  identifier  [precedent]
+  changed by 5 ports; appears in the changes of 6 ports; confidence 83% ████████░░
+  what ports did: defined by the port itself for QNX (3 ports), put behind a not-QNX guard (1),
+    replaced (1)
+  ports: executorch, jdk25u, mimalloc, perfetto, v8
+  seen in its place: posix_madvise (5), MADV_DONTNEED (3), POSIX_MADV_DONTNEED (3),
+    POSIX_MADV_WILLNEED (2)
+  reference gap: in the Linux man-pages, no entry in the QNX 8.0 C Library Reference index
+  A missing index entry is a reason to check, not proof that QNX 8.0 lacks it.
+  Linux man page: https://man7.org/linux/man-pages/man2/madvise.2.html
+    perfetto  src/base/paged_memory.cc  defined by the port itself for QNX
+      https://github.com/qnx-ports/build-files/blob/445c4026dfc3abe0b2314355bb974073829e0484/ports/webrtc/patches/third_party_perfetto/0001-changes-in-perfetto-for-QNX.patch#L120-L125
+    v8  src/base/platform/platform-posix.cc  defined by the port itself for QNX
+      https://github.com/qnx-ports/build-files/blob/445c4026dfc3abe0b2314355bb974073829e0484/ports/pdfium/patches/v8/0001-Changes-for-QNX.patch#L67-L73
+    mimalloc [MIT]  src/prim/unix/prim.c  put behind a not-QNX guard
+      https://github.com/qnx-ports/mimalloc/blob/393eeae6a8996013695c31ff7af84114d92fbb0e/src/prim/unix/prim.c#L159-L160
+    jdk25u [GPL-2.0]  src/java.base/unix/native/libnio/MappedMemoryUtils.c
+      defined by the port itself for QNX
+      https://github.com/qnx-ports/jdk25u/blob/7f9f8f6b35c22200c6723285cab4ade7eb08d89c/src/java.base/unix/native/libnio/MappedMemoryUtils.c#L43-L54
+    executorch  extension/data_loader/mman.h  replaced
+      https://github.com/qnx-ports/executorch/blob/40fecd632df0a77ab7d073a7b9a234665759bf6f/extension/data_loader/mman.h#L53-L54
+
+epoll_wait  identifier  [reference gap]
+  changed by 0 ports; appears in the changes of 1 port; confidence 0% ░░░░░░░░░░
+  reference gap: in the Linux man-pages, no entry in the QNX 8.0 C Library Reference index
+  A missing index entry is a reason to check, not proof that QNX 8.0 lacks it.
+  Linux man page: https://man7.org/linux/man-pages/man2/epoll_wait.2.html
+    jdk25u  src/java.base/qnx/native/libnio/ch/EPoll.c  QNX-only code that uses it
+      https://github.com/qnx-ports/jdk25u/blob/7f9f8f6b35c22200c6723285cab4ade7eb08d89c/src/java.base/qnx/native/libnio/ch/EPoll.c#L1-L96
+

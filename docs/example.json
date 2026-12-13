@@ -1,0 +1,3482 @@
+{
+  "tool": {
+    "name": "portcedent",
+    "version": "0.1.0",
+    "note": "Independent, unofficial tool. Not a QNX or BlackBerry product."
+  },
+  "target": "QNX 8.0",
+  "root": "examples/tickerd",
+  "options": {
+    "min_ports": 3,
+    "min_confidence": 0.5,
+    "reference_gap": true,
+    "exclude": []
+  },
+  "index": {
+    "generated": "2026-12-13T04:07:39Z",
+    "target": "QNX 8.0",
+    "projects": 233,
+    "constructs": 2089,
+    "data": {
+      "build_files": {
+        "repo": "qnx-ports/build-files",
+        "sha": "445c4026dfc3abe0b2314355bb974073829e0484"
+      },
+      "patch_files": 216,
+      "fork_comparisons": 236,
+      "forks_with_comparison": 169,
+      "hunks_used": 8688,
+      "hunks_distinct": 6904,
+      "projects": 233,
+      "ship_min_ports": 1,
+      "ship_min_confidence": 0.2,
+      "qnx_reference": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/lib-a.html",
+      "linux_reference": "https://github.com/mkerrisk/man-pages/tree/ae6b221882ce71ba82fcdbe02419a225111502f0",
+      "evaluation": {
+        "min_ports": 3,
+        "min_confidence": 0.5,
+        "method": "leave-one-project-out, tiers A+B+C",
+        "changed_lines": 13397,
+        "quiet_lines": 24876,
+        "projects": 212,
+        "recall_strict": 0.0263,
+        "recall_any": 0.0294,
+        "flag_rate": 0.0059,
+        "lift": 5.01
+      }
+    }
+  },
+  "summary": {
+    "files_scanned": 10,
+    "c_files": 8,
+    "build_files": 2,
+    "lines": 721,
+    "findings": 45,
+    "constructs": 38,
+    "warnings": 24,
+    "notes": 21,
+    "findings_by_tier": {
+      "A": 24,
+      "B": 4,
+      "C": 17
+    },
+    "constructs_by_tier": {
+      "A": 18,
+      "B": 4,
+      "C": 16
+    },
+    "files_with_findings": 8,
+    "below_thresholds": {
+      "constructs": 16,
+      "findings": 17
+    },
+    "already_handled": {
+      "excluded_for_qnx": 0,
+      "qnx_aware_tests": 1,
+      "qnx_only_lines": 0,
+      "defined_in_tree": 0
+    },
+    "files_skipped": 0
+  },
+  "constructs": [
+    {
+      "key": "cond:__APPLE__",
+      "kind": "cond",
+      "kind_label": "platform test",
+      "name": "__APPLE__",
+      "display": "#if __APPLE__",
+      "tier": "A",
+      "tier_name": "precedent",
+      "level": "warning",
+      "headline": "changed by 33 QNX ports",
+      "ports": 33,
+      "seen_in_ports": 43,
+      "kept_by_ports": 10,
+      "confidence": 0.659,
+      "reference_gap": false,
+      "qnx_side_users": 0,
+      "projects": [
+        "apk-tools",
+        "azure-iot-sdk-c",
+        "bazel",
+        "btop",
+        "c-blosc",
+        "c-utility",
+        "capnproto",
+        "chipstar",
+        "computelibrary",
+        "cpuinfo",
+        "fast-dds",
+        "ggml",
+        "grpc",
+        "gtsam",
+        "gz-common",
+        "gz-rendering",
+        "jdk25u",
+        "librealsense",
+        "llvm-project",
+        "mame",
+        "mimalloc",
+        "mlas",
+        "mpitrampoline",
+        "opencv",
+        "openvino",
+        "pdfium",
+        "pistache",
+        "restbed",
+        "sdl2-compat",
+        "sentencepiece",
+        "tsl",
+        "vsgexamples",
+        "xbyak-aarch64"
+      ],
+      "changes": [
+        {
+          "kind": "cond_branch_added",
+          "phrase": "QNX branch added to this #if chain",
+          "ports": 15
+        },
+        {
+          "kind": "cond_excluded",
+          "phrase": "platform test changed so QNX skips this branch",
+          "ports": 15
+        },
+        {
+          "kind": "cond_extended",
+          "phrase": "platform test extended so QNX takes this branch",
+          "ports": 15
+        }
+      ],
+      "alternatives": [],
+      "precedents": [
+        {
+          "project": "c-utility",
+          "repo": "qnx-ports/build-files",
+          "path": "adapters/socketio_berkeley.c",
+          "lines": [
+            76,
+            88
+          ],
+          "change": "cond_extended",
+          "change_phrase": "platform test extended so QNX takes this branch",
+          "source": "qnx-ports/build-files@445c4026df",
+          "url": "https://github.com/qnx-ports/build-files/blob/445c4026dfc3abe0b2314355bb974073829e0484/ports/azure-iot-sdk-c/patches/c-utility.patch#L76-L88",
+          "via": "patch",
+          "license": null
+        },
+        {
+          "project": "chipstar",
+          "repo": "qnx-ports/chipStar",
+          "path": "src/Utils.cc",
+          "lines": [
+            30,
+            30
+          ],
+          "change": "cond_extended",
+          "change_phrase": "platform test extended so QNX takes this branch",
+          "source": "qnx-ports/chipStar@d3b575df8a",
+          "url": "https://github.com/qnx-ports/chipStar/blob/d3b575df8a0c9ccfb60d0809c58452a072c2d216/src/Utils.cc#L30",
+          "via": "fork",
+          "license": null
+        },
+        {
+          "project": "mpitrampoline",
+          "repo": "qnx-ports/MPItrampoline",
+          "path": "src/mpi.c",
+          "lines": [
+            483,
+            483
+          ],
+          "change": "cond_extended",
+          "change_phrase": "platform test extended so QNX takes this branch",
+          "source": "qnx-ports/MPItrampoline@ba3786b677",
+          "url": "https://github.com/qnx-ports/MPItrampoline/blob/ba3786b67762be53bb12a712cdb3366e3e117c21/src/mpi.c#L483",
+          "via": "fork",
+          "license": "MIT"
+        },
+        {
+          "project": "pistache",
+          "repo": "qnx-ports/pistache",
+          "path": "include/pistache/emosandlibevdefs.h",
+          "lines": [
+            42,
+            42
+          ],
+          "change": "cond_extended",
+          "change_phrase": "platform test extended so QNX takes this branch",
+          "source": "qnx-ports/pistache@9dc3359fba",
+          "url": "https://github.com/qnx-ports/pistache/blob/9dc3359fba4f6e82842b9ea80744558321361fc1/include/pistache/emosandlibevdefs.h#L42",
+          "via": "fork",
+          "license": "Apache-2.0"
+        },
+        {
+          "project": "ggml",
+          "repo": "qnx-ports/ggml",
+          "path": "src/ggml-cpu/arch/arm/cpu-feats.cpp",
+          "lines": [
+            9,
+            56
+          ],
+          "change": "cond_branch_added",
+          "change_phrase": "QNX branch added to this #if chain",
+          "source": "qnx-ports/ggml@66165e04bd",
+          "url": "https://github.com/qnx-ports/ggml/blob/66165e04bdfd1dbe33a0085db0faf3282fdfcb13/src/ggml-cpu/arch/arm/cpu-feats.cpp#L9-L56",
+          "via": "fork",
+          "license": "MIT"
+        },
+        {
+          "project": "pdfium",
+          "repo": "qnx-ports/build-files",
+          "path": "testing/utils/path_service.cpp",
+          "lines": [
+            18,
+            23
+          ],
+          "change": "cond_branch_added",
+          "change_phrase": "QNX branch added to this #if chain",
+          "source": "qnx-ports/build-files@445c4026df",
+          "url": "https://github.com/qnx-ports/build-files/blob/445c4026dfc3abe0b2314355bb974073829e0484/ports/pdfium/patches/pdfium/0003-Implement-PathService-GetExecutableDir-for-QNX.patch#L18-L23",
+          "via": "patch",
+          "license": null
+        },
+        {
+          "project": "jdk25u",
+          "repo": "qnx-ports/jdk25u",
+          "path": "src/hotspot/cpu/x86/globalDefinitions_x86.hpp",
+          "lines": [
+            51,
+            51
+          ],
+          "change": "cond_extended",
+          "change_phrase": "platform test extended so QNX takes this branch",
+          "source": "qnx-ports/jdk25u@7f9f8f6b35",
+          "url": "https://github.com/qnx-ports/jdk25u/blob/7f9f8f6b35c22200c6723285cab4ade7eb08d89c/src/hotspot/cpu/x86/globalDefinitions_x86.hpp#L51",
+          "via": "fork",
+          "license": "GPL-2.0"
+        },
+        {
+          "project": "openvino",
+          "repo": "qnx-ports/openvino",
+          "path": "src/tests/test_utils/common_test_utils/src/file_utils.cpp",
+          "lines": [
+            109,
+            109
+          ],
+          "change": "cond_extended",
+          "change_phrase": "platform test extended so QNX takes this branch",
+          "source": "qnx-ports/openvino@4f30f4c021",
+          "url": "https://github.com/qnx-ports/openvino/blob/4f30f4c021f1e23e15e8a9ddb1ef397e8ff9ca12/src/tests/test_utils/common_test_utils/src/file_utils.cpp#L109",
+          "via": "fork",
+          "license": "Apache-2.0"
+        }
+      ],
+      "qnx_side": [],
+      "qnx_doc": null,
+      "qnx_doc_kind": null,
+      "linux_man": null,
+      "message": "33 independent QNX ports edited an #if test of __APPLE__ so that QNX is handled (confidence 66%); the #if chain here does not mention QNX. What they did: QNX branch added to this #if chain (15 ports), platform test changed so QNX skips this branch (15), platform test extended so QNX takes this branch (15).",
+      "occurrences": [
+        {
+          "file": "src/platform.h",
+          "line": 13,
+          "column": 15,
+          "text": "#elif defined(__APPLE__)"
+        }
+      ]
+    },
+    {
+      "key": "cond:__linux__",
+      "kind": "cond",
+      "kind_label": "platform test",
+      "name": "__linux__",
+      "display": "#if __linux__",
+      "tier": "A",
+      "tier_name": "precedent",
+      "level": "warning",
+      "headline": "changed by 22 QNX ports",
+      "ports": 22,
+      "seen_in_ports": 34,
+      "kept_by_ports": 12,
+      "confidence": 0.608,
+      "reference_gap": false,
+      "qnx_side_users": 0,
+      "projects": [
+        "bx",
+        "catch2",
+        "chipstar",
+        "cpuinfo",
+        "emulationstation",
+        "jdk25u",
+        "kineto",
+        "libevent",
+        "libffi",
+        "librealsense",
+        "llvm-project",
+        "mame",
+        "onednn",
+        "opencv",
+        "openni2",
+        "openvino",
+        "pistache",
+        "pscommon",
+        "strongswan",
+        "tsl",
+        "vsomeip",
+        "xbyak-aarch64"
+      ],
+      "changes": [
+        {
+          "kind": "cond_extended",
+          "phrase": "platform test extended so QNX takes this branch",
+          "ports": 14
+        },
+        {
+          "kind": "cond_branch_added",
+          "phrase": "QNX branch added to this #if chain",
+          "ports": 9
+        },
+        {
+          "kind": "cond_excluded",
+          "phrase": "platform test changed so QNX skips this branch",
+          "ports": 3
+        }
+      ],
+      "alternatives": [],
+      "precedents": [
+        {
+          "project": "jdk25u",
+          "repo": "qnx-ports/jdk25u",
+          "path": "test/jdk/java/nio/channels/FileChannel/directio/libDirectIO.c",
+          "lines": [
+            123,
+            123
+          ],
+          "change": "cond_extended",
+          "change_phrase": "platform test extended so QNX takes this branch",
+          "source": "qnx-ports/jdk25u@7f9f8f6b35",
+          "url": "https://github.com/qnx-ports/jdk25u/blob/7f9f8f6b35c22200c6723285cab4ade7eb08d89c/test/jdk/java/nio/channels/FileChannel/directio/libDirectIO.c#L123",
+          "via": "fork",
+          "license": "GPL-2.0"
+        },
+        {
+          "project": "kineto",
+          "repo": "qnx-ports/kineto",
+          "path": "libkineto/src/ConfigLoader.cpp",
+          "lines": [
+            11,
+            11
+          ],
+          "change": "cond_extended",
+          "change_phrase": "platform test extended so QNX takes this branch",
+          "source": "qnx-ports/kineto@f4ca35a7d8",
+          "url": "https://github.com/qnx-ports/kineto/blob/f4ca35a7d8e48290572186ae990e7515bacfb5d3/libkineto/src/ConfigLoader.cpp#L11",
+          "via": "fork",
+          "license": null
+        },
+        {
+          "project": "opencv",
+          "repo": "qnx-ports/opencv",
+          "path": "modules/dnn/src/vkcom/vulkan/vk_loader.cpp",
+          "lines": [
+            24,
+            24
+          ],
+          "change": "cond_extended",
+          "change_phrase": "platform test extended so QNX takes this branch",
+          "source": "qnx-ports/opencv@4863320256",
+          "url": "https://github.com/qnx-ports/opencv/blob/4863320256ff6a3878febf795d7b192dad4c82ab/modules/dnn/src/vkcom/vulkan/vk_loader.cpp#L24",
+          "via": "fork",
+          "license": "Apache-2.0"
+        },
+        {
+          "project": "openvino",
+          "repo": "qnx-ports/openvino",
+          "path": "src/plugins/intel_cpu/tests/unit/streams_info/cpu_pinning_test.cpp",
+          "lines": [
+            466,
+            466
+          ],
+          "change": "cond_extended",
+          "change_phrase": "platform test extended so QNX takes this branch",
+          "source": "qnx-ports/openvino@4f30f4c021",
+          "url": "https://github.com/qnx-ports/openvino/blob/4f30f4c021f1e23e15e8a9ddb1ef397e8ff9ca12/src/plugins/intel_cpu/tests/unit/streams_info/cpu_pinning_test.cpp#L466",
+          "via": "fork",
+          "license": "Apache-2.0"
+        },
+        {
+          "project": "vsomeip",
+          "repo": "qnx-ports/vsomeip",
+          "path": "implementation/endpoints/include/local_server_endpoint_impl_receive_op.hpp",
+          "lines": [
+            69,
+            69
+          ],
+          "change": "cond_extended",
+          "change_phrase": "platform test extended so QNX takes this branch",
+          "source": "qnx-ports/vsomeip@3e01c2b669",
+          "url": "https://github.com/qnx-ports/vsomeip/blob/3e01c2b669c103e68419245a7a54d34359bb830a/implementation/endpoints/include/local_server_endpoint_impl_receive_op.hpp#L69",
+          "via": "fork",
+          "license": "MPL-2.0"
+        },
+        {
+          "project": "chipstar",
+          "repo": "qnx-ports/chipStar",
+          "path": "src/SPVRegister.cc",
+          "lines": [
+            62,
+            76
+          ],
+          "change": "cond_branch_added",
+          "change_phrase": "QNX branch added to this #if chain",
+          "source": "qnx-ports/chipStar@d3b575df8a",
+          "url": "https://github.com/qnx-ports/chipStar/blob/d3b575df8a0c9ccfb60d0809c58452a072c2d216/src/SPVRegister.cc#L62-L76",
+          "via": "fork",
+          "license": null
+        },
+        {
+          "project": "pistache",
+          "repo": "qnx-ports/pistache",
+          "path": "src/common/eventmeth.cc",
+          "lines": [
+            3552,
+            3552
+          ],
+          "change": "cond_excluded",
+          "change_phrase": "platform test changed so QNX skips this branch",
+          "source": "qnx-ports/pistache@9dc3359fba",
+          "url": "https://github.com/qnx-ports/pistache/blob/9dc3359fba4f6e82842b9ea80744558321361fc1/src/common/eventmeth.cc#L3552",
+          "via": "fork",
+          "license": "Apache-2.0"
+        },
+        {
+          "project": "emulationstation",
+          "repo": "qnx-ports/EmulationStation",
+          "path": "es-app/src/ScraperCmdLine.cpp",
+          "lines": [
+            8,
+            8
+          ],
+          "change": "cond_extended",
+          "change_phrase": "platform test extended so QNX takes this branch",
+          "source": "qnx-ports/EmulationStation@68675d5dc0",
+          "url": "https://github.com/qnx-ports/EmulationStation/blob/68675d5dc0a1026cc71bd8403fc8a636e3d2cffc/es-app/src/ScraperCmdLine.cpp#L8",
+          "via": "fork",
+          "license": "MIT"
+        }
+      ],
+      "qnx_side": [],
+      "qnx_doc": null,
+      "qnx_doc_kind": null,
+      "linux_man": null,
+      "message": "22 independent QNX ports edited an #if test of __linux__ so that QNX is handled (confidence 61%); the #if chain here does not mention QNX. What they did: platform test extended so QNX takes this branch (14 ports), QNX branch added to this #if chain (9), platform test changed so QNX skips this branch (3).",
+      "occurrences": [
+        {
+          "file": "src/platform.h",
+          "line": 9,
+          "column": 13,
+          "text": "#if defined(__linux__)"
+        }
+      ]
+    },
+    {
+      "key": "id:SA_RESTART",
+      "kind": "id",
+      "kind_label": "identifier",
+      "name": "SA_RESTART",
+      "display": "SA_RESTART",
+      "tier": "A",
+      "tier_name": "precedent",
+      "level": "warning",
+      "headline": "changed by 11 QNX ports",
+      "ports": 11,
+      "seen_in_ports": 12,
+      "kept_by_ports": 1,
+      "confidence": 0.833,
+      "reference_gap": false,
+      "qnx_side_users": 2,
+      "projects": [
+        "asio",
+        "busybox",
+        "jdk25u",
+        "libevent",
+        "libutempter",
+        "lighttpd1.4",
+        "lldpd",
+        "openttd",
+        "retroarch",
+        "rsutils",
+        "sudo"
+      ],
+      "changes": [
+        {
+          "kind": "defined_for_qnx",
+          "phrase": "defined by the port itself for QNX",
+          "ports": 7
+        },
+        {
+          "kind": "guarded_out",
+          "phrase": "put behind a not-QNX guard",
+          "ports": 4
+        },
+        {
+          "kind": "removed",
+          "phrase": "removed",
+          "ports": 1
+        }
+      ],
+      "alternatives": [],
+      "precedents": [
+        {
+          "project": "asio",
+          "repo": "qnx-ports/build-files",
+          "path": "include/boost/asio/signal_set_base.hpp",
+          "lines": [
+            9,
+            14
+          ],
+          "change": "guarded_out",
+          "change_phrase": "put behind a not-QNX guard",
+          "source": "qnx-ports/build-files@445c4026df",
+          "url": "https://github.com/qnx-ports/build-files/blob/445c4026dfc3abe0b2314355bb974073829e0484/ports/boost/asio_1.82.0_qnx.patch#L9-L14",
+          "via": "patch",
+          "license": null
+        },
+        {
+          "project": "webrtc",
+          "repo": "qnx-ports/build-files",
+          "path": "libevent/signal.c",
+          "lines": [
+            728,
+            732
+          ],
+          "change": "guarded_out",
+          "change_phrase": "put behind a not-QNX guard",
+          "source": "qnx-ports/build-files@445c4026df",
+          "url": "https://github.com/qnx-ports/build-files/blob/445c4026dfc3abe0b2314355bb974073829e0484/ports/webrtc/patches/third_party/0001-changes-in-third_party-for-QNX.patch#L728-L732",
+          "via": "patch",
+          "license": null
+        },
+        {
+          "project": "lldpd",
+          "repo": "qnx-ports/lldpd",
+          "path": "src/daemon/priv.c",
+          "lines": [
+            902,
+            922
+          ],
+          "change": "guarded_out",
+          "change_phrase": "put behind a not-QNX guard",
+          "source": "qnx-ports/lldpd@69952c6658",
+          "url": "https://github.com/qnx-ports/lldpd/blob/69952c6658ef98b99591230735a721f8445d4214/src/daemon/priv.c#L902-L922",
+          "via": "fork",
+          "license": null
+        },
+        {
+          "project": "librealsense",
+          "repo": "qnx-ports/librealsense",
+          "path": "third-party/rsutils/src/control-c-handler.cpp",
+          "lines": [
+            43,
+            47
+          ],
+          "change": "guarded_out",
+          "change_phrase": "put behind a not-QNX guard",
+          "source": "qnx-ports/librealsense@9a70f02035",
+          "url": "https://github.com/qnx-ports/librealsense/blob/9a70f02035142824cdcf38c9fdf32bd19a4146fb/third-party/rsutils/src/control-c-handler.cpp#L43-L47",
+          "via": "fork",
+          "license": "Apache-2.0"
+        },
+        {
+          "project": "busybox",
+          "repo": "qnx-ports/busybox",
+          "path": "include/platform.h",
+          "lines": [
+            503,
+            517
+          ],
+          "change": "defined_for_qnx",
+          "change_phrase": "defined by the port itself for QNX",
+          "source": "qnx-ports/busybox@85aca077ef",
+          "url": "https://github.com/qnx-ports/busybox/blob/85aca077ef69523ff26c119c60450bd3d2e18344/include/platform.h#L503-L517",
+          "via": "fork",
+          "license": null
+        },
+        {
+          "project": "jdk25u",
+          "repo": "qnx-ports/jdk25u",
+          "path": "src/hotspot/os/posix/signals_posix.cpp",
+          "lines": [
+            53,
+            55
+          ],
+          "change": "defined_for_qnx",
+          "change_phrase": "defined by the port itself for QNX",
+          "source": "qnx-ports/jdk25u@7f9f8f6b35",
+          "url": "https://github.com/qnx-ports/jdk25u/blob/7f9f8f6b35c22200c6723285cab4ade7eb08d89c/src/hotspot/os/posix/signals_posix.cpp#L53-L55",
+          "via": "fork",
+          "license": "GPL-2.0"
+        },
+        {
+          "project": "libutempter",
+          "repo": "qnx-ports/libutempter",
+          "path": "libutempter/iface.c",
+          "lines": [
+            25,
+            29
+          ],
+          "change": "defined_for_qnx",
+          "change_phrase": "defined by the port itself for QNX",
+          "source": "qnx-ports/libutempter@da4dbfb96d",
+          "url": "https://github.com/qnx-ports/libutempter/blob/da4dbfb96d040489c8bc488919c9b4d84381f4d7/libutempter/iface.c#L25-L29",
+          "via": "fork",
+          "license": null
+        },
+        {
+          "project": "lighttpd1.4",
+          "repo": "qnx-ports/lighttpd1.4",
+          "path": "src/server.c",
+          "lines": [
+            368,
+            376
+          ],
+          "change": "defined_for_qnx",
+          "change_phrase": "defined by the port itself for QNX",
+          "source": "qnx-ports/lighttpd1.4@5e22769dcf",
+          "url": "https://github.com/qnx-ports/lighttpd1.4/blob/5e22769dcf04efb323310f973a4313822e377da5/src/server.c#L368-L376",
+          "via": "fork",
+          "license": "BSD-3-Clause"
+        }
+      ],
+      "qnx_side": [],
+      "qnx_doc": null,
+      "qnx_doc_kind": null,
+      "linux_man": null,
+      "message": "11 independent QNX ports changed code that uses SA_RESTART (confidence 83%). What they did: defined by the port itself for QNX (7 ports), put behind a not-QNX guard (4), removed (1).",
+      "occurrences": [
+        {
+          "file": "src/crash.c",
+          "line": 45,
+          "column": 32,
+          "text": "sa.sa_flags = SA_SIGINFO | SA_RESTART | SA_ONSTACK;"
+        }
+      ]
+    },
+    {
+      "key": "inc:link.h",
+      "kind": "inc",
+      "kind_label": "header",
+      "name": "link.h",
+      "display": "<link.h>",
+      "tier": "A",
+      "tier_name": "precedent",
+      "level": "warning",
+      "headline": "changed by 6 QNX ports",
+      "ports": 6,
+      "seen_in_ports": 6,
+      "kept_by_ports": 0,
+      "confidence": 1.0,
+      "reference_gap": false,
+      "qnx_side_users": 0,
+      "projects": [
+        "glog",
+        "jdk25u",
+        "llvm-project",
+        "openvino",
+        "sudo",
+        "unbound"
+      ],
+      "changes": [
+        {
+          "kind": "guarded_out",
+          "phrase": "put behind a not-QNX guard",
+          "ports": 6
+        }
+      ],
+      "alternatives": [
+        {
+          "construct": "<sys/link.h>",
+          "ports": 4
+        },
+        {
+          "construct": "<sys/elf.h>",
+          "ports": 2
+        }
+      ],
+      "precedents": [
+        {
+          "project": "jdk25u",
+          "repo": "qnx-ports/jdk25u",
+          "path": "src/jdk.hotspot.agent/share/native/libsaproc/sadis.c",
+          "lines": [
+            49,
+            54
+          ],
+          "change": "guarded_out",
+          "change_phrase": "put behind a not-QNX guard",
+          "source": "qnx-ports/jdk25u@7f9f8f6b35",
+          "url": "https://github.com/qnx-ports/jdk25u/blob/7f9f8f6b35c22200c6723285cab4ade7eb08d89c/src/jdk.hotspot.agent/share/native/libsaproc/sadis.c#L49-L54",
+          "via": "fork",
+          "license": "GPL-2.0"
+        },
+        {
+          "project": "llvm-project",
+          "repo": "qnx-ports/llvm-project",
+          "path": "libunwind/src/AddressSpace.hpp",
+          "lines": [
+            120,
+            124
+          ],
+          "change": "guarded_out",
+          "change_phrase": "put behind a not-QNX guard",
+          "source": "qnx-ports/llvm-project@f7cdf31172",
+          "url": "https://github.com/qnx-ports/llvm-project/blob/f7cdf311725b02c8e6786f07358b3ddae3569239/libunwind/src/AddressSpace.hpp#L120-L124",
+          "via": "fork",
+          "license": null
+        },
+        {
+          "project": "openvino",
+          "repo": "qnx-ports/openvino",
+          "path": "src/plugins/intel_gpu/src/kernel_selector/auto_tuner.cpp",
+          "lines": [
+            35,
+            39
+          ],
+          "change": "guarded_out",
+          "change_phrase": "put behind a not-QNX guard",
+          "source": "qnx-ports/openvino@4f30f4c021",
+          "url": "https://github.com/qnx-ports/openvino/blob/4f30f4c021f1e23e15e8a9ddb1ef397e8ff9ca12/src/plugins/intel_gpu/src/kernel_selector/auto_tuner.cpp#L35-L39",
+          "via": "fork",
+          "license": "Apache-2.0"
+        },
+        {
+          "project": "sudo",
+          "repo": "qnx-ports/sudo",
+          "path": "lib/util/getentropy.c",
+          "lines": [
+            70,
+            74
+          ],
+          "change": "guarded_out",
+          "change_phrase": "put behind a not-QNX guard",
+          "source": "qnx-ports/sudo@fa7ba6fa62",
+          "url": "https://github.com/qnx-ports/sudo/blob/fa7ba6fa62b9cb56df598ecfc185bd2082570cb2/lib/util/getentropy.c#L70-L74",
+          "via": "fork",
+          "license": null
+        },
+        {
+          "project": "unbound",
+          "repo": "qnx-ports/unbound",
+          "path": "compat/getentropy_linux.c",
+          "lines": [
+            47,
+            49
+          ],
+          "change": "guarded_out",
+          "change_phrase": "put behind a not-QNX guard",
+          "source": "qnx-ports/unbound@5d76fff700",
+          "url": "https://github.com/qnx-ports/unbound/blob/5d76fff70001114ecfc01a14840c9dec134375f4/compat/getentropy_linux.c#L47-L49",
+          "via": "fork",
+          "license": "BSD-3-Clause"
+        },
+        {
+          "project": "glog",
+          "repo": "qnx-ports/glog",
+          "path": "src/symbolize.h",
+          "lines": [
+            66,
+            72
+          ],
+          "change": "guarded_out",
+          "change_phrase": "put behind a not-QNX guard",
+          "source": "qnx-ports/glog@a527632506",
+          "url": "https://github.com/qnx-ports/glog/blob/a527632506d63fac2eb835dfd742897cea0a056f/src/symbolize.h#L66-L72",
+          "via": "fork",
+          "license": null
+        }
+      ],
+      "qnx_side": [],
+      "qnx_doc": null,
+      "qnx_doc_kind": null,
+      "linux_man": null,
+      "message": "6 independent QNX ports changed an #include of <link.h> (confidence 100%). What they did: put behind a not-QNX guard (6 ports). Seen in its place: <sys/link.h> (4), <sys/elf.h> (2).",
+      "occurrences": [
+        {
+          "file": "src/crash.c",
+          "line": 11,
+          "column": 11,
+          "text": "#include <link.h>"
+        }
+      ]
+    },
+    {
+      "key": "inc:sys/syscall.h",
+      "kind": "inc",
+      "kind_label": "header",
+      "name": "sys/syscall.h",
+      "display": "<sys/syscall.h>",
+      "tier": "A",
+      "tier_name": "precedent",
+      "level": "warning",
+      "headline": "changed by 7 QNX ports",
+      "ports": 7,
+      "seen_in_ports": 9,
+      "kept_by_ports": 2,
+      "confidence": 0.778,
+      "reference_gap": false,
+      "qnx_side_users": 0,
+      "projects": [
+        "bazel",
+        "gloo",
+        "kineto",
+        "mimalloc",
+        "tsl",
+        "unbound",
+        "v8"
+      ],
+      "changes": [
+        {
+          "kind": "guarded_out",
+          "phrase": "put behind a not-QNX guard",
+          "ports": 7
+        }
+      ],
+      "alternatives": [
+        {
+          "construct": "<process.h>",
+          "ports": 2
+        }
+      ],
+      "precedents": [
+        {
+          "project": "bazel",
+          "repo": "qnx-ports/bazel",
+          "path": "src/main/native/unix_jni.cc",
+          "lines": [
+            30,
+            32
+          ],
+          "change": "guarded_out",
+          "change_phrase": "put behind a not-QNX guard",
+          "source": "qnx-ports/bazel@cd7765dc98",
+          "url": "https://github.com/qnx-ports/bazel/blob/cd7765dc98393530878954341a2d9c551d854450/src/main/native/unix_jni.cc#L30-L32",
+          "via": "fork",
+          "license": "Apache-2.0"
+        },
+        {
+          "project": "gloo",
+          "repo": "qnx-ports/gloo",
+          "path": "gloo/transport/tcp/buffer.cc",
+          "lines": [
+            13,
+            15
+          ],
+          "change": "guarded_out",
+          "change_phrase": "put behind a not-QNX guard",
+          "source": "qnx-ports/gloo@80a24ec9bb",
+          "url": "https://github.com/qnx-ports/gloo/blob/80a24ec9bb87af16106514401ed5ef5b1875116b/gloo/transport/tcp/buffer.cc#L13-L15",
+          "via": "fork",
+          "license": null
+        },
+        {
+          "project": "kineto",
+          "repo": "qnx-ports/build-files",
+          "path": "libkineto/src/ThreadUtil.cpp",
+          "lines": [
+            9,
+            13
+          ],
+          "change": "guarded_out",
+          "change_phrase": "put behind a not-QNX guard",
+          "source": "qnx-ports/build-files@445c4026df",
+          "url": "https://github.com/qnx-ports/build-files/blob/445c4026dfc3abe0b2314355bb974073829e0484/ports/pytorch/patches/v1.13.0/kineto.patch#L9-L13",
+          "via": "patch",
+          "license": null
+        },
+        {
+          "project": "unbound",
+          "repo": "qnx-ports/unbound",
+          "path": "compat/getentropy_linux.c",
+          "lines": [
+            32,
+            34
+          ],
+          "change": "guarded_out",
+          "change_phrase": "put behind a not-QNX guard",
+          "source": "qnx-ports/unbound@5d76fff700",
+          "url": "https://github.com/qnx-ports/unbound/blob/5d76fff70001114ecfc01a14840c9dec134375f4/compat/getentropy_linux.c#L32-L34",
+          "via": "fork",
+          "license": "BSD-3-Clause"
+        },
+        {
+          "project": "xla",
+          "repo": "qnx-ports/xla",
+          "path": "third_party/tsl/tsl/platform/default/port.cc",
+          "lines": [
+            29,
+            29
+          ],
+          "change": "guarded_out",
+          "change_phrase": "put behind a not-QNX guard",
+          "source": "qnx-ports/xla@200f7c9860",
+          "url": "https://github.com/qnx-ports/xla/blob/200f7c98609cc17f97d8837a148a95aea81664b3/third_party/tsl/tsl/platform/default/port.cc#L29",
+          "via": "fork",
+          "license": "Apache-2.0"
+        },
+        {
+          "project": "v8",
+          "repo": "qnx-ports/build-files",
+          "path": "src/base/platform/platform-posix.cc",
+          "lines": [
+            81,
+            89
+          ],
+          "change": "guarded_out",
+          "change_phrase": "put behind a not-QNX guard",
+          "source": "qnx-ports/build-files@445c4026df",
+          "url": "https://github.com/qnx-ports/build-files/blob/445c4026dfc3abe0b2314355bb974073829e0484/ports/pdfium/patches/v8/0001-Changes-for-QNX.patch#L81-L89",
+          "via": "patch",
+          "license": null
+        },
+        {
+          "project": "mimalloc",
+          "repo": "qnx-ports/mimalloc",
+          "path": "src/prim/unix/prim.c",
+          "lines": [
+            51,
+            55
+          ],
+          "change": "guarded_out",
+          "change_phrase": "put behind a not-QNX guard",
+          "source": "qnx-ports/mimalloc@393eeae6a8",
+          "url": "https://github.com/qnx-ports/mimalloc/blob/393eeae6a8996013695c31ff7af84114d92fbb0e/src/prim/unix/prim.c#L51-L55",
+          "via": "fork",
+          "license": "MIT"
+        }
+      ],
+      "qnx_side": [],
+      "qnx_doc": null,
+      "qnx_doc_kind": null,
+      "linux_man": null,
+      "message": "7 independent QNX ports changed an #include of <sys/syscall.h> (confidence 78%). What they did: put behind a not-QNX guard (7 ports). Seen in its place: <process.h> (2).",
+      "occurrences": [
+        {
+          "file": "src/threads.c",
+          "line": 8,
+          "column": 11,
+          "text": "#include <sys/syscall.h>"
+        }
+      ]
+    },
+    {
+      "key": "lib:pthread",
+      "kind": "lib",
+      "kind_label": "link library",
+      "name": "pthread",
+      "display": "-lpthread",
+      "tier": "A",
+      "tier_name": "precedent",
+      "level": "warning",
+      "headline": "changed by 7 QNX ports",
+      "ports": 7,
+      "seen_in_ports": 10,
+      "kept_by_ports": 3,
+      "confidence": 0.7,
+      "reference_gap": false,
+      "qnx_side_users": 0,
+      "projects": [
+        "amqp-cpp",
+        "azure-iot-sdk-c",
+        "capnproto",
+        "gz-transport",
+        "ntttcp-for-linux",
+        "openvino",
+        "rmw"
+      ],
+      "changes": [
+        {
+          "kind": "guarded_out",
+          "phrase": "put behind a not-QNX guard",
+          "ports": 6
+        },
+        {
+          "kind": "removed",
+          "phrase": "removed",
+          "ports": 1
+        }
+      ],
+      "alternatives": [
+        {
+          "construct": "-lsocket",
+          "ports": 4
+        },
+        {
+          "construct": "-lc",
+          "ports": 2
+        }
+      ],
+      "precedents": [
+        {
+          "project": "capnproto",
+          "repo": "qnx-ports/capnproto",
+          "path": "c++/src/kj/CMakeLists.txt",
+          "lines": [
+            84,
+            89
+          ],
+          "change": "guarded_out",
+          "change_phrase": "put behind a not-QNX guard",
+          "source": "qnx-ports/capnproto@a60aaee417",
+          "url": "https://github.com/qnx-ports/capnproto/blob/a60aaee41786d4ad4cf9079364550cf3ba4e18f4/c++/src/kj/CMakeLists.txt#L84-L89",
+          "via": "fork",
+          "license": null
+        },
+        {
+          "project": "ntttcp-for-linux",
+          "repo": "qnx-ports/ntttcp-for-linux",
+          "path": "src/CMakeLists.txt",
+          "lines": [
+            23,
+            28
+          ],
+          "change": "guarded_out",
+          "change_phrase": "put behind a not-QNX guard",
+          "source": "qnx-ports/ntttcp-for-linux@37f18bdb15",
+          "url": "https://github.com/qnx-ports/ntttcp-for-linux/blob/37f18bdb1552910da950b96f4768cf05ac792d3a/src/CMakeLists.txt#L23-L28",
+          "via": "fork",
+          "license": "MIT"
+        },
+        {
+          "project": "openvino",
+          "repo": "qnx-ports/openvino",
+          "path": "src/plugins/intel_gpu/src/kernel_selector/CMakeLists.txt",
+          "lines": [
+            82,
+            82
+          ],
+          "change": "guarded_out",
+          "change_phrase": "put behind a not-QNX guard",
+          "source": "qnx-ports/openvino@4f30f4c021",
+          "url": "https://github.com/qnx-ports/openvino/blob/4f30f4c021f1e23e15e8a9ddb1ef397e8ff9ca12/src/plugins/intel_gpu/src/kernel_selector/CMakeLists.txt#L82",
+          "via": "fork",
+          "license": "Apache-2.0"
+        },
+        {
+          "project": "rmw",
+          "repo": "qnx-ports/build-files",
+          "path": "rmw/test/CMakeLists.txt",
+          "lines": [
+            24,
+            25
+          ],
+          "change": "guarded_out",
+          "change_phrase": "put behind a not-QNX guard",
+          "source": "qnx-ports/build-files@445c4026df",
+          "url": "https://github.com/qnx-ports/build-files/blob/445c4026dfc3abe0b2314355bb974073829e0484/ports/ros2/ros2-humble/qnx_patches/rmw.patch#L24-L25",
+          "via": "patch",
+          "license": null
+        },
+        {
+          "project": "amqp-cpp",
+          "repo": "qnx-ports/AMQP-CPP",
+          "path": "examples/CMakeLists.txt",
+          "lines": [
+            24,
+            28
+          ],
+          "change": "guarded_out",
+          "change_phrase": "put behind a not-QNX guard",
+          "source": "qnx-ports/AMQP-CPP@7a1ae88b32",
+          "url": "https://github.com/qnx-ports/AMQP-CPP/blob/7a1ae88b3296345e8134047470e32b424ed607d7/examples/CMakeLists.txt#L24-L28",
+          "via": "fork",
+          "license": "Apache-2.0"
+        },
+        {
+          "project": "azure-iot-sdk-c",
+          "repo": "qnx-ports/azure-iot-sdk-c",
+          "path": "serializer/tests/serializer_e2e/CMakeLists.txt",
+          "lines": [
+            78,
+            81
+          ],
+          "change": "guarded_out",
+          "change_phrase": "put behind a not-QNX guard",
+          "source": "qnx-ports/azure-iot-sdk-c@b0b49874ad",
+          "url": "https://github.com/qnx-ports/azure-iot-sdk-c/blob/b0b49874ada3387726ccd9e58534f627e0ad141d/serializer/tests/serializer_e2e/CMakeLists.txt#L78-L81",
+          "via": "fork",
+          "license": null
+        },
+        {
+          "project": "gz-transport",
+          "repo": "qnx-ports/gz-transport",
+          "path": "example/CMakeLists.txt",
+          "lines": [
+            18,
+            18
+          ],
+          "change": "removed",
+          "change_phrase": "removed",
+          "source": "qnx-ports/gz-transport@8e5f2b066c",
+          "url": "https://github.com/qnx-ports/gz-transport/blob/8e5f2b066c6299d721185330e208a0e67954c2e5/example/CMakeLists.txt#L18",
+          "via": "fork",
+          "license": "Apache-2.0"
+        }
+      ],
+      "qnx_side": [],
+      "qnx_doc": null,
+      "qnx_doc_kind": null,
+      "linux_man": null,
+      "message": "7 independent QNX ports changed a link line that names -lpthread (confidence 70%). What they did: put behind a not-QNX guard (6 ports), removed (1). Seen in its place: -lsocket (4), -lc (2).",
+      "occurrences": [
+        {
+          "file": "CMakeLists.txt",
+          "line": 18,
+          "column": 31,
+          "text": "target_link_libraries(tickerd pthread rt dl)"
+        },
+        {
+          "file": "Makefile",
+          "line": 7,
+          "column": 14,
+          "text": "LDLIBS  += -lpthread -lrt -ldl"
+        }
+      ]
+    },
+    {
+      "key": "id:DT_DIR",
+      "kind": "id",
+      "kind_label": "identifier",
+      "name": "DT_DIR",
+      "display": "DT_DIR",
+      "tier": "A",
+      "tier_name": "precedent",
+      "level": "warning",
+      "headline": "changed by 6 QNX ports",
+      "ports": 6,
+      "seen_in_ports": 8,
+      "kept_by_ports": 2,
+      "confidence": 0.75,
+      "reference_gap": false,
+      "qnx_side_users": 1,
+      "projects": [
+        "bazel",
+        "gdal",
+        "mame",
+        "openvino",
+        "perfetto",
+        "tensorflow"
+      ],
+      "changes": [
+        {
+          "kind": "guarded_out",
+          "phrase": "put behind a not-QNX guard",
+          "ports": 6
+        }
+      ],
+      "alternatives": [
+        {
+          "construct": "st_mode",
+          "ports": 5
+        },
+        {
+          "construct": "S_ISDIR",
+          "ports": 4
+        },
+        {
+          "construct": "_DEXTRA_FIRST",
+          "ports": 3
+        },
+        {
+          "construct": "_DEXTRA_NEXT",
+          "ports": 3
+        },
+        {
+          "construct": "_DEXTRA_VALID",
+          "ports": 3
+        },
+        {
+          "construct": "_DTYPE_LSTAT",
+          "ports": 3
+        }
+      ],
+      "precedents": [
+        {
+          "project": "bazel",
+          "repo": "qnx-ports/bazel",
+          "path": "src/main/native/unix_jni.cc",
+          "lines": [
+            1051,
+            1081
+          ],
+          "change": "guarded_out",
+          "change_phrase": "put behind a not-QNX guard",
+          "source": "qnx-ports/bazel@cd7765dc98",
+          "url": "https://github.com/qnx-ports/bazel/blob/cd7765dc98393530878954341a2d9c551d854450/src/main/native/unix_jni.cc#L1051-L1081",
+          "via": "fork",
+          "license": "Apache-2.0"
+        },
+        {
+          "project": "openvino",
+          "repo": "qnx-ports/openvino",
+          "path": "src/common/util/src/file_util.cpp",
+          "lines": [
+            201,
+            230
+          ],
+          "change": "guarded_out",
+          "change_phrase": "put behind a not-QNX guard",
+          "source": "qnx-ports/openvino@264a3f3fbe",
+          "url": "https://github.com/qnx-ports/openvino/blob/264a3f3fbe912df40bd5c56c405c482f463beead/src/common/util/src/file_util.cpp#L201-L230",
+          "via": "fork",
+          "license": "Apache-2.0"
+        },
+        {
+          "project": "mame",
+          "repo": "qnx-ports/mame",
+          "path": "src/osd/modules/file/posixdir.cpp",
+          "lines": [
+            162,
+            185
+          ],
+          "change": "guarded_out",
+          "change_phrase": "put behind a not-QNX guard",
+          "source": "qnx-ports/mame@df1fe09920",
+          "url": "https://github.com/qnx-ports/mame/blob/df1fe099203b7a25d5d891eb13d18f983d26ea1b/src/osd/modules/file/posixdir.cpp#L162-L185",
+          "via": "fork",
+          "license": null
+        },
+        {
+          "project": "tensorflow",
+          "repo": "qnx-ports/tensorflow",
+          "path": "tensorflow/lite/tools/evaluation/utils.cc",
+          "lines": [
+            86,
+            97
+          ],
+          "change": "guarded_out",
+          "change_phrase": "put behind a not-QNX guard",
+          "source": "qnx-ports/tensorflow@951ad6f8d5",
+          "url": "https://github.com/qnx-ports/tensorflow/blob/951ad6f8d5da9ee95e66e9b052cb215f6f47555b/tensorflow/lite/tools/evaluation/utils.cc#L86-L97",
+          "via": "fork",
+          "license": "Apache-2.0"
+        },
+        {
+          "project": "perfetto",
+          "repo": "qnx-ports/build-files",
+          "path": "src/base/file_utils.cc",
+          "lines": [
+            96,
+            108
+          ],
+          "change": "guarded_out",
+          "change_phrase": "put behind a not-QNX guard",
+          "source": "qnx-ports/build-files@445c4026df",
+          "url": "https://github.com/qnx-ports/build-files/blob/445c4026dfc3abe0b2314355bb974073829e0484/ports/webrtc/patches/third_party_perfetto/0001-changes-in-perfetto-for-QNX.patch#L96-L108",
+          "via": "patch",
+          "license": null
+        },
+        {
+          "project": "gdal",
+          "repo": "qnx-ports/gdal",
+          "path": "port/cpl_vsil_unix_stdio_64.cpp",
+          "lines": [
+            1026,
+            1026
+          ],
+          "change": "guarded_out",
+          "change_phrase": "put behind a not-QNX guard",
+          "source": "qnx-ports/gdal@59488ef872",
+          "url": "https://github.com/qnx-ports/gdal/blob/59488ef87223023e21b8036b762fb61b98e9cb44/port/cpl_vsil_unix_stdio_64.cpp#L1026",
+          "via": "fork",
+          "license": null
+        }
+      ],
+      "qnx_side": [],
+      "qnx_doc": null,
+      "qnx_doc_kind": null,
+      "linux_man": null,
+      "message": "6 independent QNX ports changed code that uses DT_DIR (confidence 75%). What they did: put behind a not-QNX guard (6 ports). Seen in its place: st_mode (5), S_ISDIR (4), _DEXTRA_FIRST (3), _DEXTRA_NEXT (3).",
+      "occurrences": [
+        {
+          "file": "src/fsutil.c",
+          "line": 26,
+          "column": 27,
+          "text": "if (de->d_type == DT_DIR || de->d_type == DT_LNK)"
+        }
+      ]
+    },
+    {
+      "key": "id:madvise",
+      "kind": "id",
+      "kind_label": "identifier",
+      "name": "madvise",
+      "display": "madvise",
+      "tier": "A",
+      "tier_name": "precedent",
+      "level": "warning",
+      "headline": "changed by 5 QNX ports",
+      "ports": 5,
+      "seen_in_ports": 6,
+      "kept_by_ports": 1,
+      "confidence": 0.833,
+      "reference_gap": false,
+      "qnx_side_users": 0,
+      "projects": [
+        "executorch",
+        "jdk25u",
+        "mimalloc",
+        "perfetto",
+        "v8"
+      ],
+      "changes": [
+        {
+          "kind": "defined_for_qnx",
+          "phrase": "defined by the port itself for QNX",
+          "ports": 3
+        },
+        {
+          "kind": "guarded_out",
+          "phrase": "put behind a not-QNX guard",
+          "ports": 1
+        },
+        {
+          "kind": "replaced",
+          "phrase": "replaced",
+          "ports": 1
+        }
+      ],
+      "alternatives": [
+        {
+          "construct": "posix_madvise",
+          "ports": 5
+        },
+        {
+          "construct": "MADV_DONTNEED",
+          "ports": 3
+        },
+        {
+          "construct": "POSIX_MADV_DONTNEED",
+          "ports": 3
+        },
+        {
+          "construct": "POSIX_MADV_WILLNEED",
+          "ports": 2
+        }
+      ],
+      "precedents": [
+        {
+          "project": "perfetto",
+          "repo": "qnx-ports/build-files",
+          "path": "src/base/paged_memory.cc",
+          "lines": [
+            120,
+            125
+          ],
+          "change": "defined_for_qnx",
+          "change_phrase": "defined by the port itself for QNX",
+          "source": "qnx-ports/build-files@445c4026df",
+          "url": "https://github.com/qnx-ports/build-files/blob/445c4026dfc3abe0b2314355bb974073829e0484/ports/webrtc/patches/third_party_perfetto/0001-changes-in-perfetto-for-QNX.patch#L120-L125",
+          "via": "patch",
+          "license": null
+        },
+        {
+          "project": "v8",
+          "repo": "qnx-ports/build-files",
+          "path": "src/base/platform/platform-posix.cc",
+          "lines": [
+            67,
+            73
+          ],
+          "change": "defined_for_qnx",
+          "change_phrase": "defined by the port itself for QNX",
+          "source": "qnx-ports/build-files@445c4026df",
+          "url": "https://github.com/qnx-ports/build-files/blob/445c4026dfc3abe0b2314355bb974073829e0484/ports/pdfium/patches/v8/0001-Changes-for-QNX.patch#L67-L73",
+          "via": "patch",
+          "license": null
+        },
+        {
+          "project": "mimalloc",
+          "repo": "qnx-ports/mimalloc",
+          "path": "src/prim/unix/prim.c",
+          "lines": [
+            159,
+            160
+          ],
+          "change": "guarded_out",
+          "change_phrase": "put behind a not-QNX guard",
+          "source": "qnx-ports/mimalloc@393eeae6a8",
+          "url": "https://github.com/qnx-ports/mimalloc/blob/393eeae6a8996013695c31ff7af84114d92fbb0e/src/prim/unix/prim.c#L159-L160",
+          "via": "fork",
+          "license": "MIT"
+        },
+        {
+          "project": "jdk25u",
+          "repo": "qnx-ports/jdk25u",
+          "path": "src/java.base/unix/native/libnio/MappedMemoryUtils.c",
+          "lines": [
+            43,
+            54
+          ],
+          "change": "defined_for_qnx",
+          "change_phrase": "defined by the port itself for QNX",
+          "source": "qnx-ports/jdk25u@7f9f8f6b35",
+          "url": "https://github.com/qnx-ports/jdk25u/blob/7f9f8f6b35c22200c6723285cab4ade7eb08d89c/src/java.base/unix/native/libnio/MappedMemoryUtils.c#L43-L54",
+          "via": "fork",
+          "license": "GPL-2.0"
+        },
+        {
+          "project": "executorch",
+          "repo": "qnx-ports/executorch",
+          "path": "extension/data_loader/mman.h",
+          "lines": [
+            53,
+            54
+          ],
+          "change": "replaced",
+          "change_phrase": "replaced",
+          "source": "qnx-ports/executorch@40fecd632d",
+          "url": "https://github.com/qnx-ports/executorch/blob/40fecd632df0a77ab7d073a7b9a234665759bf6f/extension/data_loader/mman.h#L53-L54",
+          "via": "fork",
+          "license": null
+        }
+      ],
+      "qnx_side": [],
+      "qnx_doc": null,
+      "qnx_doc_kind": null,
+      "linux_man": "https://man7.org/linux/man-pages/man2/madvise.2.html",
+      "message": "5 independent QNX ports changed code that uses madvise (confidence 83%). What they did: defined by the port itself for QNX (3 ports), put behind a not-QNX guard (1), replaced (1). Seen in its place: posix_madvise (5), MADV_DONTNEED (3), POSIX_MADV_DONTNEED (3), POSIX_MADV_WILLNEED (2).",
+      "occurrences": [
+        {
+          "file": "src/fsutil.c",
+          "line": 67,
+          "column": 5,
+          "text": "madvise(p, bytes, MADV_HUGEPAGE);"
+        },
+        {
+          "file": "src/fsutil.c",
+          "line": 74,
+          "column": 5,
+          "text": "madvise(ring, bytes, MADV_DONTNEED);"
+        }
+      ]
+    },
+    {
+      "key": "id:MADV_DONTNEED",
+      "kind": "id",
+      "kind_label": "identifier",
+      "name": "MADV_DONTNEED",
+      "display": "MADV_DONTNEED",
+      "tier": "A",
+      "tier_name": "precedent",
+      "level": "warning",
+      "headline": "changed by 4 QNX ports",
+      "ports": 4,
+      "seen_in_ports": 5,
+      "kept_by_ports": 1,
+      "confidence": 0.8,
+      "reference_gap": false,
+      "qnx_side_users": 0,
+      "projects": [
+        "jdk25u",
+        "mimalloc",
+        "perfetto",
+        "v8"
+      ],
+      "changes": [
+        {
+          "kind": "defined_for_qnx",
+          "phrase": "defined by the port itself for QNX",
+          "ports": 4
+        }
+      ],
+      "alternatives": [
+        {
+          "construct": "POSIX_MADV_DONTNEED",
+          "ports": 4
+        },
+        {
+          "construct": "madvise",
+          "ports": 3
+        },
+        {
+          "construct": "posix_madvise",
+          "ports": 3
+        }
+      ],
+      "precedents": [
+        {
+          "project": "mimalloc",
+          "repo": "qnx-ports/mimalloc",
+          "path": "src/prim/unix/prim.c",
+          "lines": [
+            335,
+            338
+          ],
+          "change": "defined_for_qnx",
+          "change_phrase": "defined by the port itself for QNX",
+          "source": "qnx-ports/mimalloc@393eeae6a8",
+          "url": "https://github.com/qnx-ports/mimalloc/blob/393eeae6a8996013695c31ff7af84114d92fbb0e/src/prim/unix/prim.c#L335-L338",
+          "via": "fork",
+          "license": "MIT"
+        },
+        {
+          "project": "perfetto",
+          "repo": "qnx-ports/build-files",
+          "path": "src/base/paged_memory.cc",
+          "lines": [
+            120,
+            125
+          ],
+          "change": "defined_for_qnx",
+          "change_phrase": "defined by the port itself for QNX",
+          "source": "qnx-ports/build-files@445c4026df",
+          "url": "https://github.com/qnx-ports/build-files/blob/445c4026dfc3abe0b2314355bb974073829e0484/ports/webrtc/patches/third_party_perfetto/0001-changes-in-perfetto-for-QNX.patch#L120-L125",
+          "via": "patch",
+          "license": null
+        },
+        {
+          "project": "v8",
+          "repo": "qnx-ports/build-files",
+          "path": "src/base/platform/platform-posix.cc",
+          "lines": [
+            67,
+            73
+          ],
+          "change": "defined_for_qnx",
+          "change_phrase": "defined by the port itself for QNX",
+          "source": "qnx-ports/build-files@445c4026df",
+          "url": "https://github.com/qnx-ports/build-files/blob/445c4026dfc3abe0b2314355bb974073829e0484/ports/pdfium/patches/v8/0001-Changes-for-QNX.patch#L67-L73",
+          "via": "patch",
+          "license": null
+        },
+        {
+          "project": "jdk25u",
+          "repo": "qnx-ports/jdk25u",
+          "path": "src/java.base/unix/native/libnio/MappedMemoryUtils.c",
+          "lines": [
+            43,
+            54
+          ],
+          "change": "defined_for_qnx",
+          "change_phrase": "defined by the port itself for QNX",
+          "source": "qnx-ports/jdk25u@7f9f8f6b35",
+          "url": "https://github.com/qnx-ports/jdk25u/blob/7f9f8f6b35c22200c6723285cab4ade7eb08d89c/src/java.base/unix/native/libnio/MappedMemoryUtils.c#L43-L54",
+          "via": "fork",
+          "license": "GPL-2.0"
+        }
+      ],
+      "qnx_side": [],
+      "qnx_doc": null,
+      "qnx_doc_kind": null,
+      "linux_man": null,
+      "message": "4 independent QNX ports changed code that uses MADV_DONTNEED (confidence 80%). What they did: defined by the port itself for QNX (4 ports). Seen in its place: POSIX_MADV_DONTNEED (4), madvise (3), posix_madvise (3).",
+      "occurrences": [
+        {
+          "file": "src/fsutil.c",
+          "line": 74,
+          "column": 26,
+          "text": "madvise(ring, bytes, MADV_DONTNEED);"
+        }
+      ]
+    },
+    {
+      "key": "flag:-march=native",
+      "kind": "flag",
+      "kind_label": "build flag",
+      "name": "-march=native",
+      "display": "-march=native",
+      "tier": "A",
+      "tier_name": "precedent",
+      "level": "warning",
+      "headline": "changed by 3 QNX ports",
+      "ports": 3,
+      "seen_in_ports": 3,
+      "kept_by_ports": 0,
+      "confidence": 1.0,
+      "reference_gap": false,
+      "qnx_side_users": 0,
+      "projects": [
+        "gklib",
+        "metis",
+        "rapidjson"
+      ],
+      "changes": [
+        {
+          "kind": "guarded_out",
+          "phrase": "put behind a not-QNX guard",
+          "ports": 3
+        }
+      ],
+      "alternatives": [],
+      "precedents": [
+        {
+          "project": "gklib",
+          "repo": "qnx-ports/build-files",
+          "path": "GKlibSystem.cmake",
+          "lines": [
+            34,
+            35
+          ],
+          "change": "guarded_out",
+          "change_phrase": "put behind a not-QNX guard",
+          "source": "qnx-ports/build-files@445c4026df",
+          "url": "https://github.com/qnx-ports/build-files/blob/445c4026dfc3abe0b2314355bb974073829e0484/ports/METIS/patches/GKlib.patch#L34-L35",
+          "via": "patch",
+          "license": null
+        },
+        {
+          "project": "metis",
+          "repo": "qnx-ports/METIS",
+          "path": "conf/gkbuild.cmake",
+          "lines": [
+            34,
+            34
+          ],
+          "change": "guarded_out",
+          "change_phrase": "put behind a not-QNX guard",
+          "source": "qnx-ports/METIS@a0fc61093e",
+          "url": "https://github.com/qnx-ports/METIS/blob/a0fc61093e341a28ca70879e85ce243750603d86/conf/gkbuild.cmake#L34",
+          "via": "fork",
+          "license": null
+        },
+        {
+          "project": "rapidjson",
+          "repo": "qnx-ports/rapidjson",
+          "path": "CMakeLists.txt",
+          "lines": [
+            53,
+            57
+          ],
+          "change": "guarded_out",
+          "change_phrase": "put behind a not-QNX guard",
+          "source": "qnx-ports/rapidjson@6c152429fe",
+          "url": "https://github.com/qnx-ports/rapidjson/blob/6c152429fedd7e1701ec23efcea20fd607bce065/CMakeLists.txt#L53-L57",
+          "via": "fork",
+          "license": null
+        }
+      ],
+      "qnx_side": [],
+      "qnx_doc": null,
+      "qnx_doc_kind": null,
+      "linux_man": null,
+      "message": "3 independent QNX ports changed a build line that passes -march=native (confidence 100%). What they did: put behind a not-QNX guard (3 ports).",
+      "occurrences": [
+        {
+          "file": "CMakeLists.txt",
+          "line": 7,
+          "column": 55,
+          "text": "set(CMAKE_C_FLAGS \"${CMAKE_C_FLAGS} -Wall -Wextra -O2 -march=native\")"
+        },
+        {
+          "file": "Makefile",
+          "line": 4,
+          "column": 33,
+          "text": "CFLAGS  ?= -O2 -g -Wall -Wextra -march=native"
+        }
+      ]
+    },
+    {
+      "key": "id:statfs",
+      "kind": "id",
+      "kind_label": "identifier",
+      "name": "statfs",
+      "display": "statfs",
+      "tier": "A",
+      "tier_name": "precedent",
+      "level": "warning",
+      "headline": "changed by 3 QNX ports",
+      "ports": 3,
+      "seen_in_ports": 3,
+      "kept_by_ports": 0,
+      "confidence": 0.833,
+      "reference_gap": false,
+      "qnx_side_users": 1,
+      "projects": [
+        "bazel",
+        "busybox",
+        "jdk25u"
+      ],
+      "changes": [
+        {
+          "kind": "replaced",
+          "phrase": "replaced",
+          "ports": 2
+        },
+        {
+          "kind": "guarded_out",
+          "phrase": "put behind a not-QNX guard",
+          "ports": 1
+        }
+      ],
+      "alternatives": [
+        {
+          "construct": "statvfs",
+          "ports": 2
+        }
+      ],
+      "precedents": [
+        {
+          "project": "bazel",
+          "repo": "qnx-ports/bazel",
+          "path": "src/main/cpp/blaze_util_bsd.cc",
+          "lines": [
+            82,
+            82
+          ],
+          "change": "guarded_out",
+          "change_phrase": "put behind a not-QNX guard",
+          "source": "qnx-ports/bazel@cd7765dc98",
+          "url": "https://github.com/qnx-ports/bazel/blob/cd7765dc98393530878954341a2d9c551d854450/src/main/cpp/blaze_util_bsd.cc#L82",
+          "via": "fork",
+          "license": "Apache-2.0"
+        },
+        {
+          "project": "busybox",
+          "repo": "qnx-ports/busybox",
+          "path": "coreutils/stat.c",
+          "lines": [
+            233,
+            233
+          ],
+          "change": "replaced",
+          "change_phrase": "replaced",
+          "source": "qnx-ports/busybox@85aca077ef",
+          "url": "https://github.com/qnx-ports/busybox/blob/85aca077ef69523ff26c119c60450bd3d2e18344/coreutils/stat.c#L233",
+          "via": "fork",
+          "license": null
+        },
+        {
+          "project": "jdk25u",
+          "repo": "qnx-ports/jdk25u",
+          "path": "test/jdk/java/io/File/libGetXSpace.c",
+          "lines": [
+            145,
+            146
+          ],
+          "change": "replaced",
+          "change_phrase": "replaced",
+          "source": "qnx-ports/jdk25u@7f9f8f6b35",
+          "url": "https://github.com/qnx-ports/jdk25u/blob/7f9f8f6b35c22200c6723285cab4ade7eb08d89c/test/jdk/java/io/File/libGetXSpace.c#L145-L146",
+          "via": "fork",
+          "license": "GPL-2.0"
+        }
+      ],
+      "qnx_side": [
+        {
+          "project": "jdk25u",
+          "repo": "qnx-ports/jdk25u",
+          "path": "src/java.base/qnx/native/libnio/fs/QnxNativeDispatcher.c",
+          "lines": [
+            1,
+            80
+          ],
+          "change": "qnx_side",
+          "change_phrase": "used on the QNX side",
+          "source": "qnx-ports/jdk25u@7f9f8f6b35",
+          "url": "https://github.com/qnx-ports/jdk25u/blob/7f9f8f6b35c22200c6723285cab4ade7eb08d89c/src/java.base/qnx/native/libnio/fs/QnxNativeDispatcher.c#L1-L80",
+          "via": "fork",
+          "license": "GPL-2.0"
+        }
+      ],
+      "qnx_doc": null,
+      "qnx_doc_kind": null,
+      "linux_man": "https://man7.org/linux/man-pages/man2/statfs.2.html",
+      "message": "3 independent QNX ports changed code that uses statfs (confidence 83%). What they did: replaced (2 ports), put behind a not-QNX guard (1). Seen in its place: statvfs (2).",
+      "occurrences": [
+        {
+          "file": "src/fsutil.c",
+          "line": 37,
+          "column": 12,
+          "text": "struct statfs sfs;"
+        },
+        {
+          "file": "src/fsutil.c",
+          "line": 39,
+          "column": 9,
+          "text": "if (statfs(path, &sfs) < 0)"
+        }
+      ]
+    },
+    {
+      "key": "lib:dl",
+      "kind": "lib",
+      "kind_label": "link library",
+      "name": "dl",
+      "display": "-ldl",
+      "tier": "A",
+      "tier_name": "precedent",
+      "level": "warning",
+      "headline": "changed by 3 QNX ports",
+      "ports": 3,
+      "seen_in_ports": 4,
+      "kept_by_ports": 1,
+      "confidence": 0.75,
+      "reference_gap": false,
+      "qnx_side_users": 1,
+      "projects": [
+        "amqp-cpp",
+        "g3log",
+        "utpm"
+      ],
+      "changes": [
+        {
+          "kind": "guarded_out",
+          "phrase": "put behind a not-QNX guard",
+          "ports": 3
+        }
+      ],
+      "alternatives": [],
+      "precedents": [
+        {
+          "project": "g3log",
+          "repo": "qnx-ports/g3log",
+          "path": "test_unit/Test.cmake",
+          "lines": [
+            102,
+            106
+          ],
+          "change": "guarded_out",
+          "change_phrase": "put behind a not-QNX guard",
+          "source": "qnx-ports/g3log@988fc607a0",
+          "url": "https://github.com/qnx-ports/g3log/blob/988fc607a09723dc00eb30fba5eddf59996d74e9/test_unit/Test.cmake#L102-L106",
+          "via": "fork",
+          "license": "Unlicense"
+        },
+        {
+          "project": "utpm",
+          "repo": "qnx-ports/build-files",
+          "path": "CMakeLists.txt",
+          "lines": [
+            9,
+            10
+          ],
+          "change": "guarded_out",
+          "change_phrase": "put behind a not-QNX guard",
+          "source": "qnx-ports/build-files@445c4026df",
+          "url": "https://github.com/qnx-ports/build-files/blob/445c4026dfc3abe0b2314355bb974073829e0484/ports/azure-iot-sdk-c/patches/utpm.patch#L9-L10",
+          "via": "patch",
+          "license": null
+        },
+        {
+          "project": "amqp-cpp",
+          "repo": "qnx-ports/AMQP-CPP",
+          "path": "examples/CMakeLists.txt",
+          "lines": [
+            24,
+            28
+          ],
+          "change": "guarded_out",
+          "change_phrase": "put behind a not-QNX guard",
+          "source": "qnx-ports/AMQP-CPP@7a1ae88b32",
+          "url": "https://github.com/qnx-ports/AMQP-CPP/blob/7a1ae88b3296345e8134047470e32b424ed607d7/examples/CMakeLists.txt#L24-L28",
+          "via": "fork",
+          "license": "Apache-2.0"
+        }
+      ],
+      "qnx_side": [],
+      "qnx_doc": null,
+      "qnx_doc_kind": null,
+      "linux_man": null,
+      "message": "3 independent QNX ports changed a link line that names -ldl (confidence 75%). What they did: put behind a not-QNX guard (3 ports).",
+      "occurrences": [
+        {
+          "file": "CMakeLists.txt",
+          "line": 18,
+          "column": 42,
+          "text": "target_link_libraries(tickerd pthread rt dl)"
+        },
+        {
+          "file": "Makefile",
+          "line": 7,
+          "column": 29,
+          "text": "LDLIBS  += -lpthread -lrt -ldl"
+        }
+      ]
+    },
+    {
+      "key": "id:DT_REG",
+      "kind": "id",
+      "kind_label": "identifier",
+      "name": "DT_REG",
+      "display": "DT_REG",
+      "tier": "A",
+      "tier_name": "precedent",
+      "level": "warning",
+      "headline": "changed by 3 QNX ports",
+      "ports": 3,
+      "seen_in_ports": 4,
+      "kept_by_ports": 1,
+      "confidence": 0.75,
+      "reference_gap": false,
+      "qnx_side_users": 1,
+      "projects": [
+        "bazel",
+        "gdal",
+        "perfetto"
+      ],
+      "changes": [
+        {
+          "kind": "guarded_out",
+          "phrase": "put behind a not-QNX guard",
+          "ports": 3
+        }
+      ],
+      "alternatives": [
+        {
+          "construct": "S_ISDIR",
+          "ports": 2
+        },
+        {
+          "construct": "S_ISREG",
+          "ports": 2
+        },
+        {
+          "construct": "st_mode",
+          "ports": 2
+        },
+        {
+          "construct": "stat",
+          "ports": 2
+        },
+        {
+          "construct": "S_ISLNK",
+          "ports": 1
+        },
+        {
+          "construct": "_DEXTRA_FIRST",
+          "ports": 1
+        }
+      ],
+      "precedents": [
+        {
+          "project": "bazel",
+          "repo": "qnx-ports/bazel",
+          "path": "src/main/native/unix_jni.cc",
+          "lines": [
+            690,
+            728
+          ],
+          "change": "guarded_out",
+          "change_phrase": "put behind a not-QNX guard",
+          "source": "qnx-ports/bazel@cd7765dc98",
+          "url": "https://github.com/qnx-ports/bazel/blob/cd7765dc98393530878954341a2d9c551d854450/src/main/native/unix_jni.cc#L690-L728",
+          "via": "fork",
+          "license": "Apache-2.0"
+        },
+        {
+          "project": "perfetto",
+          "repo": "qnx-ports/build-files",
+          "path": "src/base/file_utils.cc",
+          "lines": [
+            96,
+            108
+          ],
+          "change": "guarded_out",
+          "change_phrase": "put behind a not-QNX guard",
+          "source": "qnx-ports/build-files@445c4026df",
+          "url": "https://github.com/qnx-ports/build-files/blob/445c4026dfc3abe0b2314355bb974073829e0484/ports/webrtc/patches/third_party_perfetto/0001-changes-in-perfetto-for-QNX.patch#L96-L108",
+          "via": "patch",
+          "license": null
+        },
+        {
+          "project": "gdal",
+          "repo": "qnx-ports/gdal",
+          "path": "port/cpl_vsil_unix_stdio_64.cpp",
+          "lines": [
+            1026,
+            1026
+          ],
+          "change": "guarded_out",
+          "change_phrase": "put behind a not-QNX guard",
+          "source": "qnx-ports/gdal@59488ef872",
+          "url": "https://github.com/qnx-ports/gdal/blob/59488ef87223023e21b8036b762fb61b98e9cb44/port/cpl_vsil_unix_stdio_64.cpp#L1026",
+          "via": "fork",
+          "license": null
+        }
+      ],
+      "qnx_side": [],
+      "qnx_doc": null,
+      "qnx_doc_kind": null,
+      "linux_man": null,
+      "message": "3 independent QNX ports changed code that uses DT_REG (confidence 75%). What they did: put behind a not-QNX guard (3 ports). Seen in its place: S_ISDIR (2), S_ISREG (2), st_mode (2), stat (2).",
+      "occurrences": [
+        {
+          "file": "src/fsutil.c",
+          "line": 28,
+          "column": 32,
+          "text": "else if (de->d_type == DT_REG && strstr(de->d_name, \".sensor\"))"
+        }
+      ]
+    },
+    {
+      "key": "inc:execinfo.h",
+      "kind": "inc",
+      "kind_label": "header",
+      "name": "execinfo.h",
+      "display": "<execinfo.h>",
+      "tier": "A",
+      "tier_name": "precedent",
+      "level": "warning",
+      "headline": "changed by 3 QNX ports",
+      "ports": 3,
+      "seen_in_ports": 4,
+      "kept_by_ports": 1,
+      "confidence": 0.75,
+      "reference_gap": true,
+      "qnx_side_users": 0,
+      "projects": [
+        "chipstar",
+        "g3log",
+        "pytorch"
+      ],
+      "changes": [
+        {
+          "kind": "guarded_out",
+          "phrase": "put behind a not-QNX guard",
+          "ports": 3
+        }
+      ],
+      "alternatives": [],
+      "precedents": [
+        {
+          "project": "chipstar",
+          "repo": "qnx-ports/chipStar",
+          "path": "src/CHIPException.hh",
+          "lines": [
+            40,
+            42
+          ],
+          "change": "guarded_out",
+          "change_phrase": "put behind a not-QNX guard",
+          "source": "qnx-ports/chipStar@d3b575df8a",
+          "url": "https://github.com/qnx-ports/chipStar/blob/d3b575df8a0c9ccfb60d0809c58452a072c2d216/src/CHIPException.hh#L40-L42",
+          "via": "fork",
+          "license": null
+        },
+        {
+          "project": "g3log",
+          "repo": "qnx-ports/g3log",
+          "path": "src/crashhandler_unix.cpp",
+          "lines": [
+            19,
+            21
+          ],
+          "change": "guarded_out",
+          "change_phrase": "put behind a not-QNX guard",
+          "source": "qnx-ports/g3log@456fcc94ba",
+          "url": "https://github.com/qnx-ports/g3log/blob/456fcc94ba8e7fe0ccba3f326562af71867b3fb1/src/crashhandler_unix.cpp#L19-L21",
+          "via": "fork",
+          "license": "Unlicense"
+        },
+        {
+          "project": "pytorch",
+          "repo": "qnx-ports/pytorch",
+          "path": "c10/util/Type.cpp",
+          "lines": [
+            19,
+            21
+          ],
+          "change": "guarded_out",
+          "change_phrase": "put behind a not-QNX guard",
+          "source": "qnx-ports/pytorch@2574f9c6b6",
+          "url": "https://github.com/qnx-ports/pytorch/blob/2574f9c6b6ae800e5a32c8b71d183c6a2c55d311/c10/util/Type.cpp#L19-L21",
+          "via": "fork",
+          "license": null
+        }
+      ],
+      "qnx_side": [],
+      "qnx_doc": null,
+      "qnx_doc_kind": null,
+      "linux_man": null,
+      "message": "Every function that the Linux man-pages declare in <execinfo.h> is missing from the QNX 8.0 C Library Reference index (backtrace, backtrace_symbols, backtrace_symbols_fd). 3 independent QNX ports changed an #include of <execinfo.h> (confidence 75%). What they did: put behind a not-QNX guard (3 ports). A missing index entry is a reason to check, not proof that QNX 8.0 lacks it.",
+      "occurrences": [
+        {
+          "file": "src/crash.c",
+          "line": 10,
+          "column": 11,
+          "text": "#include <execinfo.h>"
+        }
+      ]
+    },
+    {
+      "key": "inc:sys/auxv.h",
+      "kind": "inc",
+      "kind_label": "header",
+      "name": "sys/auxv.h",
+      "display": "<sys/auxv.h>",
+      "tier": "A",
+      "tier_name": "precedent",
+      "level": "warning",
+      "headline": "changed by 4 QNX ports",
+      "ports": 4,
+      "seen_in_ports": 8,
+      "kept_by_ports": 4,
+      "confidence": 0.5,
+      "reference_gap": true,
+      "qnx_side_users": 1,
+      "projects": [
+        "computelibrary",
+        "openvino",
+        "tsl",
+        "unbound"
+      ],
+      "changes": [
+        {
+          "kind": "guarded_out",
+          "phrase": "put behind a not-QNX guard",
+          "ports": 4
+        }
+      ],
+      "alternatives": [],
+      "precedents": [
+        {
+          "project": "unbound",
+          "repo": "qnx-ports/unbound",
+          "path": "compat/getentropy_linux.c",
+          "lines": [
+            67,
+            74
+          ],
+          "change": "guarded_out",
+          "change_phrase": "put behind a not-QNX guard",
+          "source": "qnx-ports/unbound@5d76fff700",
+          "url": "https://github.com/qnx-ports/unbound/blob/5d76fff70001114ecfc01a14840c9dec134375f4/compat/getentropy_linux.c#L67-L74",
+          "via": "fork",
+          "license": "BSD-3-Clause"
+        },
+        {
+          "project": "xla",
+          "repo": "qnx-ports/xla",
+          "path": "third_party/tsl/tsl/platform/cpu_info.cc",
+          "lines": [
+            25,
+            31
+          ],
+          "change": "guarded_out",
+          "change_phrase": "put behind a not-QNX guard",
+          "source": "qnx-ports/xla@200f7c9860",
+          "url": "https://github.com/qnx-ports/xla/blob/200f7c98609cc17f97d8837a148a95aea81664b3/third_party/tsl/tsl/platform/cpu_info.cc#L25-L31",
+          "via": "fork",
+          "license": "Apache-2.0"
+        },
+        {
+          "project": "computelibrary",
+          "repo": "qnx-ports/ComputeLibrary",
+          "path": "src/common/cpuinfo/CpuInfo.cpp",
+          "lines": [
+            48,
+            55
+          ],
+          "change": "guarded_out",
+          "change_phrase": "put behind a not-QNX guard",
+          "source": "qnx-ports/ComputeLibrary@d697c46171",
+          "url": "https://github.com/qnx-ports/ComputeLibrary/blob/d697c461713b219ccb7615f304d532b1f4bc7dfc/src/common/cpuinfo/CpuInfo.cpp#L48-L55",
+          "via": "fork",
+          "license": null
+        },
+        {
+          "project": "openvino",
+          "repo": "qnx-ports/openvino",
+          "path": "src/inference/src/system_conf.cpp",
+          "lines": [
+            20,
+            20
+          ],
+          "change": "guarded_out",
+          "change_phrase": "put behind a not-QNX guard",
+          "source": "qnx-ports/openvino@4f30f4c021",
+          "url": "https://github.com/qnx-ports/openvino/blob/4f30f4c021f1e23e15e8a9ddb1ef397e8ff9ca12/src/inference/src/system_conf.cpp#L20",
+          "via": "fork",
+          "license": "Apache-2.0"
+        }
+      ],
+      "qnx_side": [
+        {
+          "project": "onednn",
+          "repo": "qnx-ports/intel-oneDNN",
+          "path": "third_party/xbyak_aarch64/src/util_impl_qnx.h",
+          "lines": [
+            1,
+            119
+          ],
+          "change": "qnx_side",
+          "change_phrase": "used on the QNX side",
+          "source": "qnx-ports/intel-oneDNN@1317aa45ca",
+          "url": "https://github.com/qnx-ports/intel-oneDNN/blob/1317aa45cae85d6f6f805adab243739b120d586c/third_party/xbyak_aarch64/src/util_impl_qnx.h#L1-L119",
+          "via": "fork",
+          "license": "Apache-2.0"
+        }
+      ],
+      "qnx_doc": null,
+      "qnx_doc_kind": null,
+      "linux_man": null,
+      "message": "Every function that the Linux man-pages declare in <sys/auxv.h> is missing from the QNX 8.0 C Library Reference index (getauxval). 4 independent QNX ports changed an #include of <sys/auxv.h> (confidence 50%). What they did: put behind a not-QNX guard (4 ports). 1 port uses it in QNX-only code, so an implementation may exist outside the C library reference. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it.",
+      "occurrences": [
+        {
+          "file": "src/crash.c",
+          "line": 12,
+          "column": 11,
+          "text": "#include <sys/auxv.h>"
+        }
+      ]
+    },
+    {
+      "key": "def:_FORTIFY_SOURCE",
+      "kind": "def",
+      "kind_label": "build define",
+      "name": "_FORTIFY_SOURCE",
+      "display": "-D_FORTIFY_SOURCE",
+      "tier": "A",
+      "tier_name": "precedent",
+      "level": "warning",
+      "headline": "changed by 3 QNX ports",
+      "ports": 3,
+      "seen_in_ports": 5,
+      "kept_by_ports": 2,
+      "confidence": 0.6,
+      "reference_gap": false,
+      "qnx_side_users": 2,
+      "projects": [
+        "onednn",
+        "openttd",
+        "openvino"
+      ],
+      "changes": [
+        {
+          "kind": "guarded_out",
+          "phrase": "put behind a not-QNX guard",
+          "ports": 3
+        }
+      ],
+      "alternatives": [],
+      "precedents": [
+        {
+          "project": "onednn",
+          "repo": "qnx-ports/oneDNN",
+          "path": "cmake/SDL.cmake",
+          "lines": [
+            94,
+            94
+          ],
+          "change": "guarded_out",
+          "change_phrase": "put behind a not-QNX guard",
+          "source": "qnx-ports/oneDNN@c1599bae05",
+          "url": "https://github.com/qnx-ports/oneDNN/blob/c1599bae05ef73b51736ee1f12730dec0e3b1a45/cmake/SDL.cmake#L94",
+          "via": "fork",
+          "license": "Apache-2.0"
+        },
+        {
+          "project": "openttd",
+          "repo": "qnx-ports/OpenTTD",
+          "path": "cmake/CompileFlags.cmake",
+          "lines": [
+            29,
+            36
+          ],
+          "change": "guarded_out",
+          "change_phrase": "put behind a not-QNX guard",
+          "source": "qnx-ports/OpenTTD@7165302057",
+          "url": "https://github.com/qnx-ports/OpenTTD/blob/7165302057ee276a0c1b0a084f6255bd48d8a53d/cmake/CompileFlags.cmake#L29-L36",
+          "via": "fork",
+          "license": null
+        },
+        {
+          "project": "openvino",
+          "repo": "qnx-ports/openvino",
+          "path": "cmake/developer_package/compile_flags/sdl.cmake",
+          "lines": [
+            9,
+            12
+          ],
+          "change": "guarded_out",
+          "change_phrase": "put behind a not-QNX guard",
+          "source": "qnx-ports/openvino@4f30f4c021",
+          "url": "https://github.com/qnx-ports/openvino/blob/4f30f4c021f1e23e15e8a9ddb1ef397e8ff9ca12/cmake/developer_package/compile_flags/sdl.cmake#L9-L12",
+          "via": "fork",
+          "license": "Apache-2.0"
+        }
+      ],
+      "qnx_side": [],
+      "qnx_doc": null,
+      "qnx_doc_kind": null,
+      "linux_man": null,
+      "message": "3 independent QNX ports changed a build line that defines -D_FORTIFY_SOURCE (confidence 60%). What they did: put behind a not-QNX guard (3 ports).",
+      "occurrences": [
+        {
+          "file": "CMakeLists.txt",
+          "line": 8,
+          "column": 33,
+          "text": "add_definitions(-D_GNU_SOURCE -D_FORTIFY_SOURCE=2)"
+        },
+        {
+          "file": "Makefile",
+          "line": 5,
+          "column": 29,
+          "text": "CPPFLAGS += -D_GNU_SOURCE -D_FORTIFY_SOURCE=2"
+        }
+      ]
+    },
+    {
+      "key": "id:AI_ADDRCONFIG",
+      "kind": "id",
+      "kind_label": "identifier",
+      "name": "AI_ADDRCONFIG",
+      "display": "AI_ADDRCONFIG",
+      "tier": "A",
+      "tier_name": "precedent",
+      "level": "warning",
+      "headline": "changed by 3 QNX ports",
+      "ports": 3,
+      "seen_in_ports": 5,
+      "kept_by_ports": 2,
+      "confidence": 0.6,
+      "reference_gap": false,
+      "qnx_side_users": 1,
+      "projects": [
+        "capnproto",
+        "godot",
+        "webrtc"
+      ],
+      "changes": [
+        {
+          "kind": "guarded_out",
+          "phrase": "put behind a not-QNX guard",
+          "ports": 2
+        },
+        {
+          "kind": "defined_for_qnx",
+          "phrase": "defined by the port itself for QNX",
+          "ports": 1
+        }
+      ],
+      "alternatives": [],
+      "precedents": [
+        {
+          "project": "godot",
+          "repo": "qnx-ports/godot-QNX",
+          "path": "drivers/unix/ip_unix.cpp",
+          "lines": [
+            85,
+            89
+          ],
+          "change": "guarded_out",
+          "change_phrase": "put behind a not-QNX guard",
+          "source": "qnx-ports/godot-QNX@ba76ea7562",
+          "url": "https://github.com/qnx-ports/godot-QNX/blob/ba76ea7562d186371a487d819d96038b54597cd6/drivers/unix/ip_unix.cpp#L85-L89",
+          "via": "fork",
+          "license": "MIT"
+        },
+        {
+          "project": "webrtc",
+          "repo": "qnx-ports/build-files",
+          "path": "rtc_base/async_dns_resolver.cc",
+          "lines": [
+            18,
+            22
+          ],
+          "change": "defined_for_qnx",
+          "change_phrase": "defined by the port itself for QNX",
+          "source": "qnx-ports/build-files@445c4026df",
+          "url": "https://github.com/qnx-ports/build-files/blob/445c4026dfc3abe0b2314355bb974073829e0484/ports/webrtc/patches/webrtc/0009-exclusive-fix-for-SDP7.1-define-ARES_AI_ADDRCONFIG.patch#L18-L22",
+          "via": "patch",
+          "license": null
+        },
+        {
+          "project": "capnproto",
+          "repo": "qnx-ports/capnproto",
+          "path": "c++/src/kj/async-io-test.c++",
+          "lines": [
+            381,
+            383
+          ],
+          "change": "guarded_out",
+          "change_phrase": "put behind a not-QNX guard",
+          "source": "qnx-ports/capnproto@a60aaee417",
+          "url": "https://github.com/qnx-ports/capnproto/blob/a60aaee41786d4ad4cf9079364550cf3ba4e18f4/c++/src/kj/async-io-test.c++#L381-L383",
+          "via": "fork",
+          "license": null
+        }
+      ],
+      "qnx_side": [],
+      "qnx_doc": null,
+      "qnx_doc_kind": null,
+      "linux_man": null,
+      "message": "3 independent QNX ports changed code that uses AI_ADDRCONFIG (confidence 60%). What they did: put behind a not-QNX guard (2 ports), defined by the port itself for QNX (1).",
+      "occurrences": [
+        {
+          "file": "src/net.c",
+          "line": 24,
+          "column": 35,
+          "text": "hints.ai_flags = AI_PASSIVE | AI_ADDRCONFIG | AI_V4MAPPED;"
+        }
+      ]
+    },
+    {
+      "key": "cond:__GLIBC__",
+      "kind": "cond",
+      "kind_label": "platform test",
+      "name": "__GLIBC__",
+      "display": "#if __GLIBC__",
+      "tier": "A",
+      "tier_name": "precedent",
+      "level": "warning",
+      "headline": "changed by 3 QNX ports",
+      "ports": 3,
+      "seen_in_ports": 6,
+      "kept_by_ports": 3,
+      "confidence": 0.5,
+      "reference_gap": false,
+      "qnx_side_users": 0,
+      "projects": [
+        "busybox",
+        "catch2",
+        "opencv"
+      ],
+      "changes": [
+        {
+          "kind": "cond_extended",
+          "phrase": "platform test extended so QNX takes this branch",
+          "ports": 3
+        }
+      ],
+      "alternatives": [],
+      "precedents": [
+        {
+          "project": "busybox",
+          "repo": "qnx-ports/busybox",
+          "path": "include/libbb.h",
+          "lines": [
+            2009,
+            2009
+          ],
+          "change": "cond_extended",
+          "change_phrase": "platform test extended so QNX takes this branch",
+          "source": "qnx-ports/busybox@85aca077ef",
+          "url": "https://github.com/qnx-ports/busybox/blob/85aca077ef69523ff26c119c60450bd3d2e18344/include/libbb.h#L2009",
+          "via": "fork",
+          "license": null
+        },
+        {
+          "project": "catch2",
+          "repo": "qnx-ports/Catch2",
+          "path": "src/catch2/internal/catch_console_colour.cpp",
+          "lines": [
+            164,
+            164
+          ],
+          "change": "cond_extended",
+          "change_phrase": "platform test extended so QNX takes this branch",
+          "source": "qnx-ports/Catch2@770a614078",
+          "url": "https://github.com/qnx-ports/Catch2/blob/770a61407884292c1563c07efb66932154477909/src/catch2/internal/catch_console_colour.cpp#L164",
+          "via": "fork",
+          "license": "BSL-1.0"
+        },
+        {
+          "project": "opencv",
+          "repo": "qnx-ports/build-files",
+          "path": "modules/videoio/src/backend_plugin.cpp",
+          "lines": [
+            141,
+            142
+          ],
+          "change": "cond_extended",
+          "change_phrase": "platform test extended so QNX takes this branch",
+          "source": "qnx-ports/build-files@445c4026df",
+          "url": "https://github.com/qnx-ports/build-files/blob/445c4026dfc3abe0b2314355bb974073829e0484/ports/ros2/ros2-humble/modules/opencv_vendor/opencv.patch#L141-L142",
+          "via": "patch",
+          "license": null
+        }
+      ],
+      "qnx_side": [],
+      "qnx_doc": null,
+      "qnx_doc_kind": null,
+      "linux_man": null,
+      "message": "3 independent QNX ports edited an #if test of __GLIBC__ so that QNX is handled (confidence 50%); the #if chain here does not mention QNX. What they did: platform test extended so QNX takes this branch (3 ports).",
+      "occurrences": [
+        {
+          "file": "src/platform.h",
+          "line": 29,
+          "column": 13,
+          "text": "#if defined(__GLIBC__)"
+        }
+      ]
+    },
+    {
+      "key": "call:getauxval",
+      "kind": "call",
+      "kind_label": "function call",
+      "name": "getauxval",
+      "display": "getauxval()",
+      "tier": "B",
+      "tier_name": "reference gap + precedent",
+      "level": "note",
+      "headline": "not in the QNX 8.0 library index; changed by 2 ports",
+      "ports": 2,
+      "seen_in_ports": 2,
+      "kept_by_ports": 0,
+      "confidence": 1.0,
+      "reference_gap": true,
+      "qnx_side_users": 0,
+      "projects": [
+        "computelibrary",
+        "openvino"
+      ],
+      "changes": [
+        {
+          "kind": "guarded_out",
+          "phrase": "put behind a not-QNX guard",
+          "ports": 2
+        }
+      ],
+      "alternatives": [],
+      "precedents": [
+        {
+          "project": "openvino",
+          "repo": "qnx-ports/openvino",
+          "path": "src/inference/src/system_conf.cpp",
+          "lines": [
+            195,
+            195
+          ],
+          "change": "guarded_out",
+          "change_phrase": "put behind a not-QNX guard",
+          "source": "qnx-ports/openvino@4f30f4c021",
+          "url": "https://github.com/qnx-ports/openvino/blob/4f30f4c021f1e23e15e8a9ddb1ef397e8ff9ca12/src/inference/src/system_conf.cpp#L195",
+          "via": "fork",
+          "license": "Apache-2.0"
+        },
+        {
+          "project": "computelibrary",
+          "repo": "qnx-ports/ComputeLibrary",
+          "path": "src/common/cpuinfo/CpuInfo.cpp",
+          "lines": [
+            307,
+            307
+          ],
+          "change": "guarded_out",
+          "change_phrase": "put behind a not-QNX guard",
+          "source": "qnx-ports/ComputeLibrary@d697c46171",
+          "url": "https://github.com/qnx-ports/ComputeLibrary/blob/d697c461713b219ccb7615f304d532b1f4bc7dfc/src/common/cpuinfo/CpuInfo.cpp#L307",
+          "via": "fork",
+          "license": null
+        }
+      ],
+      "qnx_side": [],
+      "qnx_doc": null,
+      "qnx_doc_kind": null,
+      "linux_man": "https://man7.org/linux/man-pages/man3/getauxval.3.html",
+      "message": "getauxval() is documented in the Linux man-pages but has no entry in the QNX 8.0 C Library Reference index. 2 independent QNX ports changed code that uses getauxval() (confidence 100%). What they did: put behind a not-QNX guard (2 ports). A missing index entry is a reason to check, not proof that QNX 8.0 lacks it.",
+      "occurrences": [
+        {
+          "file": "src/crash.c",
+          "line": 58,
+          "column": 17,
+          "text": "getauxval(AT_PAGESZ), getauxval(AT_HWCAP));"
+        }
+      ]
+    },
+    {
+      "key": "call:sched_getcpu",
+      "kind": "call",
+      "kind_label": "function call",
+      "name": "sched_getcpu",
+      "display": "sched_getcpu()",
+      "tier": "B",
+      "tier_name": "reference gap + precedent",
+      "level": "note",
+      "headline": "not in the QNX 8.0 library index; changed by 2 ports",
+      "ports": 2,
+      "seen_in_ports": 2,
+      "kept_by_ports": 0,
+      "confidence": 1.0,
+      "reference_gap": true,
+      "qnx_side_users": 0,
+      "projects": [
+        "computelibrary",
+        "openvino"
+      ],
+      "changes": [
+        {
+          "kind": "guarded_out",
+          "phrase": "put behind a not-QNX guard",
+          "ports": 2
+        }
+      ],
+      "alternatives": [
+        {
+          "construct": "SchedGetCpuNum",
+          "ports": 1
+        }
+      ],
+      "precedents": [
+        {
+          "project": "openvino",
+          "repo": "qnx-ports/openvino",
+          "path": "src/inference/src/system_conf.cpp",
+          "lines": [
+            449,
+            453
+          ],
+          "change": "guarded_out",
+          "change_phrase": "put behind a not-QNX guard",
+          "source": "qnx-ports/openvino@4f30f4c021",
+          "url": "https://github.com/qnx-ports/openvino/blob/4f30f4c021f1e23e15e8a9ddb1ef397e8ff9ca12/src/inference/src/system_conf.cpp#L449-L453",
+          "via": "fork",
+          "license": "Apache-2.0"
+        },
+        {
+          "project": "computelibrary",
+          "repo": "qnx-ports/ComputeLibrary",
+          "path": "src/common/cpuinfo/CpuInfo.cpp",
+          "lines": [
+            390,
+            393
+          ],
+          "change": "guarded_out",
+          "change_phrase": "put behind a not-QNX guard",
+          "source": "qnx-ports/ComputeLibrary@d697c46171",
+          "url": "https://github.com/qnx-ports/ComputeLibrary/blob/d697c461713b219ccb7615f304d532b1f4bc7dfc/src/common/cpuinfo/CpuInfo.cpp#L390-L393",
+          "via": "fork",
+          "license": null
+        }
+      ],
+      "qnx_side": [],
+      "qnx_doc": null,
+      "qnx_doc_kind": null,
+      "linux_man": "https://man7.org/linux/man-pages/man3/sched_getcpu.3.html",
+      "message": "sched_getcpu() is documented in the Linux man-pages but has no entry in the QNX 8.0 C Library Reference index. 2 independent QNX ports changed code that uses sched_getcpu() (confidence 100%). What they did: put behind a not-QNX guard (2 ports). Seen in its place: SchedGetCpuNum (1). A missing index entry is a reason to check, not proof that QNX 8.0 lacks it.",
+      "occurrences": [
+        {
+          "file": "src/threads.c",
+          "line": 39,
+          "column": 12,
+          "text": "return sched_getcpu();"
+        }
+      ]
+    },
+    {
+      "key": "call:backtrace",
+      "kind": "call",
+      "kind_label": "function call",
+      "name": "backtrace",
+      "display": "backtrace()",
+      "tier": "B",
+      "tier_name": "reference gap + precedent",
+      "level": "note",
+      "headline": "not in the QNX 8.0 library index; changed by 1 port",
+      "ports": 1,
+      "seen_in_ports": 1,
+      "kept_by_ports": 0,
+      "confidence": 1.0,
+      "reference_gap": true,
+      "qnx_side_users": 0,
+      "projects": [
+        "g3log"
+      ],
+      "changes": [
+        {
+          "kind": "guarded_out",
+          "phrase": "put behind a not-QNX guard",
+          "ports": 1
+        }
+      ],
+      "alternatives": [],
+      "precedents": [
+        {
+          "project": "g3log",
+          "repo": "qnx-ports/g3log",
+          "path": "src/crashhandler_unix.cpp",
+          "lines": [
+            142,
+            150
+          ],
+          "change": "guarded_out",
+          "change_phrase": "put behind a not-QNX guard",
+          "source": "qnx-ports/g3log@456fcc94ba",
+          "url": "https://github.com/qnx-ports/g3log/blob/456fcc94ba8e7fe0ccba3f326562af71867b3fb1/src/crashhandler_unix.cpp#L142-L150",
+          "via": "fork",
+          "license": "Unlicense"
+        }
+      ],
+      "qnx_side": [],
+      "qnx_doc": null,
+      "qnx_doc_kind": null,
+      "linux_man": "https://man7.org/linux/man-pages/man3/backtrace.3.html",
+      "message": "backtrace() is documented in the Linux man-pages but has no entry in the QNX 8.0 C Library Reference index. 1 QNX port changed code that uses backtrace() (confidence 100%). What they did: put behind a not-QNX guard (1 port). A missing index entry is a reason to check, not proof that QNX 8.0 lacks it.",
+      "occurrences": [
+        {
+          "file": "src/crash.c",
+          "line": 30,
+          "column": 13,
+          "text": "depth = backtrace(frames, 48);"
+        }
+      ]
+    },
+    {
+      "key": "inc:sys/vfs.h",
+      "kind": "inc",
+      "kind_label": "header",
+      "name": "sys/vfs.h",
+      "display": "<sys/vfs.h>",
+      "tier": "B",
+      "tier_name": "reference gap + precedent",
+      "level": "note",
+      "headline": "not in the QNX 8.0 library index; changed by 1 port",
+      "ports": 1,
+      "seen_in_ports": 1,
+      "kept_by_ports": 0,
+      "confidence": 1.0,
+      "reference_gap": true,
+      "qnx_side_users": 0,
+      "projects": [
+        "unbound"
+      ],
+      "changes": [
+        {
+          "kind": "guarded_out",
+          "phrase": "put behind a not-QNX guard",
+          "ports": 1
+        }
+      ],
+      "alternatives": [],
+      "precedents": [
+        {
+          "project": "unbound",
+          "repo": "qnx-ports/unbound",
+          "path": "compat/getentropy_linux.c",
+          "lines": [
+            67,
+            74
+          ],
+          "change": "guarded_out",
+          "change_phrase": "put behind a not-QNX guard",
+          "source": "qnx-ports/unbound@5d76fff700",
+          "url": "https://github.com/qnx-ports/unbound/blob/5d76fff70001114ecfc01a14840c9dec134375f4/compat/getentropy_linux.c#L67-L74",
+          "via": "fork",
+          "license": "BSD-3-Clause"
+        }
+      ],
+      "qnx_side": [],
+      "qnx_doc": null,
+      "qnx_doc_kind": null,
+      "linux_man": null,
+      "message": "Every function that the Linux man-pages declare in <sys/vfs.h> is missing from the QNX 8.0 C Library Reference index (fstatfs, statfs). 1 QNX port changed an #include of <sys/vfs.h> (confidence 100%). What they did: put behind a not-QNX guard (1 port). A missing index entry is a reason to check, not proof that QNX 8.0 lacks it.",
+      "occurrences": [
+        {
+          "file": "src/fsutil.c",
+          "line": 13,
+          "column": 11,
+          "text": "#include <sys/vfs.h>"
+        }
+      ]
+    },
+    {
+      "key": "call:prctl",
+      "kind": "call",
+      "kind_label": "function call",
+      "name": "prctl",
+      "display": "prctl()",
+      "tier": "C",
+      "tier_name": "reference gap",
+      "level": "note",
+      "headline": "not in the QNX 8.0 library index",
+      "ports": 0,
+      "seen_in_ports": 1,
+      "kept_by_ports": 1,
+      "confidence": 0.0,
+      "reference_gap": true,
+      "qnx_side_users": 0,
+      "projects": [],
+      "changes": [],
+      "alternatives": [],
+      "precedents": [],
+      "qnx_side": [],
+      "qnx_doc": null,
+      "qnx_doc_kind": null,
+      "linux_man": "https://man7.org/linux/man-pages/man2/prctl.2.html",
+      "message": "prctl() is documented in the Linux man-pages but has no entry in the QNX 8.0 C Library Reference index. No port in the index changed it; it appears unchanged in the changes of 1 port. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it.",
+      "occurrences": [
+        {
+          "file": "src/crash.c",
+          "line": 51,
+          "column": 5,
+          "text": "prctl(PR_SET_NAME, \"tickerd\", 0, 0, 0);"
+        },
+        {
+          "file": "src/crash.c",
+          "line": 52,
+          "column": 5,
+          "text": "prctl(PR_SET_DUMPABLE, 1, 0, 0, 0);"
+        }
+      ]
+    },
+    {
+      "key": "call:backtrace_symbols_fd",
+      "kind": "call",
+      "kind_label": "function call",
+      "name": "backtrace_symbols_fd",
+      "display": "backtrace_symbols_fd()",
+      "tier": "C",
+      "tier_name": "reference gap",
+      "level": "note",
+      "headline": "not in the QNX 8.0 library index",
+      "ports": 0,
+      "seen_in_ports": 0,
+      "kept_by_ports": 0,
+      "confidence": 0.0,
+      "reference_gap": true,
+      "qnx_side_users": 0,
+      "projects": [],
+      "changes": [],
+      "alternatives": [],
+      "precedents": [],
+      "qnx_side": [],
+      "qnx_doc": null,
+      "qnx_doc_kind": null,
+      "linux_man": "https://man7.org/linux/man-pages/man3/backtrace_symbols_fd.3.html",
+      "message": "backtrace_symbols_fd() is documented in the Linux man-pages but has no entry in the QNX 8.0 C Library Reference index. It does not appear in the mined port changes. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it.",
+      "occurrences": [
+        {
+          "file": "src/crash.c",
+          "line": 31,
+          "column": 5,
+          "text": "backtrace_symbols_fd(frames, depth, STDERR_FILENO);"
+        }
+      ]
+    },
+    {
+      "key": "call:epoll_create1",
+      "kind": "call",
+      "kind_label": "function call",
+      "name": "epoll_create1",
+      "display": "epoll_create1()",
+      "tier": "C",
+      "tier_name": "reference gap",
+      "level": "note",
+      "headline": "not in the QNX 8.0 library index",
+      "ports": 0,
+      "seen_in_ports": 1,
+      "kept_by_ports": 1,
+      "confidence": 0.0,
+      "reference_gap": true,
+      "qnx_side_users": 1,
+      "projects": [],
+      "changes": [],
+      "alternatives": [],
+      "precedents": [],
+      "qnx_side": [
+        {
+          "project": "jdk25u",
+          "repo": "qnx-ports/jdk25u",
+          "path": "src/java.base/qnx/native/libnio/ch/EPoll.c",
+          "lines": [
+            1,
+            96
+          ],
+          "change": "qnx_side",
+          "change_phrase": "used on the QNX side",
+          "source": "qnx-ports/jdk25u@7f9f8f6b35",
+          "url": "https://github.com/qnx-ports/jdk25u/blob/7f9f8f6b35c22200c6723285cab4ade7eb08d89c/src/java.base/qnx/native/libnio/ch/EPoll.c#L1-L96",
+          "via": "fork",
+          "license": "GPL-2.0"
+        }
+      ],
+      "qnx_doc": null,
+      "qnx_doc_kind": null,
+      "linux_man": "https://man7.org/linux/man-pages/man2/epoll_create1.2.html",
+      "message": "epoll_create1() is documented in the Linux man-pages but has no entry in the QNX 8.0 C Library Reference index. No port in the index changed it; it appears unchanged in the changes of 1 port. 1 port uses it in QNX-only code, so an implementation may exist outside the C library reference. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it.",
+      "occurrences": [
+        {
+          "file": "src/evloop.c",
+          "line": 61,
+          "column": 18,
+          "text": "loop->epfd = epoll_create1(EPOLL_CLOEXEC);"
+        }
+      ]
+    },
+    {
+      "key": "call:epoll_ctl",
+      "kind": "call",
+      "kind_label": "function call",
+      "name": "epoll_ctl",
+      "display": "epoll_ctl()",
+      "tier": "C",
+      "tier_name": "reference gap",
+      "level": "note",
+      "headline": "not in the QNX 8.0 library index",
+      "ports": 0,
+      "seen_in_ports": 1,
+      "kept_by_ports": 1,
+      "confidence": 0.0,
+      "reference_gap": true,
+      "qnx_side_users": 1,
+      "projects": [],
+      "changes": [],
+      "alternatives": [],
+      "precedents": [],
+      "qnx_side": [
+        {
+          "project": "jdk25u",
+          "repo": "qnx-ports/jdk25u",
+          "path": "src/java.base/qnx/native/libnio/ch/EPoll.c",
+          "lines": [
+            1,
+            96
+          ],
+          "change": "qnx_side",
+          "change_phrase": "used on the QNX side",
+          "source": "qnx-ports/jdk25u@7f9f8f6b35",
+          "url": "https://github.com/qnx-ports/jdk25u/blob/7f9f8f6b35c22200c6723285cab4ade7eb08d89c/src/java.base/qnx/native/libnio/ch/EPoll.c#L1-L96",
+          "via": "fork",
+          "license": "GPL-2.0"
+        }
+      ],
+      "qnx_doc": null,
+      "qnx_doc_kind": null,
+      "linux_man": "https://man7.org/linux/man-pages/man2/epoll_ctl.2.html",
+      "message": "epoll_ctl() is documented in the Linux man-pages but has no entry in the QNX 8.0 C Library Reference index. No port in the index changed it; it appears unchanged in the changes of 1 port. 1 port uses it in QNX-only code, so an implementation may exist outside the C library reference. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it.",
+      "occurrences": [
+        {
+          "file": "src/evloop.c",
+          "line": 87,
+          "column": 9,
+          "text": "if (epoll_ctl(loop->epfd, EPOLL_CTL_ADD, fd, &ev) < 0)"
+        }
+      ]
+    },
+    {
+      "key": "call:epoll_wait",
+      "kind": "call",
+      "kind_label": "function call",
+      "name": "epoll_wait",
+      "display": "epoll_wait()",
+      "tier": "C",
+      "tier_name": "reference gap",
+      "level": "note",
+      "headline": "not in the QNX 8.0 library index",
+      "ports": 0,
+      "seen_in_ports": 1,
+      "kept_by_ports": 1,
+      "confidence": 0.0,
+      "reference_gap": true,
+      "qnx_side_users": 1,
+      "projects": [],
+      "changes": [],
+      "alternatives": [],
+      "precedents": [],
+      "qnx_side": [
+        {
+          "project": "jdk25u",
+          "repo": "qnx-ports/jdk25u",
+          "path": "src/java.base/qnx/native/libnio/ch/EPoll.c",
+          "lines": [
+            1,
+            96
+          ],
+          "change": "qnx_side",
+          "change_phrase": "used on the QNX side",
+          "source": "qnx-ports/jdk25u@7f9f8f6b35",
+          "url": "https://github.com/qnx-ports/jdk25u/blob/7f9f8f6b35c22200c6723285cab4ade7eb08d89c/src/java.base/qnx/native/libnio/ch/EPoll.c#L1-L96",
+          "via": "fork",
+          "license": "GPL-2.0"
+        }
+      ],
+      "qnx_doc": null,
+      "qnx_doc_kind": null,
+      "linux_man": "https://man7.org/linux/man-pages/man2/epoll_wait.2.html",
+      "message": "epoll_wait() is documented in the Linux man-pages but has no entry in the QNX 8.0 C Library Reference index. No port in the index changed it; it appears unchanged in the changes of 1 port. 1 port uses it in QNX-only code, so an implementation may exist outside the C library reference. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it.",
+      "occurrences": [
+        {
+          "file": "src/evloop.c",
+          "line": 145,
+          "column": 20,
+          "text": "int i, n = epoll_wait(loop->epfd, events, MAX_EVENTS, -1);"
+        }
+      ]
+    },
+    {
+      "key": "call:eventfd",
+      "kind": "call",
+      "kind_label": "function call",
+      "name": "eventfd",
+      "display": "eventfd()",
+      "tier": "C",
+      "tier_name": "reference gap",
+      "level": "note",
+      "headline": "not in the QNX 8.0 library index",
+      "ports": 0,
+      "seen_in_ports": 1,
+      "kept_by_ports": 1,
+      "confidence": 0.0,
+      "reference_gap": true,
+      "qnx_side_users": 1,
+      "projects": [],
+      "changes": [],
+      "alternatives": [],
+      "precedents": [],
+      "qnx_side": [
+        {
+          "project": "jdk25u",
+          "repo": "qnx-ports/jdk25u",
+          "path": "src/java.base/qnx/native/libnio/ch/EventFD.c",
+          "lines": [
+            1,
+            54
+          ],
+          "change": "qnx_side",
+          "change_phrase": "used on the QNX side",
+          "source": "qnx-ports/jdk25u@7f9f8f6b35",
+          "url": "https://github.com/qnx-ports/jdk25u/blob/7f9f8f6b35c22200c6723285cab4ade7eb08d89c/src/java.base/qnx/native/libnio/ch/EventFD.c#L1-L54",
+          "via": "fork",
+          "license": "GPL-2.0"
+        }
+      ],
+      "qnx_doc": null,
+      "qnx_doc_kind": null,
+      "linux_man": "https://man7.org/linux/man-pages/man2/eventfd.2.html",
+      "message": "eventfd() is documented in the Linux man-pages but has no entry in the QNX 8.0 C Library Reference index. No port in the index changed it; it appears unchanged in the changes of 1 port. 1 port uses it in QNX-only code, so an implementation may exist outside the C library reference. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it.",
+      "occurrences": [
+        {
+          "file": "src/evloop.c",
+          "line": 62,
+          "column": 21,
+          "text": "loop->wake_fd = eventfd(0, EFD_NONBLOCK | EFD_CLOEXEC);"
+        }
+      ]
+    },
+    {
+      "key": "call:pthread_attr_setaffinity_np",
+      "kind": "call",
+      "kind_label": "function call",
+      "name": "pthread_attr_setaffinity_np",
+      "display": "pthread_attr_setaffinity_np()",
+      "tier": "C",
+      "tier_name": "reference gap",
+      "level": "note",
+      "headline": "not in the QNX 8.0 library index",
+      "ports": 0,
+      "seen_in_ports": 0,
+      "kept_by_ports": 0,
+      "confidence": 0.0,
+      "reference_gap": true,
+      "qnx_side_users": 0,
+      "projects": [],
+      "changes": [],
+      "alternatives": [],
+      "precedents": [],
+      "qnx_side": [],
+      "qnx_doc": null,
+      "qnx_doc_kind": null,
+      "linux_man": "https://man7.org/linux/man-pages/man3/pthread_attr_setaffinity_np.3.html",
+      "message": "pthread_attr_setaffinity_np() is documented in the Linux man-pages but has no entry in the QNX 8.0 C Library Reference index. It does not appear in the mined port changes. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it.",
+      "occurrences": [
+        {
+          "file": "src/threads.c",
+          "line": 21,
+          "column": 9,
+          "text": "pthread_attr_setaffinity_np(&attr, sizeof set, &set);"
+        }
+      ]
+    },
+    {
+      "key": "call:sendfile",
+      "kind": "call",
+      "kind_label": "function call",
+      "name": "sendfile",
+      "display": "sendfile()",
+      "tier": "C",
+      "tier_name": "reference gap",
+      "level": "note",
+      "headline": "not in the QNX 8.0 library index",
+      "ports": 0,
+      "seen_in_ports": 1,
+      "kept_by_ports": 1,
+      "confidence": 0.0,
+      "reference_gap": true,
+      "qnx_side_users": 0,
+      "projects": [],
+      "changes": [],
+      "alternatives": [],
+      "precedents": [],
+      "qnx_side": [],
+      "qnx_doc": null,
+      "qnx_doc_kind": null,
+      "linux_man": "https://man7.org/linux/man-pages/man2/sendfile.2.html",
+      "message": "sendfile() is documented in the Linux man-pages but has no entry in the QNX 8.0 C Library Reference index. No port in the index changed it; it appears unchanged in the changes of 1 port. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it.",
+      "occurrences": [
+        {
+          "file": "src/net.c",
+          "line": 70,
+          "column": 21,
+          "text": "ssize_t n = sendfile(sock, fd, &offset, (size_t)(st.st_size - offset));"
+        }
+      ]
+    },
+    {
+      "key": "call:signalfd",
+      "kind": "call",
+      "kind_label": "function call",
+      "name": "signalfd",
+      "display": "signalfd()",
+      "tier": "C",
+      "tier_name": "reference gap",
+      "level": "note",
+      "headline": "not in the QNX 8.0 library index",
+      "ports": 0,
+      "seen_in_ports": 0,
+      "kept_by_ports": 0,
+      "confidence": 0.0,
+      "reference_gap": true,
+      "qnx_side_users": 0,
+      "projects": [],
+      "changes": [],
+      "alternatives": [],
+      "precedents": [],
+      "qnx_side": [],
+      "qnx_doc": null,
+      "qnx_doc_kind": null,
+      "linux_man": "https://man7.org/linux/man-pages/man2/signalfd.2.html",
+      "message": "signalfd() is documented in the Linux man-pages but has no entry in the QNX 8.0 C Library Reference index. It does not appear in the mined port changes. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it.",
+      "occurrences": [
+        {
+          "file": "src/evloop.c",
+          "line": 121,
+          "column": 10,
+          "text": "fd = signalfd(-1, &mask, SFD_NONBLOCK | SFD_CLOEXEC);"
+        }
+      ]
+    },
+    {
+      "key": "inc:sys/epoll.h",
+      "kind": "inc",
+      "kind_label": "header",
+      "name": "sys/epoll.h",
+      "display": "<sys/epoll.h>",
+      "tier": "C",
+      "tier_name": "reference gap",
+      "level": "note",
+      "headline": "not in the QNX 8.0 library index",
+      "ports": 0,
+      "seen_in_ports": 1,
+      "kept_by_ports": 1,
+      "confidence": 0.0,
+      "reference_gap": true,
+      "qnx_side_users": 1,
+      "projects": [],
+      "changes": [],
+      "alternatives": [],
+      "precedents": [],
+      "qnx_side": [
+        {
+          "project": "jdk25u",
+          "repo": "qnx-ports/jdk25u",
+          "path": "src/java.base/qnx/native/libnio/ch/EPoll.c",
+          "lines": [
+            1,
+            96
+          ],
+          "change": "qnx_side",
+          "change_phrase": "used on the QNX side",
+          "source": "qnx-ports/jdk25u@7f9f8f6b35",
+          "url": "https://github.com/qnx-ports/jdk25u/blob/7f9f8f6b35c22200c6723285cab4ade7eb08d89c/src/java.base/qnx/native/libnio/ch/EPoll.c#L1-L96",
+          "via": "fork",
+          "license": "GPL-2.0"
+        }
+      ],
+      "qnx_doc": null,
+      "qnx_doc_kind": null,
+      "linux_man": null,
+      "message": "Every function that the Linux man-pages declare in <sys/epoll.h> is missing from the QNX 8.0 C Library Reference index (epoll_create, epoll_create1, epoll_ctl, epoll_pwait, epoll_pwait2, epoll_wait). No port in the index changed it; it appears unchanged in the changes of 1 port. 1 port uses it in QNX-only code, so an implementation may exist outside the C library reference. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it.",
+      "occurrences": [
+        {
+          "file": "src/evloop.c",
+          "line": 12,
+          "column": 11,
+          "text": "#include <sys/epoll.h>"
+        }
+      ]
+    },
+    {
+      "key": "inc:sys/eventfd.h",
+      "kind": "inc",
+      "kind_label": "header",
+      "name": "sys/eventfd.h",
+      "display": "<sys/eventfd.h>",
+      "tier": "C",
+      "tier_name": "reference gap",
+      "level": "note",
+      "headline": "not in the QNX 8.0 library index",
+      "ports": 0,
+      "seen_in_ports": 1,
+      "kept_by_ports": 1,
+      "confidence": 0.0,
+      "reference_gap": true,
+      "qnx_side_users": 1,
+      "projects": [],
+      "changes": [],
+      "alternatives": [],
+      "precedents": [],
+      "qnx_side": [
+        {
+          "project": "jdk25u",
+          "repo": "qnx-ports/jdk25u",
+          "path": "src/java.base/qnx/native/libnio/ch/EventFD.c",
+          "lines": [
+            1,
+            54
+          ],
+          "change": "qnx_side",
+          "change_phrase": "used on the QNX side",
+          "source": "qnx-ports/jdk25u@7f9f8f6b35",
+          "url": "https://github.com/qnx-ports/jdk25u/blob/7f9f8f6b35c22200c6723285cab4ade7eb08d89c/src/java.base/qnx/native/libnio/ch/EventFD.c#L1-L54",
+          "via": "fork",
+          "license": "GPL-2.0"
+        }
+      ],
+      "qnx_doc": null,
+      "qnx_doc_kind": null,
+      "linux_man": null,
+      "message": "Every function that the Linux man-pages declare in <sys/eventfd.h> is missing from the QNX 8.0 C Library Reference index (eventfd). No port in the index changed it; it appears unchanged in the changes of 1 port. 1 port uses it in QNX-only code, so an implementation may exist outside the C library reference. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it.",
+      "occurrences": [
+        {
+          "file": "src/evloop.c",
+          "line": 13,
+          "column": 11,
+          "text": "#include <sys/eventfd.h>"
+        }
+      ]
+    },
+    {
+      "key": "inc:sys/sendfile.h",
+      "kind": "inc",
+      "kind_label": "header",
+      "name": "sys/sendfile.h",
+      "display": "<sys/sendfile.h>",
+      "tier": "C",
+      "tier_name": "reference gap",
+      "level": "note",
+      "headline": "not in the QNX 8.0 library index",
+      "ports": 0,
+      "seen_in_ports": 0,
+      "kept_by_ports": 0,
+      "confidence": 0.0,
+      "reference_gap": true,
+      "qnx_side_users": 0,
+      "projects": [],
+      "changes": [],
+      "alternatives": [],
+      "precedents": [],
+      "qnx_side": [],
+      "qnx_doc": null,
+      "qnx_doc_kind": null,
+      "linux_man": null,
+      "message": "Every function that the Linux man-pages declare in <sys/sendfile.h> is missing from the QNX 8.0 C Library Reference index (sendfile). It does not appear in the mined port changes. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it.",
+      "occurrences": [
+        {
+          "file": "src/net.c",
+          "line": 12,
+          "column": 11,
+          "text": "#include <sys/sendfile.h>"
+        }
+      ]
+    },
+    {
+      "key": "inc:sys/signalfd.h",
+      "kind": "inc",
+      "kind_label": "header",
+      "name": "sys/signalfd.h",
+      "display": "<sys/signalfd.h>",
+      "tier": "C",
+      "tier_name": "reference gap",
+      "level": "note",
+      "headline": "not in the QNX 8.0 library index",
+      "ports": 0,
+      "seen_in_ports": 0,
+      "kept_by_ports": 0,
+      "confidence": 0.0,
+      "reference_gap": true,
+      "qnx_side_users": 0,
+      "projects": [],
+      "changes": [],
+      "alternatives": [],
+      "precedents": [],
+      "qnx_side": [],
+      "qnx_doc": null,
+      "qnx_doc_kind": null,
+      "linux_man": null,
+      "message": "Every function that the Linux man-pages declare in <sys/signalfd.h> is missing from the QNX 8.0 C Library Reference index (signalfd). It does not appear in the mined port changes. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it.",
+      "occurrences": [
+        {
+          "file": "src/evloop.c",
+          "line": 14,
+          "column": 11,
+          "text": "#include <sys/signalfd.h>"
+        }
+      ]
+    },
+    {
+      "key": "inc:sys/timerfd.h",
+      "kind": "inc",
+      "kind_label": "header",
+      "name": "sys/timerfd.h",
+      "display": "<sys/timerfd.h>",
+      "tier": "C",
+      "tier_name": "reference gap",
+      "level": "note",
+      "headline": "not in the QNX 8.0 library index",
+      "ports": 0,
+      "seen_in_ports": 0,
+      "kept_by_ports": 0,
+      "confidence": 0.0,
+      "reference_gap": true,
+      "qnx_side_users": 0,
+      "projects": [],
+      "changes": [],
+      "alternatives": [],
+      "precedents": [],
+      "qnx_side": [],
+      "qnx_doc": null,
+      "qnx_doc_kind": null,
+      "linux_man": null,
+      "message": "Every function that the Linux man-pages declare in <sys/timerfd.h> is missing from the QNX 8.0 C Library Reference index (timerfd_create, timerfd_gettime, timerfd_settime). It does not appear in the mined port changes. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it.",
+      "occurrences": [
+        {
+          "file": "src/evloop.c",
+          "line": 15,
+          "column": 11,
+          "text": "#include <sys/timerfd.h>"
+        }
+      ]
+    },
+    {
+      "key": "call:timerfd_create",
+      "kind": "call",
+      "kind_label": "function call",
+      "name": "timerfd_create",
+      "display": "timerfd_create()",
+      "tier": "C",
+      "tier_name": "reference gap",
+      "level": "note",
+      "headline": "not in the QNX 8.0 library index",
+      "ports": 0,
+      "seen_in_ports": 0,
+      "kept_by_ports": 0,
+      "confidence": 0.0,
+      "reference_gap": true,
+      "qnx_side_users": 0,
+      "projects": [],
+      "changes": [],
+      "alternatives": [],
+      "precedents": [],
+      "qnx_side": [],
+      "qnx_doc": null,
+      "qnx_doc_kind": null,
+      "linux_man": "https://man7.org/linux/man-pages/man2/timerfd_create.2.html",
+      "message": "timerfd_create() is documented in the Linux man-pages but has no entry in the QNX 8.0 C Library Reference index. It does not appear in the mined port changes. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it.",
+      "occurrences": [
+        {
+          "file": "src/evloop.c",
+          "line": 96,
+          "column": 14,
+          "text": "int fd = timerfd_create(CLOCK_MONOTONIC, TFD_NONBLOCK | TFD_CLOEXEC);"
+        }
+      ]
+    },
+    {
+      "key": "call:timerfd_settime",
+      "kind": "call",
+      "kind_label": "function call",
+      "name": "timerfd_settime",
+      "display": "timerfd_settime()",
+      "tier": "C",
+      "tier_name": "reference gap",
+      "level": "note",
+      "headline": "not in the QNX 8.0 library index",
+      "ports": 0,
+      "seen_in_ports": 0,
+      "kept_by_ports": 0,
+      "confidence": 0.0,
+      "reference_gap": true,
+      "qnx_side_users": 0,
+      "projects": [],
+      "changes": [],
+      "alternatives": [],
+      "precedents": [],
+      "qnx_side": [],
+      "qnx_doc": null,
+      "qnx_doc_kind": null,
+      "linux_man": "https://man7.org/linux/man-pages/man2/timerfd_settime.2.html",
+      "message": "timerfd_settime() is documented in the Linux man-pages but has no entry in the QNX 8.0 C Library Reference index. It does not appear in the mined port changes. A missing index entry is a reason to check, not proof that QNX 8.0 lacks it.",
+      "occurrences": [
+        {
+          "file": "src/evloop.c",
+          "line": 103,
+          "column": 9,
+          "text": "if (timerfd_settime(fd, 0, &its, NULL) < 0 || evloop_add(loop, fd, cb, arg) < 0) {"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "CMakeLists.txt",
+      "kind": "build",
+      "lines": 24,
+      "findings": 4
+    },
+    {
+      "path": "Makefile",
+      "kind": "build",
+      "lines": 17,
+      "findings": 4
+    },
+    {
+      "path": "src/crash.c",
+      "kind": "c",
+      "lines": 60,
+      "findings": 9
+    },
+    {
+      "path": "src/evloop.c",
+      "kind": "c",
+      "lines": 176,
+      "findings": 11
+    },
+    {
+      "path": "src/fsutil.c",
+      "kind": "c",
+      "lines": 88,
+      "findings": 8
+    },
+    {
+      "path": "src/main.c",
+      "kind": "c",
+      "lines": 145,
+      "findings": 0
+    },
+    {
+      "path": "src/net.c",
+      "kind": "c",
+      "lines": 88,
+      "findings": 3
+    },
+    {
+      "path": "src/platform.h",
+      "kind": "c",
+      "lines": 33,
+      "findings": 3
+    },
+    {
+      "path": "src/threads.c",
+      "kind": "c",
+      "lines": 40,
+      "findings": 3
+    },
+    {
+      "path": "src/tickerd.h",
+      "kind": "c",
+      "lines": 50,
+      "findings": 0
+    }
+  ],
+  "skipped": []
+}

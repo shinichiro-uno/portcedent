@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "portcedent"
+dynamic = ["version"]
+description = "Porting precedents for QNX 8.0: shows what published QNX ports did with the constructs in your C/C++ code. Independent tool, not a QNX or BlackBerry product."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "The portcedent authors" }]
+keywords = ["qnx", "porting", "static-analysis", "sarif", "c", "c++"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Programming Language :: C",
+  "Programming Language :: C++",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.scripts]
+portcedent = "portcedent.cli:main"
+
+[tool.setuptools]
+packages = ["portcedent"]
+
+[tool.setuptools.dynamic]
+version = { attr = "portcedent.__version__" }
+
+[tool.setuptools.package-data]
+portcedent = ["data/*.json", "data/*.json.gz"]

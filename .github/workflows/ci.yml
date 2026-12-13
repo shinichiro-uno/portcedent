@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: tests (${{ matrix.os }}, Python ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Python 3.9 is the oldest supported version. The newest runner images no
+          # longer offer it, so this job is pinned to an image that still does.
+          - { os: ubuntu-24.04, python: "3.9" }
+          - { os: ubuntu-latest, python: "3.12" }
+          - { os: ubuntu-latest, python: "3.14" }
+          - { os: macos-latest, python: "3.14" }
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+
+      # The tool and its tests use the Python standard library only: nothing to install.
+      - name: Unit tests
+        run: python -m unittest discover -s tests
+
+      - name: Scan the bundled example (text, HTML, SARIF, JSON)
+        run: >
+          python -m portcedent scan examples/tickerd --color never --width 100
+          --html portcedent-report.html --sarif portcedent.sarif --json portcedent.json
+
+      - name: Leave-one-project-out evaluation from the shipped data
+        run: python -m portcedent eval
+
+      - name: Install as a package and run the installed command
+        run: |
+          python -m pip install .
+          cd "${RUNNER_TEMP}"
+          portcedent --version
+          portcedent lookup madvise --color never

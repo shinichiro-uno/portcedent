@@ -1,0 +1,32 @@
+portcedent index for QNX 8.0 (portcedent 0.1.0, generated 2026-12-13T04:07:39Z)
+
+  mined from   qnx-ports/build-files@445c4026df: 216 patch files
+               169 forks of github.com/qnx-ports compared with their upstreams (236 comparisons)
+  ports        233 projects, 6904 distinct changes (of 8688 mined hunks)
+  constructs   2089 (identifier 1647, platform test 195, header 135, build flag 42, path 39,
+               build define 19, link library 12)
+  at defaults  --min-ports 3 --min-confidence 0.50: 37 precedents (A), 36 reference gaps with a
+               precedent (B), 23 reference gaps seen in ports (C)
+  name lists   QNX 8.0 C Library Reference index: 2139 names; Linux man-pages: 1922 functions; 746
+               functions and 96 headers only in the latter
+  measured     held-out ports, same defaults: 2.9% of changed lines flagged, 0.6% of untouched lines
+               flagged (portcedent eval)
+
+  strongest precedents (ports x confidence)
+    #if __APPLE__                platform test   33 ports   66%
+    #if __linux__                platform test   22 ports   61%
+    SA_RESTART                   identifier      11 ports   83%
+    #if __OpenBSD__              platform test   15 ports   61%
+    #if __FreeBSD__              platform test   12 ports   51%
+    <link.h>                     header           6 ports  100%
+    #if ANDROID                  platform test    7 ports   78%
+    <sys/syscall.h>              header           7 ports   78%
+    #if __sun                    platform test    7 ports   71%
+    -lpthread                    link library     7 ports   70%
+    DT_DIR                       identifier       6 ports   75%
+    #if __ANDROID__              platform test    7 ports   64%
+    madvise                      identifier       5 ports   83%
+    #if __arm__                  platform test    4 ports  100%
+    #if __unix__                 platform test    4 ports  100%
+
+  Metadata and links only; no upstream source text is stored. Not a QNX or BlackBerry product.
